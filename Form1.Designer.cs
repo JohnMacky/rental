@@ -45,7 +45,7 @@
             this.label1.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.label1.Location = new System.Drawing.Point(0, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(800, 71);
+            this.label1.Size = new System.Drawing.Size(453, 71);
             this.label1.TabIndex = 0;
             this.label1.Text = "Rent a Wheels";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -91,11 +91,11 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(165, 114);
+            this.label4.Location = new System.Drawing.Point(116, 128);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(90, 32);
+            this.label4.Size = new System.Drawing.Size(224, 32);
             this.label4.TabIndex = 2;
-            this.label4.Text = "Login";
+            this.label4.Text = "Login as Admin";
             this.label4.Click += new System.EventHandler(this.label3_Click);
             // 
             // button1
@@ -111,7 +111,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(453, 450);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.textBox2);
             this.Controls.Add(this.textBox1);
