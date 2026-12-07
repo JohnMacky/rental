@@ -110,6 +110,18 @@
       <DependentUpon>DashboardAdmin.cs</DependentUpon>
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="UCReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UCReport.Designer.cs">
+      <DependentUpon>UCReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UCReservation.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UCReservation.Designer.cs">
+      <DependentUpon>UCReservation.cs</DependentUpon>
+    </Compile>
     <Compile Include="VehicleStatus.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -155,6 +167,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Selection.resx">
       <DependentUpon>Selection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UCReport.resx">
+      <DependentUpon>UCReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UCReservation.resx">
+      <DependentUpon>UCReservation.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="VehicleStatus.resx">
       <DependentUpon>VehicleStatus.cs</DependentUpon>

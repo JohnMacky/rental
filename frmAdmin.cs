@@ -29,7 +29,7 @@ namespace rental
 
         private void rentalpanel_Paint(object sender, PaintEventArgs e)
         {
-             
+
         }
 
         private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
@@ -47,5 +47,16 @@ namespace rental
         {
             ShowPage(new Billing());
         }
+
+        private void maintenanceToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowPage(new UCReport());
+        }
+
+        private void reservationToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowPage(new UCReservation());
+        }
+
     }
 }
