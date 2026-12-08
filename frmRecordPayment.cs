@@ -10,11 +10,16 @@ using System.Windows.Forms;
 
 namespace rental
 {
-    public partial class RentedCarsuc : UserControl
+    public partial class frmRecordPayment : Form
     {
-        public RentedCarsuc()
+        public frmRecordPayment()
         {
             InitializeComponent();
+        }
+
+        private void frmRecordPayment_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

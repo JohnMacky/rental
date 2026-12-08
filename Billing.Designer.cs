@@ -29,10 +29,13 @@
         private void InitializeComponent()
         {
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnrecord = new System.Windows.Forms.Button();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.dataGridView2 = new System.Windows.Forms.DataGridView();
             this.button2 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
             this.SuspendLayout();
             // 
             // dataGridView1
@@ -43,22 +46,32 @@
             this.dataGridView1.Size = new System.Drawing.Size(966, 150);
             this.dataGridView1.TabIndex = 0;
             // 
-            // button1
+            // btnrecord
             // 
-            this.button1.Location = new System.Drawing.Point(15, 70);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(102, 37);
-            this.button1.TabIndex = 1;
-            this.button1.Text = "Record Payment";
-            this.button1.UseVisualStyleBackColor = true;
+            this.btnrecord.Location = new System.Drawing.Point(15, 70);
+            this.btnrecord.Name = "btnrecord";
+            this.btnrecord.Size = new System.Drawing.Size(102, 37);
+            this.btnrecord.TabIndex = 1;
+            this.btnrecord.Text = "Record Payment";
+            this.btnrecord.UseVisualStyleBackColor = true;
+            this.btnrecord.Click += new System.EventHandler(this.btnrecord_Click);
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.dataGridView2);
             this.groupBox1.Location = new System.Drawing.Point(15, 317);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(949, 100);
+            this.groupBox1.Size = new System.Drawing.Size(949, 125);
             this.groupBox1.TabIndex = 2;
             this.groupBox1.TabStop = false;
+            // 
+            // dataGridView2
+            // 
+            this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataGridView2.Location = new System.Drawing.Point(6, 19);
+            this.dataGridView2.Name = "dataGridView2";
+            this.dataGridView2.Size = new System.Drawing.Size(937, 100);
+            this.dataGridView2.TabIndex = 4;
             // 
             // button2
             // 
@@ -75,11 +88,13 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.button2);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.button1);
+            this.Controls.Add(this.btnrecord);
             this.Controls.Add(this.dataGridView1);
             this.Name = "Billing";
             this.Size = new System.Drawing.Size(1024, 471);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.groupBox1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -87,8 +102,9 @@
         #endregion
 
         private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnrecord;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.DataGridView dataGridView2;
     }
 }
