@@ -16,14 +16,16 @@ namespace rental
         {
             InitializeComponent();
         }
-        private void ShowPage(UserControl page)
+        public void ShowPage(UserControl page)
         {
             rentalpanel.Controls.Clear();
             page.Dock = DockStyle.Fill;
             rentalpanel.Controls.Add(page);
+            page.BringToFront();
         }
         private void frmAdmin_Load(object sender, EventArgs e)
         {
+            ShowPage(new UserControl1());
 
         }
 
@@ -58,9 +60,33 @@ namespace rental
             ShowPage(new UCReservation());
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
 
+        private void vehiclesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowPage(new Car());
+
+        }
+
+        private void reportsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowPage(new Maintenance());
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            var frmlogin = new frmlagen();
+            frmlogin.Show();
+            this.Hide();
+        }
+
+        private void rentalToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            ShowPage(new Rent());
+        }
+
+        private void rentedToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            ShowPage(new ReservedCarsUc());
         }
     }
 }

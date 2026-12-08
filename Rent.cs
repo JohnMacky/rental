@@ -16,5 +16,17 @@ namespace rental
         {
             InitializeComponent();
         }
+        private void btnrented_Click(object sender, EventArgs e)
+        {
+            if (this.Parent is Panel mainPanel)
+            {
+                ReservedCarsUc reservedCars = new ReservedCarsUc();
+                reservedCars.Dock = DockStyle.Fill;
+
+                mainPanel.Controls.Clear();
+                mainPanel.Controls.Add(reservedCars);
+                reservedCars.BringToFront();
+            }
+        }
     }
 }

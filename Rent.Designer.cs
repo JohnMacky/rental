@@ -37,7 +37,7 @@
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.button1 = new System.Windows.Forms.Button();
+            this.btnrented = new System.Windows.Forms.Button();
             this.label8 = new System.Windows.Forms.Label();
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.comboBox5 = new System.Windows.Forms.ComboBox();
@@ -64,6 +64,7 @@
             this.gbCarInfo.BackColor = System.Drawing.Color.Gainsboro;
             this.gbCarInfo.Controls.Add(this.dataGridView1);
             this.gbCarInfo.Controls.Add(this.panel1);
+            this.gbCarInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.gbCarInfo.Location = new System.Drawing.Point(17, 12);
             this.gbCarInfo.Name = "gbCarInfo";
             this.gbCarInfo.Size = new System.Drawing.Size(1233, 278);
@@ -73,6 +74,7 @@
             // 
             // dataGridView1
             // 
+            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Location = new System.Drawing.Point(22, 31);
             this.dataGridView1.Name = "dataGridView1";
@@ -98,6 +100,7 @@
             this.groupBox1.Controls.Add(this.txtSearch);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Cursor = System.Windows.Forms.Cursors.Default;
+            this.groupBox1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox1.Location = new System.Drawing.Point(17, 296);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(534, 308);
@@ -116,6 +119,7 @@
             // 
             // dataGridView2
             // 
+            this.dataGridView2.BackgroundColor = System.Drawing.Color.White;
             this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView2.Location = new System.Drawing.Point(6, 101);
             this.dataGridView2.Name = "dataGridView2";
@@ -128,7 +132,7 @@
             // 
             this.txtSearch.Location = new System.Drawing.Point(91, 33);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(278, 22);
+            this.txtSearch.Size = new System.Drawing.Size(278, 24);
             this.txtSearch.TabIndex = 12;
             // 
             // label1
@@ -144,7 +148,7 @@
             // groupBox2
             // 
             this.groupBox2.BackColor = System.Drawing.Color.Gainsboro;
-            this.groupBox2.Controls.Add(this.button1);
+            this.groupBox2.Controls.Add(this.btnrented);
             this.groupBox2.Controls.Add(this.label8);
             this.groupBox2.Controls.Add(this.textBox1);
             this.groupBox2.Controls.Add(this.comboBox5);
@@ -160,6 +164,7 @@
             this.groupBox2.Controls.Add(this.label3);
             this.groupBox2.Controls.Add(this.label2);
             this.groupBox2.Cursor = System.Windows.Forms.Cursors.Default;
+            this.groupBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.Location = new System.Drawing.Point(557, 296);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(693, 308);
@@ -167,16 +172,18 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Rental Info";
             // 
-            // button1
+            // btnrented
             // 
-            this.button1.BackColor = System.Drawing.Color.Green;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button1.Location = new System.Drawing.Point(550, 264);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(123, 34);
-            this.button1.TabIndex = 16;
-            this.button1.Text = "Rented";
-            this.button1.UseVisualStyleBackColor = false;
+            this.btnrented.BackColor = System.Drawing.Color.SeaGreen;
+            this.btnrented.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnrented.ForeColor = System.Drawing.Color.White;
+            this.btnrented.Location = new System.Drawing.Point(550, 264);
+            this.btnrented.Name = "btnrented";
+            this.btnrented.Size = new System.Drawing.Size(123, 34);
+            this.btnrented.TabIndex = 16;
+            this.btnrented.Text = "Rented";
+            this.btnrented.UseVisualStyleBackColor = false;
+            this.btnrented.Click += new System.EventHandler(this.btnrented_Click);
             // 
             // label8
             // 
@@ -201,7 +208,7 @@
             this.comboBox5.FormattingEnabled = true;
             this.comboBox5.Location = new System.Drawing.Point(481, 132);
             this.comboBox5.Name = "comboBox5";
-            this.comboBox5.Size = new System.Drawing.Size(194, 24);
+            this.comboBox5.Size = new System.Drawing.Size(194, 26);
             this.comboBox5.TabIndex = 13;
             // 
             // comboBox6
@@ -209,7 +216,7 @@
             this.comboBox6.FormattingEnabled = true;
             this.comboBox6.Location = new System.Drawing.Point(122, 132);
             this.comboBox6.Name = "comboBox6";
-            this.comboBox6.Size = new System.Drawing.Size(194, 24);
+            this.comboBox6.Size = new System.Drawing.Size(194, 26);
             this.comboBox6.TabIndex = 12;
             // 
             // label6
@@ -237,7 +244,7 @@
             this.comboBox3.FormattingEnabled = true;
             this.comboBox3.Location = new System.Drawing.Point(481, 94);
             this.comboBox3.Name = "comboBox3";
-            this.comboBox3.Size = new System.Drawing.Size(194, 24);
+            this.comboBox3.Size = new System.Drawing.Size(194, 26);
             this.comboBox3.TabIndex = 9;
             // 
             // comboBox4
@@ -245,7 +252,7 @@
             this.comboBox4.FormattingEnabled = true;
             this.comboBox4.Location = new System.Drawing.Point(122, 94);
             this.comboBox4.Name = "comboBox4";
-            this.comboBox4.Size = new System.Drawing.Size(194, 24);
+            this.comboBox4.Size = new System.Drawing.Size(194, 26);
             this.comboBox4.TabIndex = 8;
             // 
             // label4
@@ -273,7 +280,7 @@
             this.comboBox2.FormattingEnabled = true;
             this.comboBox2.Location = new System.Drawing.Point(481, 57);
             this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(194, 24);
+            this.comboBox2.Size = new System.Drawing.Size(194, 26);
             this.comboBox2.TabIndex = 5;
             // 
             // comboBox1
@@ -281,7 +288,7 @@
             this.comboBox1.FormattingEnabled = true;
             this.comboBox1.Location = new System.Drawing.Point(122, 57);
             this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(194, 24);
+            this.comboBox1.Size = new System.Drawing.Size(194, 26);
             this.comboBox1.TabIndex = 4;
             // 
             // label3
@@ -349,6 +356,6 @@
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btnrented;
     }
 }

@@ -21,5 +21,20 @@ namespace rental
         {
 
         }
+
+        private void btnlogin_Click(object sender, EventArgs e)
+        {
+            if (tbusername.Text == "admin" && tbpassword.Text == "admin123")
+            {
+                MessageBox.Show("Login successfull!");
+                var adminform = new frmAdmin();
+                adminform.Show();
+                this.Hide();
+            }
+            else
+            {
+                MessageBox.Show("Invaild username or password");
+            }
+        }
     }
 }

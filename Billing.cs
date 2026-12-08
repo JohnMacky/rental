@@ -33,5 +33,30 @@ namespace rental
         {
            
         }
+
+        private void btnprint_Click(object sender, EventArgs e)
+        {
+            var frmprint = new frmPrintInvoice();
+            frmprint.Show();
+            this.Hide();
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btndamage_Click(object sender, EventArgs e)
+        {
+            if (this.Parent is Panel mainPanel)
+            {
+                UcDamageBilling damage = new UcDamageBilling();
+                damage.Dock = DockStyle.Fill;
+
+                mainPanel.Controls.Clear();
+                mainPanel.Controls.Add(damage);
+                damage.BringToFront();
+            }
+        }
     }
 }

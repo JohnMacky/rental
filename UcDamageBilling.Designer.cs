@@ -93,9 +93,10 @@
             // label1
             // 
             this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(17, 72);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(219, 16);
+            this.label1.Size = new System.Drawing.Size(268, 18);
             this.label1.TabIndex = 32;
             this.label1.Text = "Damage claims (pending approval)";
             // 
@@ -103,6 +104,7 @@
             // 
             this.button2.BackColor = System.Drawing.Color.DarkRed;
             this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.button2.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.button2.Location = new System.Drawing.Point(185, 107);
             this.button2.Margin = new System.Windows.Forms.Padding(4);
@@ -116,6 +118,7 @@
             // 
             this.btnrecord.BackColor = System.Drawing.Color.SeaGreen;
             this.btnrecord.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnrecord.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnrecord.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.btnrecord.Location = new System.Drawing.Point(20, 107);
             this.btnrecord.Margin = new System.Windows.Forms.Padding(4);
@@ -206,6 +209,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.Controls.Add(this.dataGridView2);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.button2);

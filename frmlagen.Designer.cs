@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             this.label2 = new System.Windows.Forms.Label();
-            this.textBox4 = new System.Windows.Forms.TextBox();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.button2 = new System.Windows.Forms.Button();
+            this.tbpassword = new System.Windows.Forms.TextBox();
+            this.tbusername = new System.Windows.Forms.TextBox();
+            this.btnlogin = new System.Windows.Forms.Button();
             this.label7 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
@@ -42,41 +42,42 @@
             // 
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.Font = new System.Drawing.Font("DejaVu Math TeX Gyre", 48F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 48F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.AliceBlue;
             this.label2.Location = new System.Drawing.Point(-43, -106);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(727, 342);
+            this.label2.Size = new System.Drawing.Size(558, 91);
             this.label2.TabIndex = 35;
             this.label2.Text = "Rent a Wheels";
             // 
-            // textBox4
+            // tbpassword
             // 
-            this.textBox4.Location = new System.Drawing.Point(796, 379);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(161, 22);
-            this.textBox4.TabIndex = 34;
-            this.textBox4.TextChanged += new System.EventHandler(this.textBox4_TextChanged);
+            this.tbpassword.Location = new System.Drawing.Point(796, 379);
+            this.tbpassword.Name = "tbpassword";
+            this.tbpassword.Size = new System.Drawing.Size(161, 22);
+            this.tbpassword.TabIndex = 34;
+            this.tbpassword.TextChanged += new System.EventHandler(this.textBox4_TextChanged);
             // 
-            // textBox3
+            // tbusername
             // 
-            this.textBox3.Location = new System.Drawing.Point(796, 337);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(161, 22);
-            this.textBox3.TabIndex = 33;
+            this.tbusername.Location = new System.Drawing.Point(796, 337);
+            this.tbusername.Name = "tbusername";
+            this.tbusername.Size = new System.Drawing.Size(161, 22);
+            this.tbusername.TabIndex = 33;
             // 
-            // button2
+            // btnlogin
             // 
-            this.button2.BackColor = System.Drawing.Color.MidnightBlue;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.button2.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.button2.Location = new System.Drawing.Point(796, 435);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(161, 36);
-            this.button2.TabIndex = 32;
-            this.button2.Text = "Log in";
-            this.button2.UseVisualStyleBackColor = false;
+            this.btnlogin.BackColor = System.Drawing.Color.MidnightBlue;
+            this.btnlogin.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnlogin.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnlogin.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnlogin.Location = new System.Drawing.Point(796, 435);
+            this.btnlogin.Name = "btnlogin";
+            this.btnlogin.Size = new System.Drawing.Size(161, 36);
+            this.btnlogin.TabIndex = 32;
+            this.btnlogin.Text = "Log in";
+            this.btnlogin.UseVisualStyleBackColor = false;
+            this.btnlogin.Click += new System.EventHandler(this.btnlogin_Click);
             // 
             // label7
             // 
@@ -132,9 +133,9 @@
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1097, 595);
             this.Controls.Add(this.label2);
-            this.Controls.Add(this.textBox4);
-            this.Controls.Add(this.textBox3);
-            this.Controls.Add(this.button2);
+            this.Controls.Add(this.tbpassword);
+            this.Controls.Add(this.tbusername);
+            this.Controls.Add(this.btnlogin);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.label5);
@@ -149,9 +150,9 @@
         #endregion
 
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox textBox4;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.TextBox tbpassword;
+        private System.Windows.Forms.TextBox tbusername;
+        private System.Windows.Forms.Button btnlogin;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
