@@ -77,6 +77,18 @@
     <Compile Include="frmAdmin.Designer.cs">
       <DependentUpon>frmAdmin.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmPrintInvoice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmPrintInvoice.Designer.cs">
+      <DependentUpon>frmPrintInvoice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmRecordPayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRecordPayment.Designer.cs">
+      <DependentUpon>frmRecordPayment.cs</DependentUpon>
+    </Compile>
     <Compile Include="LoginAsAdmin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -115,15 +127,17 @@
     <Compile Include="Rent.Designer.cs">
       <DependentUpon>Rent.cs</DependentUpon>
     </Compile>
-    <Compile Include="RentedCarsUc.Designer.cs" />
-    <Compile Include="RentedCarsUcTigDisplay.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
     <Compile Include="ReservedCarsUc.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="ReservedCarsUc.Designer.cs">
       <DependentUpon>ReservedCarsUc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ReturnForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReturnForm.Designer.cs">
+      <DependentUpon>ReturnForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Selection.cs">
       <SubType>Form</SubType>
@@ -174,6 +188,12 @@
     <EmbeddedResource Include="frmAdmin.resx">
       <DependentUpon>frmAdmin.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmPrintInvoice.resx">
+      <DependentUpon>frmPrintInvoice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRecordPayment.resx">
+      <DependentUpon>frmRecordPayment.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="LoginAsAdmin.resx">
       <DependentUpon>LoginAsAdmin.cs</DependentUpon>
     </EmbeddedResource>
@@ -205,6 +225,9 @@
     <EmbeddedResource Include="RentedCarsUc.resx" />
     <EmbeddedResource Include="ReservedCarsUc.resx">
       <DependentUpon>ReservedCarsUc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ReturnForm.resx">
+      <DependentUpon>ReturnForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Selection.resx">
       <DependentUpon>Selection.cs</DependentUpon>

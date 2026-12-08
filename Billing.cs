@@ -16,5 +16,22 @@ namespace rental
         {
             InitializeComponent();
         }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnrecord_Click(object sender, EventArgs e)
+        {
+            frmRecordPayment rpayment = new frmRecordPayment();
+            rpayment.Show();
+            this.Hide();
+        }
+
+        private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+           
+        }
     }
 }
