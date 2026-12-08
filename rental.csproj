@@ -77,6 +77,12 @@
     <Compile Include="frmAdmin.Designer.cs">
       <DependentUpon>frmAdmin.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmlagen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmlagen.Designer.cs">
+      <DependentUpon>frmlagen.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmPrintInvoice.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -127,6 +133,11 @@
     <Compile Include="Rent.Designer.cs">
       <DependentUpon>Rent.cs</DependentUpon>
     </Compile>
+    <Compile Include="RentedCarsUc.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RentedCarsUc.resx</DependentUpon>
+    </Compile>
     <Compile Include="ReservedCarsUc.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -151,6 +162,12 @@
     <Compile Include=".Designer.cs">
       <DependentUpon>DashboardAdmin.cs</DependentUpon>
       <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcDamageBilling.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcDamageBilling.Designer.cs">
+      <DependentUpon>UcDamageBilling.cs</DependentUpon>
     </Compile>
     <Compile Include="UCReport.cs">
       <SubType>UserControl</SubType>
@@ -188,6 +205,9 @@
     <EmbeddedResource Include="frmAdmin.resx">
       <DependentUpon>frmAdmin.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmlagen.resx">
+      <DependentUpon>frmlagen.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmPrintInvoice.resx">
       <DependentUpon>frmPrintInvoice.cs</DependentUpon>
     </EmbeddedResource>
@@ -222,7 +242,10 @@
     <EmbeddedResource Include="Rent.resx">
       <DependentUpon>Rent.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="RentedCarsUc.resx" />
+    <EmbeddedResource Include="RentedCarsUc.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RentedCarsUc.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReservedCarsUc.resx">
       <DependentUpon>ReservedCarsUc.cs</DependentUpon>
     </EmbeddedResource>
@@ -231,6 +254,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Selection.resx">
       <DependentUpon>Selection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UcDamageBilling.resx">
+      <DependentUpon>UcDamageBilling.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UCReport.resx">
       <DependentUpon>UCReport.cs</DependentUpon>
