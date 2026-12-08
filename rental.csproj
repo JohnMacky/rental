@@ -47,7 +47,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ActiveRentedUc.cs" />
+    <Compile Include="ActiveRentedUc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="ActiveRentedUc.Designer.cs">
       <DependentUpon>ActiveRentedUc.cs</DependentUpon>
     </Compile>
@@ -93,7 +95,15 @@
     <Compile Include="LogInAsAgent.Designer.cs">
       <DependentUpon>LogInAsAgent.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pickup_ReturnUc.cs" />
+    <Compile Include="Maintenance.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Maintenance.Designer.cs">
+      <DependentUpon>Maintenance.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Pickup_ReturnUc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="Pickup_ReturnUc.Designer.cs">
       <DependentUpon>Pickup_ReturnUc.cs</DependentUpon>
     </Compile>
@@ -106,8 +116,12 @@
       <DependentUpon>Rent.cs</DependentUpon>
     </Compile>
     <Compile Include="RentedCarsUc.Designer.cs" />
-    <Compile Include="RentedCarsUcTigDisplay.cs" />
-    <Compile Include="ReservedCarsUc.cs" />
+    <Compile Include="RentedCarsUcTigDisplay.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="ReservedCarsUc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="ReservedCarsUc.Designer.cs">
       <DependentUpon>ReservedCarsUc.cs</DependentUpon>
     </Compile>
@@ -168,6 +182,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="LogInAsAgent.resx">
       <DependentUpon>LogInAsAgent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Maintenance.resx">
+      <DependentUpon>Maintenance.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Pickup_ReturnUc.resx">
       <DependentUpon>Pickup_ReturnUc.cs</DependentUpon>
