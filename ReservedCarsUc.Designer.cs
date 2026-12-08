@@ -30,9 +30,6 @@
         {
             this.components = new System.ComponentModel.Container();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.RentalID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Customer = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Action = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.label3 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -53,6 +50,15 @@
             this.label10 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
+            this.RentalID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Status = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Transmission = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.VehicleID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Customer = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Vehicle = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DateToBePickedup = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DateTobeReturn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Action = new System.Windows.Forms.DataGridViewComboBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -66,35 +72,20 @@
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.RentalID,
+            this.Status,
+            this.Transmission,
+            this.VehicleID,
             this.Customer,
+            this.Vehicle,
+            this.DateToBePickedup,
+            this.DateTobeReturn,
             this.Action});
             this.dataGridView1.Location = new System.Drawing.Point(44, 296);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(1182, 319);
+            this.dataGridView1.Size = new System.Drawing.Size(1203, 319);
             this.dataGridView1.TabIndex = 0;
-            // 
-            // RentalID
-            // 
-            this.RentalID.HeaderText = "RentalID";
-            this.RentalID.MinimumWidth = 6;
-            this.RentalID.Name = "RentalID";
-            this.RentalID.Width = 125;
-            // 
-            // Customer
-            // 
-            this.Customer.HeaderText = "Customer";
-            this.Customer.MinimumWidth = 6;
-            this.Customer.Name = "Customer";
-            this.Customer.Width = 125;
-            // 
-            // Action
-            // 
-            this.Action.HeaderText = "Action";
-            this.Action.MinimumWidth = 6;
-            this.Action.Name = "Action";
-            this.Action.Width = 125;
             // 
             // groupBox1
             // 
@@ -299,6 +290,72 @@
             this.label12.TabIndex = 10;
             this.label12.Text = "Rented Cars";
             // 
+            // RentalID
+            // 
+            this.RentalID.HeaderText = "RentalID";
+            this.RentalID.MinimumWidth = 6;
+            this.RentalID.Name = "RentalID";
+            this.RentalID.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.RentalID.Width = 125;
+            // 
+            // Status
+            // 
+            this.Status.HeaderText = "Status";
+            this.Status.MinimumWidth = 6;
+            this.Status.Name = "Status";
+            this.Status.Width = 125;
+            // 
+            // Transmission
+            // 
+            this.Transmission.HeaderText = "TransmissionType";
+            this.Transmission.MinimumWidth = 6;
+            this.Transmission.Name = "Transmission";
+            this.Transmission.Width = 125;
+            // 
+            // VehicleID
+            // 
+            this.VehicleID.HeaderText = "VehicleID";
+            this.VehicleID.MinimumWidth = 6;
+            this.VehicleID.Name = "VehicleID";
+            this.VehicleID.Width = 125;
+            // 
+            // Customer
+            // 
+            this.Customer.HeaderText = "Customer";
+            this.Customer.MinimumWidth = 6;
+            this.Customer.Name = "Customer";
+            this.Customer.Width = 125;
+            // 
+            // Vehicle
+            // 
+            this.Vehicle.HeaderText = "Vehicle";
+            this.Vehicle.MinimumWidth = 6;
+            this.Vehicle.Name = "Vehicle";
+            this.Vehicle.Width = 125;
+            // 
+            // DateToBePickedup
+            // 
+            this.DateToBePickedup.HeaderText = "Date To Be Picked Up";
+            this.DateToBePickedup.MinimumWidth = 6;
+            this.DateToBePickedup.Name = "DateToBePickedup";
+            this.DateToBePickedup.Width = 125;
+            // 
+            // DateTobeReturn
+            // 
+            this.DateTobeReturn.HeaderText = "Date To Be Returned";
+            this.DateTobeReturn.MinimumWidth = 6;
+            this.DateTobeReturn.Name = "DateTobeReturn";
+            this.DateTobeReturn.Width = 125;
+            // 
+            // Action
+            // 
+            this.Action.HeaderText = "Action";
+            this.Action.MinimumWidth = 6;
+            this.Action.Name = "Action";
+            this.Action.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Action.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.Action.Width = 125;
+            // 
             // ReservedCarsUc
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -344,8 +401,6 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.ContextMenuStrip contextMenuStrip1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RentalID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Customer;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.Label label5;
@@ -356,7 +411,15 @@
         private System.Windows.Forms.GroupBox groupBox5;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label11;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Action;
         private System.Windows.Forms.Label label12;
+        private System.Windows.Forms.DataGridViewTextBoxColumn RentalID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Status;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Transmission;
+        private System.Windows.Forms.DataGridViewTextBoxColumn VehicleID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Customer;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Vehicle;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DateToBePickedup;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DateTobeReturn;
+        private System.Windows.Forms.DataGridViewComboBoxColumn Action;
     }
 }
