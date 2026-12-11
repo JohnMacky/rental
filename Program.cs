@@ -16,7 +16,7 @@ namespace rental
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmlagen());
+            Application.Run(new frmSelectLogin());
         }
     }
 }

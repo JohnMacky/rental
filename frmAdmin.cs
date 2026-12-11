@@ -74,8 +74,8 @@ namespace rental
 
         private void button1_Click(object sender, EventArgs e)
         {
-            var frmlogin = new frmlagen();
-            frmlogin.Show();
+            var selectlogin = new frmSelectLogin();
+            selectlogin.Show();
             this.Hide();
         }
 

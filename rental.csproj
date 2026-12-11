@@ -95,11 +95,11 @@
     <Compile Include="frmRecordPayment.Designer.cs">
       <DependentUpon>frmRecordPayment.cs</DependentUpon>
     </Compile>
-    <Compile Include="LoginAsAdmin.cs">
+    <Compile Include="frmLoginAgent.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="LoginAsAdmin.Designer.cs">
-      <DependentUpon>LoginAsAdmin.cs</DependentUpon>
+    <Compile Include="frmLoginAgent.Designer.cs">
+      <DependentUpon>frmLoginAgent.cs</DependentUpon>
     </Compile>
     <Compile Include="frmMain.cs">
       <SubType>Form</SubType>
@@ -107,11 +107,11 @@
     <Compile Include="frmMain.Designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
     </Compile>
-    <Compile Include="LogInAsAgent.cs">
+    <Compile Include="frmSelectLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="LogInAsAgent.Designer.cs">
-      <DependentUpon>LogInAsAgent.cs</DependentUpon>
+    <Compile Include="frmSelectLogin.Designer.cs">
+      <DependentUpon>frmSelectLogin.cs</DependentUpon>
     </Compile>
     <Compile Include="Maintenance.cs">
       <SubType>UserControl</SubType>
@@ -214,14 +214,14 @@
     <EmbeddedResource Include="frmRecordPayment.resx">
       <DependentUpon>frmRecordPayment.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="LoginAsAdmin.resx">
-      <DependentUpon>LoginAsAdmin.cs</DependentUpon>
+    <EmbeddedResource Include="frmLoginAgent.resx">
+      <DependentUpon>frmLoginAgent.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="LogInAsAgent.resx">
-      <DependentUpon>LogInAsAgent.cs</DependentUpon>
+    <EmbeddedResource Include="frmSelectLogin.resx">
+      <DependentUpon>frmSelectLogin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Maintenance.resx">
       <DependentUpon>Maintenance.cs</DependentUpon>
