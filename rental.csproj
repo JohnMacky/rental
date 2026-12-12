@@ -33,9 +33,52 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>packages\BouncyCastle.Cryptography.2.6.2\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf, Version=3.35.0.0, Culture=neutral, PublicKeyToken=a7d26565bac4d604, processorArchitecture=MSIL">
+      <HintPath>packages\Google.Protobuf.3.35.0\lib\net45\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>packages\K4os.Compression.LZ4.1.3.8\lib\net462\K4os.Compression.LZ4.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Compression.LZ4.Streams, Version=1.3.8.0, Culture=neutral, PublicKeyToken=2186fa9121ef231d, processorArchitecture=MSIL">
+      <HintPath>packages\K4os.Compression.LZ4.Streams.1.3.8\lib\net462\K4os.Compression.LZ4.Streams.dll</HintPath>
+    </Reference>
+    <Reference Include="K4os.Hash.xxHash, Version=1.0.8.0, Culture=neutral, PublicKeyToken=32cd54395057cec3, processorArchitecture=MSIL">
+      <HintPath>packages\K4os.Hash.xxHash.1.0.8\lib\net462\K4os.Hash.xxHash.dll</HintPath>
+    </Reference>
+    <Reference Include="MySql.Data, Version=26.10.0.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <HintPath>packages\MySql.Data.26.10.0\lib\net462\MySql.Data.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Buffers.4.6.0\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Configuration.ConfigurationManager, Version=10.0.0.8, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Configuration.ConfigurationManager.10.0.8\lib\net462\System.Configuration.ConfigurationManager.dll</HintPath>
+    </Reference>
     <Reference Include="System.Core" />
     <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.IO.Pipelines, Version=5.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.IO.Pipelines.5.0.2\lib\net461\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Memory.4.6.0\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.5.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Numerics.Vectors.4.6.0\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.6.1.0\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Transactions" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -45,8 +88,17 @@
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+    <Reference Include="ZstdSharp, Version=0.8.8.0, Culture=neutral, PublicKeyToken=8d151af33a4ad5cf, processorArchitecture=MSIL">
+      <HintPath>packages\ZstdSharp.Port.0.8.8\lib\net462\ZstdSharp.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccManagementUc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AccManagementUc.Designer.cs">
+      <DependentUpon>AccManagementUc.cs</DependentUpon>
+    </Compile>
     <Compile Include="ActiveRentedUc.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -71,11 +123,23 @@
     <Compile Include="AddCustomerInfo.Designer.cs">
       <DependentUpon>AddCustomerInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="FRMAddUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMAddUser.Designer.cs">
+      <DependentUpon>FRMAddUser.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmAdmin.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmAdmin.Designer.cs">
       <DependentUpon>frmAdmin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmlagen.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmlagen.Designer.cs">
+      <DependentUpon>frmlagen.cs</DependentUpon>
     </Compile>
     <Compile Include="frmPrintInvoice.cs">
       <SubType>Form</SubType>
@@ -89,11 +153,11 @@
     <Compile Include="frmRecordPayment.Designer.cs">
       <DependentUpon>frmRecordPayment.cs</DependentUpon>
     </Compile>
-    <Compile Include="LoginAsAdmin.cs">
+    <Compile Include="frmLoginAgent.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="LoginAsAdmin.Designer.cs">
-      <DependentUpon>LoginAsAdmin.cs</DependentUpon>
+    <Compile Include="frmLoginAgent.Designer.cs">
+      <DependentUpon>frmLoginAgent.cs</DependentUpon>
     </Compile>
     <Compile Include="frmMain.cs">
       <SubType>Form</SubType>
@@ -101,11 +165,11 @@
     <Compile Include="frmMain.Designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
     </Compile>
-    <Compile Include="LogInAsAgent.cs">
+    <Compile Include="frmSelectLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="LogInAsAgent.Designer.cs">
-      <DependentUpon>LogInAsAgent.cs</DependentUpon>
+    <Compile Include="frmSelectLogin.Designer.cs">
+      <DependentUpon>frmSelectLogin.cs</DependentUpon>
     </Compile>
     <Compile Include="Maintenance.cs">
       <SubType>UserControl</SubType>
@@ -126,6 +190,11 @@
     </Compile>
     <Compile Include="Rent.Designer.cs">
       <DependentUpon>Rent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RentedCarsUc.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RentedCarsUc.resx</DependentUpon>
     </Compile>
     <Compile Include="ReservedCarsUc.cs">
       <SubType>UserControl</SubType>
@@ -152,6 +221,12 @@
       <DependentUpon>DashboardAdmin.cs</DependentUpon>
       <SubType>UserControl</SubType>
     </Compile>
+    <Compile Include="UcDamageBilling.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UcDamageBilling.Designer.cs">
+      <DependentUpon>UcDamageBilling.cs</DependentUpon>
+    </Compile>
     <Compile Include="UCReport.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -164,12 +239,16 @@
     <Compile Include="UCReservation.Designer.cs">
       <DependentUpon>UCReservation.cs</DependentUpon>
     </Compile>
+    <Compile Include="Users.cs" />
     <Compile Include="VehicleStatus.cs">
       <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="VehicleStatus.Designer.cs">
       <DependentUpon>VehicleStatus.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="AccManagementUc.resx">
+      <DependentUpon>AccManagementUc.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ActiveRentedUc.resx">
       <DependentUpon>ActiveRentedUc.cs</DependentUpon>
     </EmbeddedResource>
@@ -185,8 +264,14 @@
     <EmbeddedResource Include="DashboardAdmin.resx">
       <DependentUpon>DashboardAdmin.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="FRMAddUser.resx">
+      <DependentUpon>FRMAddUser.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmAdmin.resx">
       <DependentUpon>frmAdmin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmlagen.resx">
+      <DependentUpon>frmlagen.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmPrintInvoice.resx">
       <DependentUpon>frmPrintInvoice.cs</DependentUpon>
@@ -194,14 +279,14 @@
     <EmbeddedResource Include="frmRecordPayment.resx">
       <DependentUpon>frmRecordPayment.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="LoginAsAdmin.resx">
-      <DependentUpon>LoginAsAdmin.cs</DependentUpon>
+    <EmbeddedResource Include="frmLoginAgent.resx">
+      <DependentUpon>frmLoginAgent.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="LogInAsAgent.resx">
-      <DependentUpon>LogInAsAgent.cs</DependentUpon>
+    <EmbeddedResource Include="frmSelectLogin.resx">
+      <DependentUpon>frmSelectLogin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Maintenance.resx">
       <DependentUpon>Maintenance.cs</DependentUpon>
@@ -222,7 +307,10 @@
     <EmbeddedResource Include="Rent.resx">
       <DependentUpon>Rent.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="RentedCarsUc.resx" />
+    <EmbeddedResource Include="RentedCarsUc.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RentedCarsUc.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
     <EmbeddedResource Include="ReservedCarsUc.resx">
       <DependentUpon>ReservedCarsUc.cs</DependentUpon>
     </EmbeddedResource>
@@ -231,6 +319,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Selection.resx">
       <DependentUpon>Selection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UcDamageBilling.resx">
+      <DependentUpon>UcDamageBilling.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UCReport.resx">
       <DependentUpon>UCReport.cs</DependentUpon>
@@ -241,6 +332,7 @@
     <EmbeddedResource Include="VehicleStatus.resx">
       <DependentUpon>VehicleStatus.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

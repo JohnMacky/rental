@@ -16,5 +16,12 @@ namespace rental
         {
             InitializeComponent();
         }
+
+        private void btnsubmit_Click(object sender, EventArgs e)
+        {
+            var returnfrm = new ReturnForm();
+            returnfrm.Show();
+            this.Hide();
+        }
     }
 }

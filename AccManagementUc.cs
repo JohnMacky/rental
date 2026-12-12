@@ -10,19 +10,19 @@ using System.Windows.Forms;
 
 namespace rental
 {
-    public partial class LoginAsAdmin : Form
+    public partial class AccManagementUc : UserControl
     {
-        public LoginAsAdmin()
+        public AccManagementUc()
         {
             InitializeComponent();
         }
 
-        private void label3_Click(object sender, EventArgs e)
+        private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e)
         {
 
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        private void AccManagementUc_Load(object sender, EventArgs e)
         {
 
         }

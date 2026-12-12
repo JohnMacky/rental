@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace rental
 {
-    public partial class LogInAsAgent : Form
+    public partial class FrmLogin : Form
     {
-        public LogInAsAgent()
+        public FrmLogin()
         {
             InitializeComponent();
         }
