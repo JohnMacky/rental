@@ -47,6 +47,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccManagementUc.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="AccManagementUc.Designer.cs">
+      <DependentUpon>AccManagementUc.cs</DependentUpon>
+    </Compile>
     <Compile Include="ActiveRentedUc.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -70,6 +76,12 @@
     </Compile>
     <Compile Include="AddCustomerInfo.Designer.cs">
       <DependentUpon>AddCustomerInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FRMAddUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FRMAddUser.Designer.cs">
+      <DependentUpon>FRMAddUser.cs</DependentUpon>
     </Compile>
     <Compile Include="frmAdmin.cs">
       <SubType>Form</SubType>
@@ -187,6 +199,9 @@
     <Compile Include="VehicleStatus.Designer.cs">
       <DependentUpon>VehicleStatus.cs</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="AccManagementUc.resx">
+      <DependentUpon>AccManagementUc.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ActiveRentedUc.resx">
       <DependentUpon>ActiveRentedUc.cs</DependentUpon>
     </EmbeddedResource>
@@ -201,6 +216,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="DashboardAdmin.resx">
       <DependentUpon>DashboardAdmin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FRMAddUser.resx">
+      <DependentUpon>FRMAddUser.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmAdmin.resx">
       <DependentUpon>frmAdmin.cs</DependentUpon>
