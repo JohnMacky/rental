@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace rental
 {
@@ -15,6 +16,8 @@ namespace rental
         public frmLoginAgent()
         {
             InitializeComponent();
+            tbAgentPass.UseSystemPasswordChar = true;
+            AcceptButton = btnloginAgent;
         }
 
         private void label3_Click(object sender, EventArgs e)
@@ -29,17 +32,46 @@ namespace rental
 
         private void btnloginAgent_Click(object sender, EventArgs e)
         {
-            if (tbAgentuser.Text == "agent" && tbAgentpass.Text == "agent123")
+            string username = tbAgentUser.Text.Trim();
+            string password = tbAgentPass.Text;
+
+            if (username == "" || password == "")
             {
-                MessageBox.Show("Login successfull!");
-                var adminform = new frmAdmin();
-                adminform.Show();
-                this.Hide();
+                MessageBox.Show("Please enter your username and password.");
+                return;
             }
-            else
+
+            string fullName;
+            try
             {
-                MessageBox.Show("Invaild username or password");
+                fullName = Users.Login(username, password, "RentalAgent");
             }
+            catch (MySqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message);
+                return;
+            }
+
+            if (fullName == null)
+            {
+                MessageBox.Show("Invalid username or password.");
+                tbAgentPass.Clear();
+                tbAgentPass.Focus();
+                return;
+            }
+
+            MessageBox.Show("Welcome, " + fullName + "!");
+
+            Hide();
+            using (var dashboard = new frmAdmin())
+            {
+                dashboard.ShowDialog();
+            }
+
+            // Closing the dashboard returns to the login screen
+            tbAgentPass.Clear();
+            Show();
         }
+    
     }
 }
