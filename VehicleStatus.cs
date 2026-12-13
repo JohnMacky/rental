@@ -31,7 +31,7 @@ namespace rental
             string word = txtSearch.Text.Trim().ToLower();
 
             dataGridView1.DataSource = Car.vehicleList
-                .Where(v => $"{v.CarID} {v.CarName} {v.CarModel} {v.CarNumber} {v.Category} {v.CarStatus}"
+                .Where(v => $"{v.CarID} {v.CarName} {v.CarModel} {v.CarNumber} {v.Category} {v.CarStatus} {v.CarColor} {v.VIN}"
                     .ToLower().Contains(word))
                 .Select(v => new
                 {
@@ -58,19 +58,47 @@ namespace rental
             txtCarID.Text = v.CarID.ToString();
             txtCarName.Text = v.CarName;
             txtModel.Text = v.CarModel;
+            txtNumber.Text = v.CarNumber;
             txtPrice.Text = v.RentPrice.ToString();
-            txtCategory.Text = v.Category;
+            txtStatus.Text = v.CarStatus;
+            txtColor.Text = v.CarColor;
+            txtVin.Text = v.VIN;
             txtCapacity.Text = v.SeatingCapacity.ToString();
             txtMileage.Text = v.Mileage.ToString();
-            txtStatus.Text = v.CarStatus;
+            txtCargoCapacity.Text = v.CargoCapacity.ToString();
+
+            SetCombo(cmbCategory, v.Category);
+            SetCombo(cmbFuelType, v.FuelType);
+            SetCombo(cmbTransmission, v.Transmission);
+
+            chkAirCondition.Checked = v.AirConditioning;
+            chkGps.Checked = v.GPS;
+            chkBluetooth.Checked = v.Bluetooth;
+            chkChildSeat.Checked = v.ChildSeat;
+            chkInsurance.Checked = v.Insurance;
+            chkFuelEffiency.Checked = v.FuelEfficiency;
+
             picVehicle.Image = v.Picture;
+        }
+
+        private void SetCombo(ComboBox box, string value)
+        {
+            box.Items.Clear();
+            box.Items.Add(value ?? "");
+            box.SelectedIndex = 0;
         }
 
         private void btnRent_Click(object sender, EventArgs e)
         {
-            if (SelectedCar == null || SelectedCar.CarStatus != "Available")
+            if (SelectedCar == null)
             {
-                MessageBox.Show("Select an available car first.");
+                MessageBox.Show("Click a car in the table first.");
+                return;
+            }
+
+            if (SelectedCar.CarStatus?.Trim().ToLower() != "available")
+            {
+                MessageBox.Show("This car is not available.");
                 return;
             }
 

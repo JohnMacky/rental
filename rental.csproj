@@ -123,7 +123,14 @@
     <Compile Include="AddCustomerInfo.Designer.cs">
       <DependentUpon>AddCustomerInfo.cs</DependentUpon>
     </Compile>
+    <Compile Include="Customer.cs" />
     <Compile Include="DBConnection.cs" />
+    <Compile Include="frmAddCustomer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmAddCustomer.Designer.cs">
+      <DependentUpon>frmAddCustomer.cs</DependentUpon>
+    </Compile>
     <Compile Include="FRMAddUser.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -192,6 +199,7 @@
     <Compile Include="Rent.Designer.cs">
       <DependentUpon>Rent.cs</DependentUpon>
     </Compile>
+    <Compile Include="RentalRecord.cs" />
     <Compile Include="RentedCarsUc.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -265,6 +273,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="DashboardAdmin.resx">
       <DependentUpon>DashboardAdmin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmAddCustomer.resx">
+      <DependentUpon>frmAddCustomer.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FRMAddUser.resx">
       <DependentUpon>FRMAddUser.cs</DependentUpon>

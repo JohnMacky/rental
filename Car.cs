@@ -15,6 +15,10 @@ namespace rental
         {
             InitializeComponent();
 
+            cmbStatus.Items.Clear();
+            cmbStatus.Items.AddRange(new object[] { "Available", "Rented", "Maintenance" });
+            cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
+
             cmbCategory.Items.Clear();
             cmbCategory.Items.AddRange(new object[] { "Sedan", "SUV", "Hatchback", "Van", "Pickup", "MPV" });
 
@@ -23,6 +27,7 @@ namespace rental
 
             cmbTransmission.Items.Clear();
             cmbTransmission.Items.AddRange(new object[] { "Manual", "Automatic", "CVT" });
+
             dataGridView1.Columns.Clear();
             dataGridView1.AutoGenerateColumns = true;
 
@@ -45,9 +50,6 @@ namespace rental
             Vehicle v = new Vehicle { CarID = nextCarID };
             if (!ReadFields(v)) return;
 
-            if (string.IsNullOrWhiteSpace(v.CarStatus))
-                v.CarStatus = "Available";
-
             vehicleList.Add(v);
             nextCarID++;
 
@@ -60,24 +62,16 @@ namespace rental
         {
             if (selectedVehicle == null)
             {
-                // New car
-                Vehicle v = new Vehicle { CarID = nextCarID };
-                if (!ReadFields(v)) return;
+                MessageBox.Show("Select a car in the table first.");
+                return;
+            }
 
-                vehicleList.Add(v);
-                nextCarID++;
-            }
-            else
-            {
-                // Existing car
-                if (!ReadFields(selectedVehicle)) return;
-            }
+            if (!ReadFields(selectedVehicle)) return;
 
             RefreshTable();
             ClearFields();
             MessageBox.Show("Vehicle saved.");
         }
-
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
@@ -131,7 +125,7 @@ namespace rental
             txtModel.Text = v.CarModel;
             txtNumber.Text = v.CarNumber;
             txtPrice.Text = v.RentPrice.ToString();
-            txtStatus.Text = v.CarStatus;
+            cmbStatus.Text = v.CarStatus;
             txtColor.Text = v.CarColor;
             txtVin.Text = v.VIN;
             cmbCategory.Text = v.Category;
@@ -140,7 +134,7 @@ namespace rental
             txtCapacity.Text = v.SeatingCapacity.ToString();
             txtMileage.Text = v.Mileage.ToString();
             txtCargoCapacity.Text = v.CargoCapacity.ToString();
-            btnSave.Enabled = true;
+
             chkAirCondition.Checked = v.AirConditioning;
             chkGps.Checked = v.GPS;
             chkBluetooth.Checked = v.Bluetooth;
@@ -148,6 +142,8 @@ namespace rental
             chkInsurance.Checked = v.Insurance;
             chkFuelEffiency.Checked = v.FuelEfficiency;
             picVehicle.Image = v.Picture;
+
+            btnSave.Enabled = true;
         }
 
         private bool ReadFields(Vehicle v)
@@ -165,7 +161,7 @@ namespace rental
             v.CarModel = txtModel.Text;
             v.CarNumber = txtNumber.Text;
             v.RentPrice = price;
-            v.CarStatus = txtStatus.Text;
+            v.CarStatus = cmbStatus.SelectedIndex < 0 ? "Available" : cmbStatus.Text;
             v.CarColor = txtColor.Text;
             v.VIN = txtVin.Text;
             v.Category = cmbCategory.Text;
@@ -182,11 +178,9 @@ namespace rental
             v.FuelEfficiency = chkFuelEffiency.Checked;
             v.Picture = picVehicle.Image;
             return true;
-     
         }
 
-      
-         private void RefreshTable()
+        private void RefreshTable()
         {
             dataGridView1.DataSource = null;
             dataGridView1.DataSource = new List<Vehicle>(vehicleList);
@@ -194,17 +188,16 @@ namespace rental
             if (dataGridView1.Columns.Contains("Picture"))
                 dataGridView1.Columns["Picture"].Visible = false;
         }
-        
 
         private void ClearFields()
         {
             foreach (TextBox box in new[] { txtCarID, txtCarName, txtModel, txtNumber,
-                txtPrice, txtStatus, txtColor, txtVin, txtCapacity, txtMileage,
-                txtCargoCapacity })
+                txtPrice, txtColor, txtVin, txtCapacity, txtMileage, txtCargoCapacity })
             {
                 box.Clear();
             }
 
+            cmbStatus.SelectedIndex = -1;
             cmbCategory.SelectedIndex = -1;
             cmbFuelType.SelectedIndex = -1;
             cmbTransmission.SelectedIndex = -1;

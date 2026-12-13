@@ -46,7 +46,6 @@
             this.txtCapacity = new System.Windows.Forms.TextBox();
             this.txtVin = new System.Windows.Forms.TextBox();
             this.txtColor = new System.Windows.Forms.TextBox();
-            this.txtStatus = new System.Windows.Forms.TextBox();
             this.txtPrice = new System.Windows.Forms.TextBox();
             this.txtNumber = new System.Windows.Forms.TextBox();
             this.txtModel = new System.Windows.Forms.TextBox();
@@ -74,6 +73,7 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.cmbStatus = new System.Windows.Forms.ComboBox();
             this.panel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle)).BeginInit();
@@ -99,6 +99,7 @@
             this.panel1.BackColor = System.Drawing.SystemColors.ButtonFace;
             this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panel1.Controls.Add(this.cmbStatus);
             this.panel1.Controls.Add(this.groupBox1);
             this.panel1.Controls.Add(this.cmbFuelType);
             this.panel1.Controls.Add(this.cmbTransmission);
@@ -107,7 +108,6 @@
             this.panel1.Controls.Add(this.txtCapacity);
             this.panel1.Controls.Add(this.txtVin);
             this.panel1.Controls.Add(this.txtColor);
-            this.panel1.Controls.Add(this.txtStatus);
             this.panel1.Controls.Add(this.txtPrice);
             this.panel1.Controls.Add(this.txtNumber);
             this.panel1.Controls.Add(this.txtModel);
@@ -296,14 +296,6 @@
             this.txtColor.Size = new System.Drawing.Size(193, 22);
             this.txtColor.TabIndex = 3;
             this.txtColor.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
-            // 
-            // txtStatus
-            // 
-            this.txtStatus.Location = new System.Drawing.Point(154, 271);
-            this.txtStatus.Name = "txtStatus";
-            this.txtStatus.Size = new System.Drawing.Size(193, 22);
-            this.txtStatus.TabIndex = 3;
-            this.txtStatus.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
             // txtPrice
             // 
@@ -585,6 +577,14 @@
             this.dataGridView1.TabIndex = 2;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
+            // cmbStatus
+            // 
+            this.cmbStatus.FormattingEnabled = true;
+            this.cmbStatus.Location = new System.Drawing.Point(155, 269);
+            this.cmbStatus.Name = "cmbStatus";
+            this.cmbStatus.Size = new System.Drawing.Size(191, 24);
+            this.cmbStatus.TabIndex = 6;
+            // 
             // Car
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -619,7 +619,6 @@
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.TextBox txtCarID;
-        private System.Windows.Forms.TextBox txtStatus;
         private System.Windows.Forms.TextBox txtPrice;
         private System.Windows.Forms.TextBox txtNumber;
         private System.Windows.Forms.TextBox txtModel;
@@ -653,5 +652,6 @@
         private System.Windows.Forms.Button btnInsert;
         private System.Windows.Forms.Button btnRemove;
         private System.Windows.Forms.TextBox txtMileage;
+        private System.Windows.Forms.ComboBox cmbStatus;
     }
 }

@@ -36,10 +36,10 @@
             this.vehiclesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.reportsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.maintenanceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.rentalpanel = new System.Windows.Forms.Panel();
-            this.button1 = new System.Windows.Forms.Button();
             this.rentalToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.rentedToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.rentalpanel = new System.Windows.Forms.Panel();
+            this.button1 = new System.Windows.Forms.Button();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -143,6 +143,26 @@
             this.maintenanceToolStripMenuItem.Text = "Reports";
             this.maintenanceToolStripMenuItem.Click += new System.EventHandler(this.maintenanceToolStripMenuItem_Click);
             // 
+            // rentalToolStripMenuItem1
+            // 
+            this.rentalToolStripMenuItem1.AutoSize = false;
+            this.rentalToolStripMenuItem1.Font = new System.Drawing.Font("Arial", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rentalToolStripMenuItem1.ForeColor = System.Drawing.Color.White;
+            this.rentalToolStripMenuItem1.Name = "rentalToolStripMenuItem1";
+            this.rentalToolStripMenuItem1.Size = new System.Drawing.Size(119, 40);
+            this.rentalToolStripMenuItem1.Text = "Rental";
+            this.rentalToolStripMenuItem1.Click += new System.EventHandler(this.rentalToolStripMenuItem1_Click);
+            // 
+            // rentedToolStripMenuItem
+            // 
+            this.rentedToolStripMenuItem.AutoSize = false;
+            this.rentedToolStripMenuItem.Font = new System.Drawing.Font("Arial", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.rentedToolStripMenuItem.ForeColor = System.Drawing.Color.White;
+            this.rentedToolStripMenuItem.Name = "rentedToolStripMenuItem";
+            this.rentedToolStripMenuItem.Size = new System.Drawing.Size(119, 40);
+            this.rentedToolStripMenuItem.Text = "Rented";
+            this.rentedToolStripMenuItem.Click += new System.EventHandler(this.rentedToolStripMenuItem_Click);
+            // 
             // rentalpanel
             // 
             this.rentalpanel.BackColor = System.Drawing.SystemColors.InactiveCaption;
@@ -167,26 +187,6 @@
             this.button1.Text = "Logout";
             this.button1.UseVisualStyleBackColor = false;
             this.button1.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // rentalToolStripMenuItem1
-            // 
-            this.rentalToolStripMenuItem1.AutoSize = false;
-            this.rentalToolStripMenuItem1.Font = new System.Drawing.Font("Arial", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rentalToolStripMenuItem1.ForeColor = System.Drawing.Color.White;
-            this.rentalToolStripMenuItem1.Name = "rentalToolStripMenuItem1";
-            this.rentalToolStripMenuItem1.Size = new System.Drawing.Size(119, 40);
-            this.rentalToolStripMenuItem1.Text = "Rental";
-            this.rentalToolStripMenuItem1.Click += new System.EventHandler(this.rentalToolStripMenuItem1_Click);
-            // 
-            // rentedToolStripMenuItem
-            // 
-            this.rentedToolStripMenuItem.AutoSize = false;
-            this.rentedToolStripMenuItem.Font = new System.Drawing.Font("Arial", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rentedToolStripMenuItem.ForeColor = System.Drawing.Color.White;
-            this.rentedToolStripMenuItem.Name = "rentedToolStripMenuItem";
-            this.rentedToolStripMenuItem.Size = new System.Drawing.Size(119, 40);
-            this.rentedToolStripMenuItem.Text = "Rented";
-            this.rentedToolStripMenuItem.Click += new System.EventHandler(this.rentedToolStripMenuItem_Click);
             // 
             // frmAdmin
             // 
