@@ -173,6 +173,12 @@
     <Compile Include="frmMain.Designer.cs">
       <DependentUpon>frmMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmRentalAgent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRentalAgent.Designer.cs">
+      <DependentUpon>frmRentalAgent.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmSelectLogin.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -297,6 +303,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmRentalAgent.resx">
+      <DependentUpon>frmRentalAgent.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmSelectLogin.resx">
       <DependentUpon>frmSelectLogin.cs</DependentUpon>

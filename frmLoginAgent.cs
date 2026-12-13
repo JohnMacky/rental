@@ -63,12 +63,11 @@ namespace rental
             MessageBox.Show("Welcome, " + fullName + "!");
 
             Hide();
-            using (var dashboard = new frmAdmin())
+            using (var dashboard = new frmRentalAgent())
             {
                 dashboard.ShowDialog();
             }
 
-            // Closing the dashboard returns to the login screen
             tbAgentPass.Clear();
             Show();
         }

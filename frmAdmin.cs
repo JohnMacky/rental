@@ -71,14 +71,7 @@ namespace rental
         {
             ShowPage(new Maintenance());
         }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            var selectlogin = new frmSelectLogin();
-            selectlogin.Show();
-            this.Hide();
-        }
-
+        
         private void rentalToolStripMenuItem1_Click(object sender, EventArgs e)
         {
             ShowPage(new VehicleStatus());
@@ -87,6 +80,24 @@ namespace rental
         private void rentedToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowPage(new ReservedCarsUc());
+        }
+
+        private void userToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var adduser = new FRMAddUser();
+            adduser.Show();
+            this.Hide();
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            DialogResult answer = MessageBox.Show("Are you sure you want to logout?", "Logout",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (answer == DialogResult.Yes)
+            {
+                Application.Restart();   
+            }
         }
     }
 }

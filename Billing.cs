@@ -17,33 +17,21 @@ namespace rental
             InitializeComponent();
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void btnrecord_Click(object sender, EventArgs e)
         {
-            frmRecordPayment rpayment = new frmRecordPayment();
-            rpayment.Show();
-            this.Hide();
-        }
-
-        private void dataGridView2_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-           
+            using (frmRecordPayment rpayment = new frmRecordPayment())
+            {
+                rpayment.ShowDialog(this);
+            }
         }
 
         private void btnprint_Click(object sender, EventArgs e)
         {
-            var frmprint = new frmPrintInvoice();
-            frmprint.Show();
-            this.Hide();
-        }
-
-        private void button1_Click_1(object sender, EventArgs e)
-        {
-
+            using (frmPrintInvoice print = new frmPrintInvoice())
+            {
+                print.ShowDialog(this);
+            }
         }
 
         private void btndamage_Click(object sender, EventArgs e)
