@@ -29,5 +29,12 @@ namespace rental
             agentlogin.Show();
             this.Hide();
         }
+
+        private void btnAddUser_Click(object sender, EventArgs e)
+        {
+            var addUser = new FRMAddUser();
+            addUser.Show();
+            this.Hide();
+        }
     }
 }
