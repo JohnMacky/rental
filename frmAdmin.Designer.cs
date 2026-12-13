@@ -166,6 +166,7 @@
             // rentalpanel
             // 
             this.rentalpanel.BackColor = System.Drawing.SystemColors.InactiveCaption;
+            this.rentalpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.rentalpanel.Location = new System.Drawing.Point(169, 0);
             this.rentalpanel.Margin = new System.Windows.Forms.Padding(4);
             this.rentalpanel.Name = "rentalpanel";
@@ -198,7 +199,8 @@
             this.Controls.Add(this.menuStrip1);
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frmAdmin";
-            this.Text = "frmAdmin";
+            this.Text = "Rental Management System";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.frmAdmin_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
