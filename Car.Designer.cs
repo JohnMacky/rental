@@ -31,35 +31,34 @@
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.checkBox6 = new System.Windows.Forms.CheckBox();
-            this.checkBox5 = new System.Windows.Forms.CheckBox();
-            this.checkBox4 = new System.Windows.Forms.CheckBox();
-            this.checkBox3 = new System.Windows.Forms.CheckBox();
-            this.textBox10 = new System.Windows.Forms.TextBox();
-            this.checkBox2 = new System.Windows.Forms.CheckBox();
-            this.checkBox1 = new System.Windows.Forms.CheckBox();
+            this.chkFuelEffiency = new System.Windows.Forms.CheckBox();
+            this.chkInsurance = new System.Windows.Forms.CheckBox();
+            this.chkChildSeat = new System.Windows.Forms.CheckBox();
+            this.chkBluetooth = new System.Windows.Forms.CheckBox();
+            this.txtCargoCapacity = new System.Windows.Forms.TextBox();
+            this.chkGps = new System.Windows.Forms.CheckBox();
+            this.chkAirCondition = new System.Windows.Forms.CheckBox();
             this.label16 = new System.Windows.Forms.Label();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
-            this.comboBox3 = new System.Windows.Forms.ComboBox();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.textBox11 = new System.Windows.Forms.TextBox();
-            this.textBox9 = new System.Windows.Forms.TextBox();
-            this.textBox8 = new System.Windows.Forms.TextBox();
-            this.textBox7 = new System.Windows.Forms.TextBox();
-            this.textBox6 = new System.Windows.Forms.TextBox();
-            this.textBox5 = new System.Windows.Forms.TextBox();
-            this.textBox4 = new System.Windows.Forms.TextBox();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.button7 = new System.Windows.Forms.Button();
-            this.button5 = new System.Windows.Forms.Button();
-            this.button4 = new System.Windows.Forms.Button();
-            this.button6 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.cmbFuelType = new System.Windows.Forms.ComboBox();
+            this.cmbTransmission = new System.Windows.Forms.ComboBox();
+            this.cmbCategory = new System.Windows.Forms.ComboBox();
+            this.txtMileage = new System.Windows.Forms.TextBox();
+            this.txtCapacity = new System.Windows.Forms.TextBox();
+            this.txtVin = new System.Windows.Forms.TextBox();
+            this.txtColor = new System.Windows.Forms.TextBox();
+            this.txtStatus = new System.Windows.Forms.TextBox();
+            this.txtPrice = new System.Windows.Forms.TextBox();
+            this.txtNumber = new System.Windows.Forms.TextBox();
+            this.txtModel = new System.Windows.Forms.TextBox();
+            this.txtCarName = new System.Windows.Forms.TextBox();
+            this.txtCarID = new System.Windows.Forms.TextBox();
+            this.btnInsert = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnRemove = new System.Windows.Forms.Button();
+            this.btnClear = new System.Windows.Forms.Button();
+            this.btnAdd = new System.Windows.Forms.Button();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.picVehicle = new System.Windows.Forms.PictureBox();
             this.label11 = new System.Windows.Forms.Label();
             this.label10 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
@@ -75,22 +74,9 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column6 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column8 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column11 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column12 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column13 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picVehicle)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -114,27 +100,26 @@
             this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.panel1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.panel1.Controls.Add(this.groupBox1);
-            this.panel1.Controls.Add(this.comboBox2);
-            this.panel1.Controls.Add(this.comboBox3);
-            this.panel1.Controls.Add(this.comboBox1);
-            this.panel1.Controls.Add(this.textBox11);
-            this.panel1.Controls.Add(this.textBox9);
-            this.panel1.Controls.Add(this.textBox8);
-            this.panel1.Controls.Add(this.textBox7);
-            this.panel1.Controls.Add(this.textBox6);
-            this.panel1.Controls.Add(this.textBox5);
-            this.panel1.Controls.Add(this.textBox4);
-            this.panel1.Controls.Add(this.textBox3);
-            this.panel1.Controls.Add(this.textBox2);
-            this.panel1.Controls.Add(this.textBox1);
-            this.panel1.Controls.Add(this.button7);
-            this.panel1.Controls.Add(this.button5);
-            this.panel1.Controls.Add(this.button4);
-            this.panel1.Controls.Add(this.button6);
-            this.panel1.Controls.Add(this.button3);
-            this.panel1.Controls.Add(this.button2);
-            this.panel1.Controls.Add(this.button1);
-            this.panel1.Controls.Add(this.pictureBox1);
+            this.panel1.Controls.Add(this.cmbFuelType);
+            this.panel1.Controls.Add(this.cmbTransmission);
+            this.panel1.Controls.Add(this.cmbCategory);
+            this.panel1.Controls.Add(this.txtMileage);
+            this.panel1.Controls.Add(this.txtCapacity);
+            this.panel1.Controls.Add(this.txtVin);
+            this.panel1.Controls.Add(this.txtColor);
+            this.panel1.Controls.Add(this.txtStatus);
+            this.panel1.Controls.Add(this.txtPrice);
+            this.panel1.Controls.Add(this.txtNumber);
+            this.panel1.Controls.Add(this.txtModel);
+            this.panel1.Controls.Add(this.txtCarName);
+            this.panel1.Controls.Add(this.txtCarID);
+            this.panel1.Controls.Add(this.btnInsert);
+            this.panel1.Controls.Add(this.btnDelete);
+            this.panel1.Controls.Add(this.btnRemove);
+            this.panel1.Controls.Add(this.btnClear);
+            this.panel1.Controls.Add(this.btnAdd);
+            this.panel1.Controls.Add(this.btnSave);
+            this.panel1.Controls.Add(this.picVehicle);
             this.panel1.Controls.Add(this.label11);
             this.panel1.Controls.Add(this.label10);
             this.panel1.Controls.Add(this.label9);
@@ -151,97 +136,97 @@
             this.panel1.Controls.Add(this.label2);
             this.panel1.Location = new System.Drawing.Point(18, 87);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1209, 470);
+            this.panel1.Size = new System.Drawing.Size(1209, 490);
             this.panel1.TabIndex = 1;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.groupBox1.Controls.Add(this.checkBox6);
-            this.groupBox1.Controls.Add(this.checkBox5);
-            this.groupBox1.Controls.Add(this.checkBox4);
-            this.groupBox1.Controls.Add(this.checkBox3);
-            this.groupBox1.Controls.Add(this.textBox10);
-            this.groupBox1.Controls.Add(this.checkBox2);
-            this.groupBox1.Controls.Add(this.checkBox1);
+            this.groupBox1.Controls.Add(this.chkFuelEffiency);
+            this.groupBox1.Controls.Add(this.chkInsurance);
+            this.groupBox1.Controls.Add(this.chkChildSeat);
+            this.groupBox1.Controls.Add(this.chkBluetooth);
+            this.groupBox1.Controls.Add(this.txtCargoCapacity);
+            this.groupBox1.Controls.Add(this.chkGps);
+            this.groupBox1.Controls.Add(this.chkAirCondition);
             this.groupBox1.Controls.Add(this.label16);
-            this.groupBox1.Location = new System.Drawing.Point(398, 156);
+            this.groupBox1.Location = new System.Drawing.Point(400, 164);
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.Size = new System.Drawing.Size(325, 249);
             this.groupBox1.TabIndex = 5;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Featured / Specification";
             // 
-            // checkBox6
+            // chkFuelEffiency
             // 
-            this.checkBox6.AutoSize = true;
-            this.checkBox6.Location = new System.Drawing.Point(17, 169);
-            this.checkBox6.Name = "checkBox6";
-            this.checkBox6.Size = new System.Drawing.Size(114, 20);
-            this.checkBox6.TabIndex = 0;
-            this.checkBox6.Text = "Fuel efficiency";
-            this.checkBox6.UseVisualStyleBackColor = true;
-            this.checkBox6.CheckedChanged += new System.EventHandler(this.checkBox5_CheckedChanged);
+            this.chkFuelEffiency.AutoSize = true;
+            this.chkFuelEffiency.Location = new System.Drawing.Point(17, 169);
+            this.chkFuelEffiency.Name = "chkFuelEffiency";
+            this.chkFuelEffiency.Size = new System.Drawing.Size(114, 20);
+            this.chkFuelEffiency.TabIndex = 0;
+            this.chkFuelEffiency.Text = "Fuel efficiency";
+            this.chkFuelEffiency.UseVisualStyleBackColor = true;
+            this.chkFuelEffiency.CheckedChanged += new System.EventHandler(this.checkBox5_CheckedChanged);
             // 
-            // checkBox5
+            // chkInsurance
             // 
-            this.checkBox5.AutoSize = true;
-            this.checkBox5.Location = new System.Drawing.Point(17, 143);
-            this.checkBox5.Name = "checkBox5";
-            this.checkBox5.Size = new System.Drawing.Size(202, 20);
-            this.checkBox5.TabIndex = 0;
-            this.checkBox5.Text = "Insurance coverage included";
-            this.checkBox5.UseVisualStyleBackColor = true;
-            this.checkBox5.CheckedChanged += new System.EventHandler(this.checkBox5_CheckedChanged);
+            this.chkInsurance.AutoSize = true;
+            this.chkInsurance.Location = new System.Drawing.Point(17, 143);
+            this.chkInsurance.Name = "chkInsurance";
+            this.chkInsurance.Size = new System.Drawing.Size(202, 20);
+            this.chkInsurance.TabIndex = 0;
+            this.chkInsurance.Text = "Insurance coverage included";
+            this.chkInsurance.UseVisualStyleBackColor = true;
+            this.chkInsurance.CheckedChanged += new System.EventHandler(this.checkBox5_CheckedChanged);
             // 
-            // checkBox4
+            // chkChildSeat
             // 
-            this.checkBox4.AutoSize = true;
-            this.checkBox4.Location = new System.Drawing.Point(17, 117);
-            this.checkBox4.Name = "checkBox4";
-            this.checkBox4.Size = new System.Drawing.Size(155, 20);
-            this.checkBox4.TabIndex = 0;
-            this.checkBox4.Text = "Child seat availability";
-            this.checkBox4.UseVisualStyleBackColor = true;
+            this.chkChildSeat.AutoSize = true;
+            this.chkChildSeat.Location = new System.Drawing.Point(17, 117);
+            this.chkChildSeat.Name = "chkChildSeat";
+            this.chkChildSeat.Size = new System.Drawing.Size(155, 20);
+            this.chkChildSeat.TabIndex = 0;
+            this.chkChildSeat.Text = "Child seat availability";
+            this.chkChildSeat.UseVisualStyleBackColor = true;
             // 
-            // checkBox3
+            // chkBluetooth
             // 
-            this.checkBox3.AutoSize = true;
-            this.checkBox3.Location = new System.Drawing.Point(17, 89);
-            this.checkBox3.Name = "checkBox3";
-            this.checkBox3.Size = new System.Drawing.Size(85, 20);
-            this.checkBox3.TabIndex = 0;
-            this.checkBox3.Text = "Bluetooth";
-            this.checkBox3.UseVisualStyleBackColor = true;
+            this.chkBluetooth.AutoSize = true;
+            this.chkBluetooth.Location = new System.Drawing.Point(17, 89);
+            this.chkBluetooth.Name = "chkBluetooth";
+            this.chkBluetooth.Size = new System.Drawing.Size(85, 20);
+            this.chkBluetooth.TabIndex = 0;
+            this.chkBluetooth.Text = "Bluetooth";
+            this.chkBluetooth.UseVisualStyleBackColor = true;
             // 
-            // textBox10
+            // txtCargoCapacity
             // 
-            this.textBox10.Location = new System.Drawing.Point(123, 199);
-            this.textBox10.Name = "textBox10";
-            this.textBox10.Size = new System.Drawing.Size(96, 22);
-            this.textBox10.TabIndex = 3;
-            this.textBox10.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.txtCargoCapacity.Location = new System.Drawing.Point(123, 199);
+            this.txtCargoCapacity.Name = "txtCargoCapacity";
+            this.txtCargoCapacity.Size = new System.Drawing.Size(96, 22);
+            this.txtCargoCapacity.TabIndex = 3;
+            this.txtCargoCapacity.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // checkBox2
+            // chkGps
             // 
-            this.checkBox2.AutoSize = true;
-            this.checkBox2.Location = new System.Drawing.Point(17, 63);
-            this.checkBox2.Name = "checkBox2";
-            this.checkBox2.Size = new System.Drawing.Size(125, 20);
-            this.checkBox2.TabIndex = 0;
-            this.checkBox2.Text = "GPS Navigation";
-            this.checkBox2.UseVisualStyleBackColor = true;
+            this.chkGps.AutoSize = true;
+            this.chkGps.Location = new System.Drawing.Point(17, 63);
+            this.chkGps.Name = "chkGps";
+            this.chkGps.Size = new System.Drawing.Size(125, 20);
+            this.chkGps.TabIndex = 0;
+            this.chkGps.Text = "GPS Navigation";
+            this.chkGps.UseVisualStyleBackColor = true;
             // 
-            // checkBox1
+            // chkAirCondition
             // 
-            this.checkBox1.AutoSize = true;
-            this.checkBox1.Location = new System.Drawing.Point(17, 37);
-            this.checkBox1.Name = "checkBox1";
-            this.checkBox1.Size = new System.Drawing.Size(120, 20);
-            this.checkBox1.TabIndex = 0;
-            this.checkBox1.Text = "Air conditioning";
-            this.checkBox1.UseVisualStyleBackColor = true;
+            this.chkAirCondition.AutoSize = true;
+            this.chkAirCondition.Location = new System.Drawing.Point(17, 37);
+            this.chkAirCondition.Name = "chkAirCondition";
+            this.chkAirCondition.Size = new System.Drawing.Size(120, 20);
+            this.chkAirCondition.TabIndex = 0;
+            this.chkAirCondition.Text = "Air conditioning";
+            this.chkAirCondition.UseVisualStyleBackColor = true;
             // 
             // label16
             // 
@@ -253,215 +238,201 @@
             this.label16.Text = "Cargo capacity";
             this.label16.Click += new System.EventHandler(this.label14_Click);
             // 
-            // comboBox2
+            // cmbFuelType
             // 
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(154, 427);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(193, 24);
-            this.comboBox2.TabIndex = 4;
-            this.comboBox2.SelectedIndexChanged += new System.EventHandler(this.comboBox2_SelectedIndexChanged);
+            this.cmbFuelType.FormattingEnabled = true;
+            this.cmbFuelType.Location = new System.Drawing.Point(154, 427);
+            this.cmbFuelType.Name = "cmbFuelType";
+            this.cmbFuelType.Size = new System.Drawing.Size(193, 24);
+            this.cmbFuelType.TabIndex = 4;
+            this.cmbFuelType.SelectedIndexChanged += new System.EventHandler(this.comboBox2_SelectedIndexChanged);
             // 
-            // comboBox3
+            // cmbTransmission
             // 
-            this.comboBox3.FormattingEnabled = true;
-            this.comboBox3.Location = new System.Drawing.Point(515, 28);
-            this.comboBox3.Name = "comboBox3";
-            this.comboBox3.Size = new System.Drawing.Size(202, 24);
-            this.comboBox3.TabIndex = 4;
-            this.comboBox3.SelectedIndexChanged += new System.EventHandler(this.comboBox3_SelectedIndexChanged);
+            this.cmbTransmission.FormattingEnabled = true;
+            this.cmbTransmission.Location = new System.Drawing.Point(515, 28);
+            this.cmbTransmission.Name = "cmbTransmission";
+            this.cmbTransmission.Size = new System.Drawing.Size(202, 24);
+            this.cmbTransmission.TabIndex = 4;
+            this.cmbTransmission.SelectedIndexChanged += new System.EventHandler(this.comboBox3_SelectedIndexChanged);
             // 
-            // comboBox1
+            // cmbCategory
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(154, 389);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(193, 24);
-            this.comboBox1.TabIndex = 4;
-            this.comboBox1.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
+            this.cmbCategory.FormattingEnabled = true;
+            this.cmbCategory.Location = new System.Drawing.Point(154, 389);
+            this.cmbCategory.Name = "cmbCategory";
+            this.cmbCategory.Size = new System.Drawing.Size(193, 24);
+            this.cmbCategory.TabIndex = 4;
+            this.cmbCategory.SelectedIndexChanged += new System.EventHandler(this.comboBox1_SelectedIndexChanged);
             // 
-            // textBox11
+            // txtMileage
             // 
-            this.textBox11.Location = new System.Drawing.Point(515, 112);
-            this.textBox11.Name = "textBox11";
-            this.textBox11.Size = new System.Drawing.Size(202, 22);
-            this.textBox11.TabIndex = 3;
-            this.textBox11.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.txtMileage.Location = new System.Drawing.Point(515, 112);
+            this.txtMileage.Name = "txtMileage";
+            this.txtMileage.Size = new System.Drawing.Size(202, 22);
+            this.txtMileage.TabIndex = 3;
+            this.txtMileage.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // textBox9
+            // txtCapacity
             // 
-            this.textBox9.Location = new System.Drawing.Point(515, 76);
-            this.textBox9.Name = "textBox9";
-            this.textBox9.Size = new System.Drawing.Size(202, 22);
-            this.textBox9.TabIndex = 3;
-            this.textBox9.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.txtCapacity.Location = new System.Drawing.Point(515, 76);
+            this.txtCapacity.Name = "txtCapacity";
+            this.txtCapacity.Size = new System.Drawing.Size(202, 22);
+            this.txtCapacity.TabIndex = 3;
+            this.txtCapacity.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // textBox8
+            // txtVin
             // 
-            this.textBox8.Location = new System.Drawing.Point(154, 352);
-            this.textBox8.Name = "textBox8";
-            this.textBox8.Size = new System.Drawing.Size(193, 22);
-            this.textBox8.TabIndex = 3;
-            this.textBox8.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.txtVin.Location = new System.Drawing.Point(154, 352);
+            this.txtVin.Name = "txtVin";
+            this.txtVin.Size = new System.Drawing.Size(193, 22);
+            this.txtVin.TabIndex = 3;
+            this.txtVin.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // textBox7
+            // txtColor
             // 
-            this.textBox7.Location = new System.Drawing.Point(154, 310);
-            this.textBox7.Name = "textBox7";
-            this.textBox7.Size = new System.Drawing.Size(193, 22);
-            this.textBox7.TabIndex = 3;
-            this.textBox7.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.txtColor.Location = new System.Drawing.Point(154, 310);
+            this.txtColor.Name = "txtColor";
+            this.txtColor.Size = new System.Drawing.Size(193, 22);
+            this.txtColor.TabIndex = 3;
+            this.txtColor.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // textBox6
+            // txtStatus
             // 
-            this.textBox6.Location = new System.Drawing.Point(154, 271);
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(193, 22);
-            this.textBox6.TabIndex = 3;
-            this.textBox6.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.txtStatus.Location = new System.Drawing.Point(154, 271);
+            this.txtStatus.Name = "txtStatus";
+            this.txtStatus.Size = new System.Drawing.Size(193, 22);
+            this.txtStatus.TabIndex = 3;
+            this.txtStatus.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // textBox5
+            // txtPrice
             // 
-            this.textBox5.Location = new System.Drawing.Point(154, 222);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(193, 22);
-            this.textBox5.TabIndex = 3;
-            this.textBox5.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.txtPrice.Location = new System.Drawing.Point(154, 222);
+            this.txtPrice.Name = "txtPrice";
+            this.txtPrice.Size = new System.Drawing.Size(193, 22);
+            this.txtPrice.TabIndex = 3;
+            this.txtPrice.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // textBox4
+            // txtNumber
             // 
-            this.textBox4.Location = new System.Drawing.Point(154, 172);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(193, 22);
-            this.textBox4.TabIndex = 3;
-            this.textBox4.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.txtNumber.Location = new System.Drawing.Point(154, 172);
+            this.txtNumber.Name = "txtNumber";
+            this.txtNumber.Size = new System.Drawing.Size(193, 22);
+            this.txtNumber.TabIndex = 3;
+            this.txtNumber.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // textBox3
+            // txtModel
             // 
-            this.textBox3.Location = new System.Drawing.Point(154, 122);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(193, 22);
-            this.textBox3.TabIndex = 3;
-            this.textBox3.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.txtModel.Location = new System.Drawing.Point(154, 122);
+            this.txtModel.Name = "txtModel";
+            this.txtModel.Size = new System.Drawing.Size(193, 22);
+            this.txtModel.TabIndex = 3;
+            this.txtModel.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // textBox2
+            // txtCarName
             // 
-            this.textBox2.Location = new System.Drawing.Point(154, 79);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(193, 22);
-            this.textBox2.TabIndex = 3;
-            this.textBox2.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.txtCarName.Location = new System.Drawing.Point(154, 79);
+            this.txtCarName.Name = "txtCarName";
+            this.txtCarName.Size = new System.Drawing.Size(193, 22);
+            this.txtCarName.TabIndex = 3;
+            this.txtCarName.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // textBox1
+            // txtCarID
             // 
-            this.textBox1.Location = new System.Drawing.Point(154, 24);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(193, 22);
-            this.textBox1.TabIndex = 3;
-            this.textBox1.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
+            this.txtCarID.Location = new System.Drawing.Point(154, 24);
+            this.txtCarID.Name = "txtCarID";
+            this.txtCarID.Size = new System.Drawing.Size(193, 22);
+            this.txtCarID.TabIndex = 3;
+            this.txtCarID.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
-            // button7
+            // btnInsert
             // 
-            this.button7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.button7.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button7.ForeColor = System.Drawing.Color.White;
-            this.button7.Location = new System.Drawing.Point(995, 358);
-            this.button7.Name = "button7";
-            this.button7.Size = new System.Drawing.Size(82, 30);
-            this.button7.TabIndex = 2;
-            this.button7.Text = "Insert";
-            this.button7.UseVisualStyleBackColor = false;
-            this.button7.Click += new System.EventHandler(this.button5_Click);
+            this.btnInsert.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnInsert.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnInsert.ForeColor = System.Drawing.Color.White;
+            this.btnInsert.Location = new System.Drawing.Point(995, 358);
+            this.btnInsert.Name = "btnInsert";
+            this.btnInsert.Size = new System.Drawing.Size(82, 30);
+            this.btnInsert.TabIndex = 2;
+            this.btnInsert.Text = "Insert";
+            this.btnInsert.UseVisualStyleBackColor = false;
+            this.btnInsert.Click += new System.EventHandler(this.button5_Click);
             // 
-            // button5
+            // btnDelete
             // 
-            this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button5.ForeColor = System.Drawing.Color.White;
-            this.button5.Location = new System.Drawing.Point(936, 430);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(82, 30);
-            this.button5.TabIndex = 2;
-            this.button5.Text = "Delete";
-            this.button5.UseVisualStyleBackColor = false;
-            this.button5.Click += new System.EventHandler(this.button5_Click);
+            this.btnDelete.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnDelete.ForeColor = System.Drawing.Color.White;
+            this.btnDelete.Location = new System.Drawing.Point(1090, 430);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(82, 30);
+            this.btnDelete.TabIndex = 2;
+            this.btnDelete.Text = "Delete";
+            this.btnDelete.UseVisualStyleBackColor = false;
+            this.btnDelete.Click += new System.EventHandler(this.button5_Click);
             // 
-            // button4
+            // btnRemove
             // 
-            this.button4.BackColor = System.Drawing.Color.RoyalBlue;
-            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button4.ForeColor = System.Drawing.Color.White;
-            this.button4.Location = new System.Drawing.Point(487, 430);
-            this.button4.Name = "button4";
-            this.button4.Size = new System.Drawing.Size(82, 30);
-            this.button4.TabIndex = 2;
-            this.button4.Text = "Update";
-            this.button4.UseVisualStyleBackColor = false;
-            this.button4.Click += new System.EventHandler(this.button4_Click);
+            this.btnRemove.BackColor = System.Drawing.SystemColors.Highlight;
+            this.btnRemove.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnRemove.ForeColor = System.Drawing.Color.White;
+            this.btnRemove.Location = new System.Drawing.Point(863, 358);
+            this.btnRemove.Name = "btnRemove";
+            this.btnRemove.Size = new System.Drawing.Size(82, 30);
+            this.btnRemove.TabIndex = 2;
+            this.btnRemove.Text = "Remove ";
+            this.btnRemove.UseVisualStyleBackColor = false;
+            this.btnRemove.Click += new System.EventHandler(this.button3_Click);
             // 
-            // button6
+            // btnClear
             // 
-            this.button6.BackColor = System.Drawing.SystemColors.Highlight;
-            this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button6.ForeColor = System.Drawing.Color.White;
-            this.button6.Location = new System.Drawing.Point(863, 358);
-            this.button6.Name = "button6";
-            this.button6.Size = new System.Drawing.Size(82, 30);
-            this.button6.TabIndex = 2;
-            this.button6.Text = "Remove ";
-            this.button6.UseVisualStyleBackColor = false;
-            this.button6.Click += new System.EventHandler(this.button3_Click);
+            this.btnClear.BackColor = System.Drawing.SystemColors.ControlDark;
+            this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnClear.ForeColor = System.Drawing.Color.White;
+            this.btnClear.Location = new System.Drawing.Point(980, 430);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(82, 30);
+            this.btnClear.TabIndex = 2;
+            this.btnClear.Text = "Clear";
+            this.btnClear.UseVisualStyleBackColor = false;
+            this.btnClear.Click += new System.EventHandler(this.button3_Click);
             // 
-            // button3
+            // btnAdd
             // 
-            this.button3.BackColor = System.Drawing.SystemColors.ControlDark;
-            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button3.ForeColor = System.Drawing.Color.White;
-            this.button3.Location = new System.Drawing.Point(826, 430);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(82, 30);
-            this.button3.TabIndex = 2;
-            this.button3.Text = "Clear";
-            this.button3.UseVisualStyleBackColor = false;
-            this.button3.Click += new System.EventHandler(this.button3_Click);
+            this.btnAdd.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
+            this.btnAdd.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnAdd.ForeColor = System.Drawing.Color.White;
+            this.btnAdd.Location = new System.Drawing.Point(864, 430);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Size = new System.Drawing.Size(82, 30);
+            this.btnAdd.TabIndex = 2;
+            this.btnAdd.Text = "Add";
+            this.btnAdd.UseVisualStyleBackColor = false;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
-            // button2
+            // btnSave
             // 
-            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.Location = new System.Drawing.Point(710, 430);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(82, 30);
-            this.button2.TabIndex = 2;
-            this.button2.Text = "Add";
-            this.button2.UseVisualStyleBackColor = false;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
+            this.btnSave.BackColor = System.Drawing.Color.ForestGreen;
+            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnSave.ForeColor = System.Drawing.Color.White;
+            this.btnSave.Location = new System.Drawing.Point(748, 430);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(82, 30);
+            this.btnSave.TabIndex = 2;
+            this.btnSave.Text = "Save";
+            this.btnSave.UseVisualStyleBackColor = false;
+            this.btnSave.Click += new System.EventHandler(this.button1_Click);
             // 
-            // button1
+            // picVehicle
             // 
-            this.button1.BackColor = System.Drawing.Color.ForestGreen;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(594, 430);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(82, 30);
-            this.button1.TabIndex = 2;
-            this.button1.Text = "Save";
-            this.button1.UseVisualStyleBackColor = false;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.BackColor = System.Drawing.Color.IndianRed;
-            this.pictureBox1.BackgroundImage = global::rental.Properties.Resources.landrover2_0;
-            this.pictureBox1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.pictureBox1.Location = new System.Drawing.Point(748, 24);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(424, 381);
-            this.pictureBox1.TabIndex = 1;
-            this.pictureBox1.TabStop = false;
-            this.pictureBox1.Click += new System.EventHandler(this.pictureBox1_Click);
+            this.picVehicle.BackColor = System.Drawing.Color.IndianRed;
+            this.picVehicle.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.picVehicle.Location = new System.Drawing.Point(748, 24);
+            this.picVehicle.Name = "picVehicle";
+            this.picVehicle.Size = new System.Drawing.Size(424, 381);
+            this.picVehicle.TabIndex = 1;
+            this.picVehicle.TabStop = false;
+            this.picVehicle.Click += new System.EventHandler(this.pictureBox1_Click);
             // 
             // label11
             // 
@@ -606,118 +577,13 @@
             // 
             this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Column1,
-            this.Column2,
-            this.Column3,
-            this.Column4,
-            this.Column5,
-            this.Column6,
-            this.Column7,
-            this.Column8,
-            this.Column9,
-            this.Column10,
-            this.Column11,
-            this.Column12,
-            this.Column13});
-            this.dataGridView1.Location = new System.Drawing.Point(18, 573);
+            this.dataGridView1.Location = new System.Drawing.Point(18, 606);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
             this.dataGridView1.Size = new System.Drawing.Size(1209, 156);
             this.dataGridView1.TabIndex = 2;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
-            // 
-            // Column1
-            // 
-            this.Column1.HeaderText = "CarID";
-            this.Column1.MinimumWidth = 6;
-            this.Column1.Name = "Column1";
-            this.Column1.Width = 125;
-            // 
-            // Column2
-            // 
-            this.Column2.HeaderText = "CarName";
-            this.Column2.MinimumWidth = 6;
-            this.Column2.Name = "Column2";
-            this.Column2.Width = 125;
-            // 
-            // Column3
-            // 
-            this.Column3.HeaderText = "CarNumber";
-            this.Column3.MinimumWidth = 6;
-            this.Column3.Name = "Column3";
-            this.Column3.Width = 125;
-            // 
-            // Column4
-            // 
-            this.Column4.HeaderText = "CarModel";
-            this.Column4.MinimumWidth = 6;
-            this.Column4.Name = "Column4";
-            this.Column4.Width = 125;
-            // 
-            // Column5
-            // 
-            this.Column5.HeaderText = "RentPrice";
-            this.Column5.MinimumWidth = 6;
-            this.Column5.Name = "Column5";
-            this.Column5.Width = 125;
-            // 
-            // Column6
-            // 
-            this.Column6.HeaderText = "CarStatus";
-            this.Column6.MinimumWidth = 6;
-            this.Column6.Name = "Column6";
-            this.Column6.Width = 125;
-            // 
-            // Column7
-            // 
-            this.Column7.HeaderText = "CarCategory";
-            this.Column7.MinimumWidth = 6;
-            this.Column7.Name = "Column7";
-            this.Column7.Width = 125;
-            // 
-            // Column8
-            // 
-            this.Column8.HeaderText = "VIN";
-            this.Column8.MinimumWidth = 6;
-            this.Column8.Name = "Column8";
-            this.Column8.Width = 125;
-            // 
-            // Column9
-            // 
-            this.Column9.HeaderText = "Category";
-            this.Column9.MinimumWidth = 6;
-            this.Column9.Name = "Column9";
-            this.Column9.Width = 125;
-            // 
-            // Column10
-            // 
-            this.Column10.HeaderText = "Fuel Type";
-            this.Column10.MinimumWidth = 6;
-            this.Column10.Name = "Column10";
-            this.Column10.Width = 125;
-            // 
-            // Column11
-            // 
-            this.Column11.HeaderText = "Transmission";
-            this.Column11.MinimumWidth = 6;
-            this.Column11.Name = "Column11";
-            this.Column11.Width = 125;
-            // 
-            // Column12
-            // 
-            this.Column12.HeaderText = "Seating Capacity";
-            this.Column12.MinimumWidth = 6;
-            this.Column12.Name = "Column12";
-            this.Column12.Width = 125;
-            // 
-            // Column13
-            // 
-            this.Column13.HeaderText = "Mileage";
-            this.Column13.MinimumWidth = 6;
-            this.Column13.Name = "Column13";
-            this.Column13.Width = 125;
             // 
             // Car
             // 
@@ -733,7 +599,7 @@
             this.panel1.PerformLayout();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picVehicle)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.ResumeLayout(false);
 
@@ -749,57 +615,43 @@
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.PictureBox picVehicle;
+        private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.TextBox textBox6;
-        private System.Windows.Forms.TextBox textBox5;
-        private System.Windows.Forms.TextBox textBox4;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.Button button4;
-        private System.Windows.Forms.Button button3;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.Button button5;
+        private System.Windows.Forms.TextBox txtCarID;
+        private System.Windows.Forms.TextBox txtStatus;
+        private System.Windows.Forms.TextBox txtPrice;
+        private System.Windows.Forms.TextBox txtNumber;
+        private System.Windows.Forms.TextBox txtModel;
+        private System.Windows.Forms.TextBox txtCarName;
+        private System.Windows.Forms.Button btnClear;
+        private System.Windows.Forms.Button btnAdd;
+        private System.Windows.Forms.Button btnDelete;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.TextBox textBox8;
-        private System.Windows.Forms.TextBox textBox7;
+        private System.Windows.Forms.TextBox txtVin;
+        private System.Windows.Forms.TextBox txtColor;
         private System.Windows.Forms.Label label9;
-        private System.Windows.Forms.ComboBox comboBox2;
-        private System.Windows.Forms.ComboBox comboBox3;
-        private System.Windows.Forms.ComboBox comboBox1;
+        private System.Windows.Forms.ComboBox cmbFuelType;
+        private System.Windows.Forms.ComboBox cmbTransmission;
+        private System.Windows.Forms.ComboBox cmbCategory;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label12;
-        private System.Windows.Forms.TextBox textBox10;
-        private System.Windows.Forms.TextBox textBox9;
+        private System.Windows.Forms.TextBox txtCargoCapacity;
+        private System.Windows.Forms.TextBox txtCapacity;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Label label13;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column6;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column7;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column8;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column9;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column10;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column11;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column12;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column13;
         private System.Windows.Forms.Label label15;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.CheckBox checkBox2;
-        private System.Windows.Forms.CheckBox checkBox1;
-        private System.Windows.Forms.CheckBox checkBox5;
-        private System.Windows.Forms.CheckBox checkBox4;
-        private System.Windows.Forms.CheckBox checkBox3;
-        private System.Windows.Forms.CheckBox checkBox6;
+        private System.Windows.Forms.CheckBox chkGps;
+        private System.Windows.Forms.CheckBox chkAirCondition;
+        private System.Windows.Forms.CheckBox chkInsurance;
+        private System.Windows.Forms.CheckBox chkChildSeat;
+        private System.Windows.Forms.CheckBox chkBluetooth;
+        private System.Windows.Forms.CheckBox chkFuelEffiency;
         private System.Windows.Forms.Label label16;
-        private System.Windows.Forms.Button button7;
-        private System.Windows.Forms.Button button6;
-        private System.Windows.Forms.TextBox textBox11;
+        private System.Windows.Forms.Button btnInsert;
+        private System.Windows.Forms.Button btnRemove;
+        private System.Windows.Forms.TextBox txtMileage;
     }
 }

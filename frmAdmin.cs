@@ -81,7 +81,7 @@ namespace rental
 
         private void rentalToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            ShowPage(new Rent());
+            ShowPage(new VehicleStatus());
         }
 
         private void rentedToolStripMenuItem_Click(object sender, EventArgs e)

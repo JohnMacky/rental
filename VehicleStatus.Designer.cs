@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.panel1 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
@@ -49,35 +48,27 @@
             this.gbCarInfo = new System.Windows.Forms.GroupBox();
             this.btnRent = new System.Windows.Forms.Button();
             this.label7 = new System.Windows.Forms.Label();
-            this.textBox6 = new System.Windows.Forms.TextBox();
+            this.txtStatus = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
-            this.textBox5 = new System.Windows.Forms.TextBox();
+            this.txtPrice = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
-            this.textBox4 = new System.Windows.Forms.TextBox();
-            this.textBox11 = new System.Windows.Forms.TextBox();
-            this.textBox9 = new System.Windows.Forms.TextBox();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.txtCategory = new System.Windows.Forms.TextBox();
+            this.txtMileage = new System.Windows.Forms.TextBox();
+            this.txtCapacity = new System.Windows.Forms.TextBox();
+            this.txtModel = new System.Windows.Forms.TextBox();
+            this.txtCarName = new System.Windows.Forms.TextBox();
+            this.txtCarID = new System.Windows.Forms.TextBox();
             this.label14 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.picVehicle = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             this.gbCarInfo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picVehicle)).BeginInit();
             this.SuspendLayout();
-            // 
-            // panel1
-            // 
-            this.panel1.BackgroundImage = global::rental.Properties.Resources.landrover2_0;
-            this.panel1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.panel1.Location = new System.Drawing.Point(779, 21);
-            this.panel1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(439, 287);
-            this.panel1.TabIndex = 1;
             // 
             // label1
             // 
@@ -229,23 +220,23 @@
             this.gbCarInfo.BackColor = System.Drawing.SystemColors.GradientInactiveCaption;
             this.gbCarInfo.Controls.Add(this.btnRent);
             this.gbCarInfo.Controls.Add(this.label7);
-            this.gbCarInfo.Controls.Add(this.textBox6);
+            this.gbCarInfo.Controls.Add(this.txtStatus);
             this.gbCarInfo.Controls.Add(this.label6);
-            this.gbCarInfo.Controls.Add(this.textBox5);
+            this.gbCarInfo.Controls.Add(this.txtPrice);
             this.gbCarInfo.Controls.Add(this.label5);
-            this.gbCarInfo.Controls.Add(this.panel1);
-            this.gbCarInfo.Controls.Add(this.textBox4);
-            this.gbCarInfo.Controls.Add(this.textBox11);
-            this.gbCarInfo.Controls.Add(this.textBox9);
-            this.gbCarInfo.Controls.Add(this.textBox3);
-            this.gbCarInfo.Controls.Add(this.textBox2);
-            this.gbCarInfo.Controls.Add(this.textBox1);
+            this.gbCarInfo.Controls.Add(this.txtCategory);
+            this.gbCarInfo.Controls.Add(this.txtMileage);
+            this.gbCarInfo.Controls.Add(this.txtCapacity);
+            this.gbCarInfo.Controls.Add(this.txtModel);
+            this.gbCarInfo.Controls.Add(this.txtCarName);
+            this.gbCarInfo.Controls.Add(this.txtCarID);
             this.gbCarInfo.Controls.Add(this.label14);
             this.gbCarInfo.Controls.Add(this.label13);
             this.gbCarInfo.Controls.Add(this.label12);
             this.gbCarInfo.Controls.Add(this.label4);
             this.gbCarInfo.Controls.Add(this.label3);
             this.gbCarInfo.Controls.Add(this.label2);
+            this.gbCarInfo.Controls.Add(this.picVehicle);
             this.gbCarInfo.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.gbCarInfo.Location = new System.Drawing.Point(3, 1);
             this.gbCarInfo.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
@@ -262,13 +253,14 @@
             this.btnRent.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnRent.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRent.ForeColor = System.Drawing.Color.White;
-            this.btnRent.Location = new System.Drawing.Point(913, 345);
+            this.btnRent.Location = new System.Drawing.Point(918, 376);
             this.btnRent.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnRent.Name = "btnRent";
             this.btnRent.Size = new System.Drawing.Size(189, 50);
             this.btnRent.TabIndex = 21;
             this.btnRent.Text = "Rent";
             this.btnRent.UseVisualStyleBackColor = false;
+            this.btnRent.Click += new System.EventHandler(this.btnRent_Click);
             // 
             // label7
             // 
@@ -278,13 +270,13 @@
             this.label7.Size = new System.Drawing.Size(0, 18);
             this.label7.TabIndex = 20;
             // 
-            // textBox6
+            // txtStatus
             // 
-            this.textBox6.Location = new System.Drawing.Point(467, 215);
-            this.textBox6.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(201, 24);
-            this.textBox6.TabIndex = 19;
+            this.txtStatus.Location = new System.Drawing.Point(467, 215);
+            this.txtStatus.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtStatus.Name = "txtStatus";
+            this.txtStatus.Size = new System.Drawing.Size(201, 24);
+            this.txtStatus.TabIndex = 19;
             // 
             // label6
             // 
@@ -296,13 +288,13 @@
             this.label6.TabIndex = 18;
             this.label6.Text = "Current Status";
             // 
-            // textBox5
+            // txtPrice
             // 
-            this.textBox5.Location = new System.Drawing.Point(105, 222);
-            this.textBox5.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(193, 24);
-            this.textBox5.TabIndex = 17;
+            this.txtPrice.Location = new System.Drawing.Point(105, 222);
+            this.txtPrice.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtPrice.Name = "txtPrice";
+            this.txtPrice.Size = new System.Drawing.Size(193, 24);
+            this.txtPrice.TabIndex = 17;
             // 
             // label5
             // 
@@ -314,53 +306,53 @@
             this.label5.TabIndex = 16;
             this.label5.Text = "Rent Price";
             // 
-            // textBox4
+            // txtCategory
             // 
-            this.textBox4.Location = new System.Drawing.Point(467, 78);
-            this.textBox4.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(201, 24);
-            this.textBox4.TabIndex = 15;
+            this.txtCategory.Location = new System.Drawing.Point(467, 78);
+            this.txtCategory.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtCategory.Name = "txtCategory";
+            this.txtCategory.Size = new System.Drawing.Size(201, 24);
+            this.txtCategory.TabIndex = 15;
             // 
-            // textBox11
+            // txtMileage
             // 
-            this.textBox11.Location = new System.Drawing.Point(467, 172);
-            this.textBox11.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.textBox11.Name = "textBox11";
-            this.textBox11.Size = new System.Drawing.Size(201, 24);
-            this.textBox11.TabIndex = 10;
+            this.txtMileage.Location = new System.Drawing.Point(467, 172);
+            this.txtMileage.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtMileage.Name = "txtMileage";
+            this.txtMileage.Size = new System.Drawing.Size(201, 24);
+            this.txtMileage.TabIndex = 10;
             // 
-            // textBox9
+            // txtCapacity
             // 
-            this.textBox9.Location = new System.Drawing.Point(467, 126);
-            this.textBox9.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.textBox9.Name = "textBox9";
-            this.textBox9.Size = new System.Drawing.Size(201, 24);
-            this.textBox9.TabIndex = 11;
+            this.txtCapacity.Location = new System.Drawing.Point(467, 126);
+            this.txtCapacity.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtCapacity.Name = "txtCapacity";
+            this.txtCapacity.Size = new System.Drawing.Size(201, 24);
+            this.txtCapacity.TabIndex = 11;
             // 
-            // textBox3
+            // txtModel
             // 
-            this.textBox3.Location = new System.Drawing.Point(105, 172);
-            this.textBox3.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(193, 24);
-            this.textBox3.TabIndex = 12;
+            this.txtModel.Location = new System.Drawing.Point(105, 172);
+            this.txtModel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtModel.Name = "txtModel";
+            this.txtModel.Size = new System.Drawing.Size(193, 24);
+            this.txtModel.TabIndex = 12;
             // 
-            // textBox2
+            // txtCarName
             // 
-            this.textBox2.Location = new System.Drawing.Point(105, 129);
-            this.textBox2.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(193, 24);
-            this.textBox2.TabIndex = 13;
+            this.txtCarName.Location = new System.Drawing.Point(105, 129);
+            this.txtCarName.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtCarName.Name = "txtCarName";
+            this.txtCarName.Size = new System.Drawing.Size(193, 24);
+            this.txtCarName.TabIndex = 13;
             // 
-            // textBox1
+            // txtCarID
             // 
-            this.textBox1.Location = new System.Drawing.Point(105, 74);
-            this.textBox1.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(193, 24);
-            this.textBox1.TabIndex = 14;
+            this.txtCarID.Location = new System.Drawing.Point(105, 74);
+            this.txtCarID.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtCarID.Name = "txtCarID";
+            this.txtCarID.Size = new System.Drawing.Size(193, 24);
+            this.txtCarID.TabIndex = 14;
             // 
             // label14
             // 
@@ -422,6 +414,16 @@
             this.label2.TabIndex = 9;
             this.label2.Text = "CarID";
             // 
+            // picVehicle
+            // 
+            this.picVehicle.BackColor = System.Drawing.Color.IndianRed;
+            this.picVehicle.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.picVehicle.Location = new System.Drawing.Point(835, 22);
+            this.picVehicle.Name = "picVehicle";
+            this.picVehicle.Size = new System.Drawing.Size(356, 316);
+            this.picVehicle.TabIndex = 22;
+            this.picVehicle.TabStop = false;
+            // 
             // VehicleStatus
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -438,13 +440,13 @@
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
             this.gbCarInfo.ResumeLayout(false);
             this.gbCarInfo.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picVehicle)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-        private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.DataGridView dataGridView1;
@@ -463,23 +465,24 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column13;
         private System.Windows.Forms.Button btnSearch;
         private System.Windows.Forms.GroupBox gbCarInfo;
-        private System.Windows.Forms.TextBox textBox11;
-        private System.Windows.Forms.TextBox textBox9;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txtMileage;
+        private System.Windows.Forms.TextBox txtCapacity;
+        private System.Windows.Forms.TextBox txtModel;
+        private System.Windows.Forms.TextBox txtCarName;
+        private System.Windows.Forms.TextBox txtCarID;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.TextBox textBox6;
+        private System.Windows.Forms.TextBox txtStatus;
         private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.TextBox textBox5;
+        private System.Windows.Forms.TextBox txtPrice;
         private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.TextBox textBox4;
+        private System.Windows.Forms.TextBox txtCategory;
         private System.Windows.Forms.Button btnRent;
         private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.PictureBox picVehicle;
     }
 }

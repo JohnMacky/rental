@@ -86,7 +86,7 @@
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(1203, 319);
+            this.dataGridView1.Size = new System.Drawing.Size(1182, 319);
             this.dataGridView1.TabIndex = 0;
             // 
             // RentalID
