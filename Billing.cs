@@ -2,6 +2,7 @@
 using System.Drawing;                // sizes and positions
 using System.Linq;                   // lets us search a list
 using System.Windows.Forms;          // buttons, tables, screens
+using MySql.Data.MySqlClient;
 
 namespace rental                     // same "family name" as your project
 {
@@ -52,53 +53,72 @@ namespace rental                     // same "family name" as your project
             dgvLines.Columns.Add("Description", "Description");
             dgvLines.Columns.Add("Amount", "Amount");
 
-            foreach (DataGridView table in new[] { dgvInvoices, dgvLines })  // both tables
+            foreach (DataGridView table in new[] { dgvInvoices, dgvLines })  
             {
-                table.ReadOnly = true;                  // no typing inside
-                table.AllowUserToAddRows = false;       // removes the empty * row
-                table.MultiSelect = false;              // pick only one row
-                table.SelectionMode = DataGridViewSelectionMode.FullRowSelect;     // highlight whole row
-                table.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;  // fill the width
+                table.ReadOnly = true;                 
+                table.AllowUserToAddRows = false;       
+                table.MultiSelect = false;             
+                table.SelectionMode = DataGridViewSelectionMode.FullRowSelect;    
+                table.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;  
             }
         }
 
-        private void ShowInvoices()                // puts invoices in the top table
+        private void ShowInvoices()              
         {
-            Invoice.SyncAll();                     // makes invoices from the rentals
-            dgvInvoices.Rows.Clear();              // empty both tables first
+            try
+            {
+                Invoice.All = new BillingManager().GetInvoices();
+            }
+            catch (MySqlException ex)
+            {
+                MessageBox.Show("Could not load billing data from the database: " + ex.Message,
+                    "Billing error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            dgvInvoices.Rows.Clear();             
             dgvLines.Rows.Clear();
 
-            foreach (Invoice inv in Invoice.All)   // go through every invoice
+            foreach (Invoice inv in Invoice.All)   
             {
-                dgvInvoices.Rows.Add(              // one row, same order as the columns
+                dgvInvoices.Rows.Add(              
                     inv.InvoiceID,
                     inv.Customer,
                     inv.Rental,
-                    inv.Subtotal.ToString("N2"),   // N2 = show 2 decimals
+                    inv.Subtotal.ToString("N2"),   
                     inv.Deposit.ToString("N2"),
                     inv.Paid.ToString("N2"),
                     inv.Outstanding.ToString("N2"),
                     inv.Status);
             }
 
-            dgvInvoices.ClearSelection();          // nothing highlighted at first
+            dgvInvoices.ClearSelection();         
         }
 
-        private Invoice GetClickedInvoice()        // finds the invoice on the current row
+        private bool TryGetDatabaseRentalId(string rentalId, out int databaseId)
         {
-            if (dgvInvoices.CurrentRow == null) return null;   // no row, so nothing
-            string id = dgvInvoices.CurrentRow.Cells["InvoiceID"].Value?.ToString();
-            return Invoice.All.FirstOrDefault(x => x.InvoiceID == id);   // match the number
+            databaseId = 0;
+            return !string.IsNullOrEmpty(rentalId)
+                && rentalId.StartsWith("R", StringComparison.Ordinal)
+                && int.TryParse(rentalId.Substring(1), out databaseId)
+                && databaseId > 0;
         }
 
-        private void ShowDetails()                 // fills the bottom table
+        private Invoice GetClickedInvoice()        
+        {
+            if (dgvInvoices.CurrentRow == null) return null;   
+            string id = dgvInvoices.CurrentRow.Cells["InvoiceID"].Value?.ToString();
+            return Invoice.All.FirstOrDefault(x => x.InvoiceID == id);  
+        }
+
+        private void ShowDetails()                 
         {
             Invoice inv = GetClickedInvoice();
             if (inv == null) return;
 
-            dgvLines.Rows.Clear();                 // remove the old details
+            dgvLines.Rows.Clear();                 
 
-            // each line is: Description, Amount
+          
             dgvLines.Rows.Add("Rental charges (" + inv.PlannedDays + " day/s x " + inv.Rate.ToString("N2") + ")",
                               inv.RentalCharges.ToString("N2"));
             dgvLines.Rows.Add("Late fee", inv.LateFee.ToString("N2"));
@@ -113,9 +133,9 @@ namespace rental                     // same "family name" as your project
             dgvLines.ClearSelection();
         }
 
-        private void LayoutBilling()               // decides where things sit
+        private void LayoutBilling()             
         {
-            int margin = 24;                       // space from the edges
+            int margin = 24;                     
             int contentWidth = Math.Max(300, ClientSize.Width - margin * 2);
             int firstGridHeight = Math.Max(160, (ClientSize.Height - 220) / 2);
             int secondGridTop = 142 + firstGridHeight + 16;
@@ -132,51 +152,73 @@ namespace rental                     // same "family name" as your project
             label9.Location = new Point(Math.Max(12, panel1.ClientSize.Width - label9.Width - 20), 19);
         }
 
-        private void btnrecord_Click(object sender, EventArgs e)   // Record button
+        private void btnrecord_Click(object sender, EventArgs e)   
         {
-            Invoice inv = GetClickedInvoice();          // which invoice did you click?
-            if (inv == null)                            // none
+            Invoice inv = GetClickedInvoice();          
+            if (inv == null)                           
             {
                 MessageBox.Show("Click an invoice in the table first.");
-                return;                                 // stop here
+                return;                               
             }
-            if (inv.Outstanding == 0)                   // nothing left to pay
+            if (inv.Outstanding == 0)                 
             {
                 MessageBox.Show("This invoice has no balance.");
                 return;
             }
 
-            using (frmRecordPayment rpayment = new frmRecordPayment())   // make the payment window
+            using (frmRecordPayment rpayment = new frmRecordPayment())  
             {
-                // open it and wait. If you did not press Record (OK), stop
+               
                 if (rpayment.ShowDialog(this) != DialogResult.OK) return;
 
-                if (rpayment.Amount > inv.Outstanding)  // typed more than what is owed
+                if (rpayment.Amount > inv.Outstanding)  
                 {
                     MessageBox.Show("Amount is more than the balance: " + inv.Outstanding.ToString("N2"));
                     return;
                 }
 
-                inv.AddPayment(rpayment.Amount);        // add to Paid, lower Outstanding
+                if (!TryGetDatabaseRentalId(inv.Rental, out int rentalId))
+                {
+                    MessageBox.Show("The rental ID " + inv.Rental + " is not a valid database rental ID.");
+                    return;
+                }
 
-                // write down how they paid
+                try
+                {
+                    new BillingManager().Pay(rentalId, rpayment.Amount, rpayment.Method);
+                }
+                catch (MySqlException ex)
+                {
+                    MessageBox.Show("Could not record the payment: " + ex.Message,
+                        "Billing error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                catch (InvalidOperationException ex)
+                {
+                    MessageBox.Show(ex.Message, "Billing error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                inv.AddPayment(rpayment.Amount);    
+
+            
                 string note = "Paid " + rpayment.Amount.ToString("N2") + " by " + rpayment.Method;
                 inv.Notes = inv.Notes == "" ? note : inv.Notes + "; " + note;
             }
 
-            ShowInvoices();                             // refresh the top table
+            ShowInvoices();                         
 
-            foreach (DataGridViewRow row in dgvInvoices.Rows)   // look at each row
+            foreach (DataGridViewRow row in dgvInvoices.Rows)  
             {
-                if (row.Cells["InvoiceID"].Value.ToString() == inv.InvoiceID)  // the one you paid
+                if (row.Cells["InvoiceID"].Value.ToString() == inv.InvoiceID)  
                 {
-                    dgvInvoices.CurrentCell = row.Cells[0];     // select it again
-                    ShowDetails();                              // refresh the bottom table
+                    dgvInvoices.CurrentCell = row.Cells[0];     
+                    ShowDetails();                             
                 }
             }
         }
 
-        private void btnprint_Click(object sender, EventArgs e)    // Print Invoice button
+        private void btnprint_Click(object sender, EventArgs e)    
         {
             Invoice inv = GetClickedInvoice();
             if (inv == null)
@@ -191,13 +233,13 @@ namespace rental                     // same "family name" as your project
             }
         }
 
-        private void btndamage_Click(object sender, EventArgs e)   // Damage Billing button
+        private void btndamage_Click(object sender, EventArgs e)  
         {
             using (frmDamageBilling damage = new frmDamageBilling())
             {
                 damage.ShowDialog(this);
             }
-            ShowInvoices();                        // refresh the numbers
+            ShowInvoices();                       
         }
     }
 }

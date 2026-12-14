@@ -38,7 +38,12 @@ namespace rental
             btnSearch.Click += (s, e) => ShowCars();
             txtSearch.TextChanged += (s, e) => ShowCars();
             dataGridView1.CellClick += dataGridView1_CellClick;
-            this.Load += (s, e) => { SelectedCar = null; ShowCars(); };
+            this.Load += (s, e) =>
+            {
+                SelectedCar = null;
+                Car.vehicleList = VehicleData.Load();
+                ShowCars();
+            };
             gbCarInfo.Anchor = AnchorStyles.Top;
             txtSearch.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
             btnSearch.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;

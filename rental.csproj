@@ -124,6 +124,7 @@
       <DependentUpon>AddCustomerInfo.cs</DependentUpon>
     </Compile>
     <Compile Include="Customer.cs" />
+    <Compile Include="Database\MySQL.cs" />
     <Compile Include="frmDamageBilling.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -198,6 +199,10 @@
     <Compile Include="Maintenance.Designer.cs">
       <DependentUpon>Maintenance.cs</DependentUpon>
     </Compile>
+    <Compile Include="Manager\BaseManager.cs" />
+    <Compile Include="Manager\BillingManager.cs" />
+    <Compile Include="Manager\CustomerManager.cs" />
+    <Compile Include="Manager\VehicleManager.cs" />
     <Compile Include="Pickup_ReturnUc.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -263,6 +268,7 @@
     </Compile>
     <Compile Include="Vehicle.cs" />
     <Compile Include="Users.cs" />
+    <Compile Include="VehicleData.cs" />
     <Compile Include="VehicleStatus.cs">
       <SubType>UserControl</SubType>
     </Compile>

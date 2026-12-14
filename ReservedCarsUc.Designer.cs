@@ -284,7 +284,6 @@
             this.btnsubmit.TabIndex = 13;
             this.btnsubmit.Text = "Submit";
             this.btnsubmit.UseVisualStyleBackColor = false;
-  
             // 
             // ReservedCarsUc
             // 

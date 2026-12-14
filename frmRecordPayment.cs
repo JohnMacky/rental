@@ -1,54 +1,53 @@
-﻿using System;                        // basic tools
-using System.Windows.Forms;          // windows, boxes, buttons
+﻿using System;                       
+using System.Windows.Forms;        
 
 namespace rental
 {
     public partial class frmRecordPayment : Form
     {
-        public decimal Amount { get; private set; }   // money typed in
-        public string Method { get; private set; }    // Cash, GCash, and so on
-
-        public frmRecordPayment()            // runs when the window is made
+        public decimal Amount { get; private set; }   
+        public string Method { get; private set; }   
+        public frmRecordPayment()            
         {
-            InitializeComponent();           // draws the window
+            InitializeComponent();          
 
-            StartPosition = FormStartPosition.CenterParent;   // open in the middle
+            StartPosition = FormStartPosition.CenterParent;   
 
-            cbMethod.DropDownStyle = ComboBoxStyle.DropDownList;   // choose only, no typing
-            cbMethod.Items.Clear();                                // empty the list
+            cbMethod.DropDownStyle = ComboBoxStyle.DropDownList;   
+            cbMethod.Items.Clear();                                
             cbMethod.Items.AddRange(new object[] { "Cash", "GCash", "Card", "Bank Transfer" });
         }
 
         private void frmRecordPayment_Load(object sender, EventArgs e)
         {
-            // empty, but keep it: the Designer file looks for it
+     
         }
 
-        private void btnRecord_Click(object sender, EventArgs e)   // Record button
+        private void btnRecord_Click(object sender, EventArgs e)   
         {
-            // is it a number, and more than 0?
+          
             if (!decimal.TryParse(tbAmount.Text, out decimal value) || value <= 0)
             {
                 MessageBox.Show("Please enter a valid amount.");
-                tbAmount.Focus();            // put the cursor back in the box
-                return;                      // stop here
+                tbAmount.Focus();           
+                return;                    
             }
 
-            if (cbMethod.SelectedIndex == -1)   // -1 means nothing chosen
+            if (cbMethod.SelectedIndex == -1)   
             {
                 MessageBox.Show("Please select a payment method.");
                 cbMethod.Focus();
                 return;
             }
 
-            Amount = value;                  // remember the money
-            Method = cbMethod.Text;          // remember how they paid
-            DialogResult = DialogResult.OK;  // close and say "it worked"
+            Amount = value;                  
+            Method = cbMethod.Text;          
+            DialogResult = DialogResult.OK;  
         }
 
-        private void btnCancel_Click_1(object sender, EventArgs e)   // Cancel button
+        private void btnCancel_Click_1(object sender, EventArgs e)   
         {
-            DialogResult = DialogResult.Cancel;   // close without saving
+            DialogResult = DialogResult.Cancel;   
         }
     }
 }

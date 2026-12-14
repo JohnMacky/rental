@@ -12,30 +12,26 @@ namespace rental
 {
     public partial class ReturnForm : Form
     {
-        private readonly RentalRecord rental;     // the rental being returned
-
-        // keeps the Designer happy
+        private readonly RentalRecord rental;     
+        
         public ReturnForm()
         {
             InitializeComponent();
         }
 
-        // used by the Rental Overview screen
         public ReturnForm(RentalRecord r) : this()
         {
             rental = r;
 
-            // the long box at the top shows which rental is being returned
             txtRentalInfo.Text = $"{r.RentalID}  |  {r.Customer}  |  {r.Vehicle}";
             txtRentalInfo.ReadOnly = true;
 
-            // fill the dropdowns if they are empty
             if (cboFuel.Items.Count == 0)
                 cboFuel.Items.AddRange(new object[] { "Empty", "1/4", "1/2", "3/4", "Full" });
             if (cboDamage.Items.Count == 0)
                 cboDamage.Items.AddRange(new object[] { "None", "Scratch", "Dent", "Broken glass", "Interior damage", "Other" });
 
-            dtpReturned.Value = DateTime.Today;   // date returned starts as today
+            dtpReturned.Value = DateTime.Today;  
 
             btnSubmitReport.Click += (s, e) => SubmitReport();
         }
@@ -58,26 +54,32 @@ namespace rental
                 return;
             }
 
-            rental.Status = "Returned";                   // the rental is finished
+            string damage = cboDamage.SelectedItem?.ToString();
+            bool damaged = !string.IsNullOrEmpty(damage) && damage != "None";
+            Vehicle car = Car.vehicleList.FirstOrDefault(c => $"{c.CarID}" == rental.VehicleID);
+            string vehicleStatus = damaged ? "Maintenance" : "Available";
+            if (car != null && !VehicleData.SetStatusAndMileage(car.CarID, vehicleStatus, mileageNow))
+                return;
 
-            Invoice inv = Invoice.MarkReturned(rental, dtpReturned.Value);   // final charges for the invoice
+            if (car != null)
+            {
+                car.CarStatus = vehicleStatus;
+                car.Mileage = mileageNow;
+            }
 
-            // extra charges typed in the Return Form
+            rental.Status = "Returned";                   
+            Invoice inv = Invoice.MarkReturned(rental, dtpReturned.Value);  
             decimal.TryParse(txtExtraCharges.Text.Replace(",", "").Trim(), out decimal extra);
             if (extra > 0)
                 inv.AddExtra(extra, txtExtraDescription.Text.Trim());
 
-            // damage found at inspection is noted on the invoice; the charge is added later with Damage Billing
-            string damage = cboDamage.SelectedItem?.ToString();
-            bool damaged = !string.IsNullOrEmpty(damage) && damage != "None";
             if (damaged)
             {
                 inv.Notes += (inv.Notes == "" ? "" : "; ") + "Inspection: " + damage + " " + txtDamageDescription.Text.Trim();
 
-                // send the damage to the Maintenance screen
                 MaintenanceRecord job = new MaintenanceRecord();
                 job.ID = "M" + (MaintenanceRecord.All.Count + 1);
-                job.RentalID = rental.RentalID;        // who caused it, for billing
+                job.RentalID = rental.RentalID;       
                 job.VehicleID = rental.VehicleID;
                 job.Vehicle = rental.Vehicle;
                 job.Work = (damage + " " + txtDamageDescription.Text).Trim();
@@ -86,16 +88,8 @@ namespace rental
                 MaintenanceRecord.All.Add(job);
             }
 
-            Vehicle car = Car.vehicleList.FirstOrDefault(c => $"{c.CarID}" == rental.VehicleID);
-            if (car != null)
-            {
-                // damaged cars go to Maintenance, others can be rented again
-                car.CarStatus = damaged ? "Maintenance" : "Available";
-                car.Mileage = mileageNow;                 // if Mileage is a string, use mileageNow.ToString()
-            }
-
             MessageBox.Show("Return saved.");
-            this.DialogResult = DialogResult.OK;          // tells the other screen it worked
+            this.DialogResult = DialogResult.OK;          
             this.Close();
         }
 

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace rental
@@ -16,7 +17,7 @@ namespace rental
             InitializeComponent();
 
             cmbStatus.Items.Clear();
-            cmbStatus.Items.AddRange(new object[] { "Available", "Rented", "Maintenance" });
+            cmbStatus.Items.AddRange(new object[] { "Available", "Reserved", "Rented", "Maintenance" });
             cmbStatus.DropDownStyle = ComboBoxStyle.DropDownList;
 
             cmbCategory.Items.Clear();
@@ -31,7 +32,7 @@ namespace rental
             dataGridView1.Columns.Clear();
             dataGridView1.AutoGenerateColumns = true;
 
-            // "-=" then "+=" stops a button from running twice
+       
             btnAdd.Click -= btnAdd_Click; btnAdd.Click += btnAdd_Click;
             btnSave.Click -= btnSave_Click; btnSave.Click += btnSave_Click;
             btnDelete.Click -= btnDelete_Click; btnDelete.Click += btnDelete_Click;
@@ -47,6 +48,14 @@ namespace rental
             StyleVehicleEntry();
             Resize += (s, e) => LayoutVehiclePage();
             LayoutVehiclePage();
+            ReloadVehicles();
+        }
+
+        private void ReloadVehicles()
+        {
+            List<Vehicle> loadedVehicles = VehicleData.Load();
+            vehicleList = loadedVehicles;
+            nextCarID = vehicleList.Count == 0 ? 1 : vehicleList.Max(v => v.CarID) + 1;
             RefreshTable();
         }
 
@@ -187,8 +196,10 @@ namespace rental
             Vehicle v = new Vehicle { CarID = nextCarID };
             if (!ReadFields(v)) return;
 
+            if (!VehicleData.Add(v)) return;
+
             vehicleList.Add(v);
-            nextCarID++;
+            nextCarID = vehicleList.Max(existing => existing.CarID) + 1;
 
             RefreshTable();
             ClearFields();
@@ -204,6 +215,12 @@ namespace rental
             }
 
             if (!ReadFields(selectedVehicle)) return;
+            if (!VehicleData.Update(selectedVehicle))
+            {
+                ReloadVehicles();
+                ClearFields();
+                return;
+            }
 
             RefreshTable();
             ClearFields();
@@ -220,6 +237,8 @@ namespace rental
 
             if (MessageBox.Show("Delete this car?", "Confirm",
                 MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+
+            if (!VehicleData.Delete(selectedVehicle.CarID)) return;
 
             vehicleList.Remove(selectedVehicle);
             RefreshTable();

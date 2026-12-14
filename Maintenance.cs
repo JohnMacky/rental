@@ -165,7 +165,10 @@ namespace rental
             bool stillBroken = MaintenanceRecord.All.Any(x => x.VehicleID == m.VehicleID && x.Status != "Completed");
             Vehicle car = Car.vehicleList.FirstOrDefault(c => $"{c.CarID}" == m.VehicleID);
             if (car != null && !stillBroken && car.CarStatus == "Maintenance")
+            {
+                if (!VehicleData.SetStatus(car.CarID, "Available")) return;
                 car.CarStatus = "Available";     // fixed, so it can be rented again
+            }
 
             ShowRecords();                       // refresh the table
 

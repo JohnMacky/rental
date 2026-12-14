@@ -1,50 +1,49 @@
-﻿using System;                        // basic tools, like dates
-using System.Collections.Generic;    // lets us use List
-using System.Drawing;                // pictures
-using System.Windows.Forms;          // buttons, boxes, tables
-
+﻿using System;                        
+using System.Collections.Generic;   
+using System.Drawing;              
+using System.Windows.Forms;         
 namespace rental
 {
-    public partial class frmAddCustomer : Form    // the Add Customer window
+    public partial class frmAddCustomer : Form   
     {
-        private Customer selected;                // the customer you clicked
+        private Customer selected;           
 
-        public frmAddCustomer()                   // runs when the window opens
+        public frmAddCustomer()                 
         {
-            InitializeComponent();                // draws the window
+            InitializeComponent();               
 
-            cmbClass.Items.Clear();               // empty the dropdown
-            cmbClass.Items.AddRange(new object[] { "Regular", "VIP", "Corporate" }); // add choices
-            picLicense.SizeMode = PictureBoxSizeMode.Zoom;   // fit the picture
-            dataGridView1.Columns.Clear();               // remove old columns
-            dataGridView1.AutoGenerateColumns = true;    // make new columns
-            dataGridView1.ReadOnly = true;               // no typing in the table
-            dataGridView1.AllowUserToAddRows = false;    // no empty row
+            cmbClass.Items.Clear();             
+            cmbClass.Items.AddRange(new object[] { "Regular", "VIP", "Corporate" }); 
+            picLicense.SizeMode = PictureBoxSizeMode.Zoom;  
+            dataGridView1.Columns.Clear();              
+            dataGridView1.AutoGenerateColumns = true;    
+            dataGridView1.ReadOnly = true;              
+            dataGridView1.AllowUserToAddRows = false;   
             ConfigureCustomerTable();
 
-            btnSave.Click += (s, e) => SaveCustomer();        // Save button
-            btnDelete.Click += (s, e) => DeleteCustomer();    // Delete button
-            btnUpload.Click += (s, e) => UploadPicture();     // Upload button
-            btnRemove.Click += (s, e) => picLicense.Image = null;   // Remove button
-            dataGridView1.CellClick += (s, e) =>              // click the table
+            btnSave.Click += (s, e) => SaveCustomer();       
+            btnDelete.Click += (s, e) => DeleteCustomer();   
+            btnUpload.Click += (s, e) => UploadPicture();     
+            btnRemove.Click += (s, e) => picLicense.Image = null;   
+            dataGridView1.CellClick += (s, e) =>              
             {
-                if (e.RowIndex >= 0)                          // not the title row
+                if (e.RowIndex >= 0)                         
                     ShowCustomer((Customer)dataGridView1.Rows[e.RowIndex].DataBoundItem);
             };
 
-            RefreshTable();                       // show saved customers
+            RefreshTable();                    
         }
 
         private void SaveCustomer()
         {
-            if (txtName.Text.Trim() == "" || txtLicenseNo.Text.Trim() == "")   // empty?
+            if (txtName.Text.Trim() == "" || txtLicenseNo.Text.Trim() == "")  
             {
                 MessageBox.Show("Enter the name and license number.");
-                return;                           // stop here
+                return;                        
             }
 
-            Customer c = selected ?? new Customer();   // edit the clicked one, or make new
-            c.Name = txtName.Text;                     // copy each box into the customer
+            Customer c = selected ?? new Customer();  
+            c.Name = txtName.Text;                     
             c.Email = txtEmail.Text;
             c.Address = txtAddress.Text;
             c.Phone = txtPhone.Text;
@@ -52,22 +51,21 @@ namespace rental
             c.BirthDate = dtpBirth.Value;
             c.AgeEligible = chkAge.Checked;
             c.LicenseNumber = txtLicenseNo.Text;
-            c.IssueDate = dtpIssue.Value.ToShortDateString();    // date as words
-            c.ExpiryDate = dtpExpiry.Value.ToShortDateString();  // date as words
+            c.IssueDate = dtpIssue.Value.ToShortDateString();    
+            c.ExpiryDate = dtpExpiry.Value.ToShortDateString();
             c.State = txtState.Text;
             c.International = chkInternational.Checked;
             c.ValidLicense = chkValid.Checked;
             c.Classification = cmbClass.Text;
             c.LicensePicture = picLicense.Image;
 
-            if (selected == null) Customer.All.Add(c);   // add only if new
-
-            RefreshTable();                              // update the table
-            ClearFields();                               // empty the boxes
+            if (selected == null) Customer.All.Add(c);  
+            RefreshTable();                             
+            ClearFields();                             
             MessageBox.Show("Customer saved.");
         }
 
-        private void ShowCustomer(Customer c)    // put a customer back in the boxes
+        private void ShowCustomer(Customer c)    
         {
             selected = c;
             txtName.Text = c.Name;
@@ -78,8 +76,8 @@ namespace rental
             dtpBirth.Value = c.BirthDate;
             chkAge.Checked = c.AgeEligible;
             txtLicenseNo.Text = c.LicenseNumber;
-            dtpIssue.Value = DateTime.Parse(c.IssueDate);     // words back to a date
-            dtpExpiry.Value = DateTime.Parse(c.ExpiryDate);   // words back to a date
+            dtpIssue.Value = DateTime.Parse(c.IssueDate);     
+            dtpExpiry.Value = DateTime.Parse(c.ExpiryDate);   
             txtState.Text = c.State;
             chkInternational.Checked = c.International;
             chkValid.Checked = c.ValidLicense;
@@ -89,34 +87,33 @@ namespace rental
 
         private void DeleteCustomer()
         {
-            if (selected == null)                // nothing clicked
+            if (selected == null)               
             {
                 MessageBox.Show("Click a customer in the table first.");
                 return;
             }
 
-            Customer.All.Remove(selected);       // remove from the list
+            Customer.All.Remove(selected);       
             RefreshTable();
             ClearFields();
         }
 
         private void UploadPicture()
         {
-            using (OpenFileDialog dialog = new OpenFileDialog())   // file chooser
+            using (OpenFileDialog dialog = new OpenFileDialog())   
             {
-                dialog.Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp";  // pictures only
-                if (dialog.ShowDialog() == DialogResult.OK)         // you picked one
+                dialog.Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp";  
+                if (dialog.ShowDialog() == DialogResult.OK)        
                     picLicense.Image = Image.FromFile(dialog.FileName);
             }
         }
 
         private void RefreshTable()
         {
-            dataGridView1.DataSource = null;                              // empty the table
-            dataGridView1.DataSource = new List<Customer>(Customer.All);  // fill it again
+            dataGridView1.DataSource = null;                              
+            dataGridView1.DataSource = new List<Customer>(Customer.All);  
             if (dataGridView1.Columns.Contains("LicensePicture"))
-                dataGridView1.Columns["LicensePicture"].Visible = false;  // hide picture
-
+                dataGridView1.Columns["LicensePicture"].Visible = false;  
             ConfigureCustomerTable();
         }
 
@@ -167,18 +164,18 @@ namespace rental
         {
             foreach (TextBox box in new[] { txtName, txtEmail, txtAddress, txtPhone,
                 txtEmergency, txtLicenseNo, txtState })
-                box.Clear();                      // empty each text box
+                box.Clear();                  
 
-            dtpBirth.Value = DateTime.Today;      // reset dates to today
+            dtpBirth.Value = DateTime.Today;      
             dtpIssue.Value = DateTime.Today;
             dtpExpiry.Value = DateTime.Today;
-            chkAge.Checked = chkInternational.Checked = chkValid.Checked = false;  // untick
-            cmbClass.SelectedIndex = -1;          // no choice
-            picLicense.Image = null;              // no picture
-            selected = null;                      // nobody clicked
+            chkAge.Checked = chkInternational.Checked = chkValid.Checked = false;  
+            cmbClass.SelectedIndex = -1;         
+            picLicense.Image = null;             
+            selected = null;                     
         }
 
-        // These do nothing, but the form may still look for them
+      
         private void groupBox1_Enter(object sender, EventArgs e) { }
         private void groupBox2_Enter(object sender, EventArgs e) { }
         private void groupBox3_Enter(object sender, EventArgs e) { }

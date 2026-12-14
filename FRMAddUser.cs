@@ -62,13 +62,13 @@ namespace rental
                 }
 
                 MessageBox.Show("User saved successfully.");
-                DialogResult = DialogResult.OK;      // close the window
+                DialogResult = DialogResult.OK;      
             }
             catch (MySqlException ex) when (ex.Number == 1062)
             {
                 MessageBox.Show("That username is already taken.");
             }
-            catch (MySqlException ex)        // database is off or not reachable
+            catch (MySqlException ex)      
             {
                 if (UserAccount.Temporary.Any(u => u.Username == username))
                 {

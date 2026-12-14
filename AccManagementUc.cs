@@ -1,10 +1,10 @@
-﻿using System;                        // basic tools
-using System.Collections.Generic;    // lets us use List
-using System.ComponentModel;         // needed by the Designer file
-using System.Drawing;                // colors, letters, positions
-using System.Linq;                   // lets us filter and count
-using System.Windows.Forms;          // tables, boxes, buttons
-using MySql.Data.MySqlClient;        // talks to the MySQL database
+﻿using System;                        
+using System.Collections.Generic;    
+using System.ComponentModel;        
+using System.Drawing;                
+using System.Linq;                 
+using System.Windows.Forms;         
+using MySql.Data.MySqlClient;      
 
 namespace rental
 {
@@ -13,28 +13,28 @@ namespace rental
         private const string ConnectionString =
             "server=localhost;database=vehiclerentaldb;uid=root;pwd=;connection timeout=3;";
 
-        private List<UserAccount> users = new List<UserAccount>();   // everyone we found
-        private Label note = new Label();    // small message above the table
+        private List<UserAccount> users = new List<UserAccount>();   
+        private Label note = new Label();  
 
         private readonly Color navy = Color.FromArgb(25, 55, 109);
         private readonly Color gray = Color.FromArgb(91, 103, 120);
 
-        public AccManagementUc()             // runs when the screen opens
+        public AccManagementUc()            
         {
-            InitializeComponent();           // draws the screen
-            StylePage();                     // the new design
+            InitializeComponent();         
+            StylePage();                  
             Resize += (s, e) => LayoutPage();
             LayoutPage();
 
-            button1.Click += (s, e) => ShowUsers();           // Search button
-            textBox1.TextChanged += (s, e) => ShowUsers();    // while typing
-            button2.Click += (s, e) => AddUser();             // Add User button
+            button1.Click += (s, e) => ShowUsers();          
+            textBox1.TextChanged += (s, e) => ShowUsers();   
+            button2.Click += (s, e) => AddUser();           
 
-            LoadUsers();                     // get the users
-            ShowUsers();                     // put them in the table
+            LoadUsers();                     
+            ShowUsers();                     
         }
 
-        private void StylePage()             // colors and letters
+        private void StylePage()           
         {
             BackColor = Color.FromArgb(240, 244, 249);
 
@@ -43,7 +43,7 @@ namespace rental
             label8.TextAlign = ContentAlignment.MiddleLeft;
             label8.Padding = new Padding(22, 0, 0, 0);
 
-            foreach (GroupBox card in new[] { groupBox1, groupBox3 })      // the two boxes
+            foreach (GroupBox card in new[] { groupBox1, groupBox3 })     
                 card.BackColor = Color.White;
 
             label1.Text = "Total accounts";
@@ -108,7 +108,7 @@ namespace rental
             button.Cursor = Cursors.Hand;
         }
 
-        private void LayoutPage()            // decides where things sit
+        private void LayoutPage()         
         {
             int margin = 24;
             int width = Math.Max(600, ClientSize.Width - margin * 2);
@@ -131,11 +131,11 @@ namespace rental
             dataGridView1.Size = new Size(width, Math.Max(150, ClientSize.Height - 256 - margin));
         }
 
-        private void LoadUsers()             // reads users from the database
+        private void LoadUsers()           
         {
             users.Clear();
             note.Text = "";
-            try                              // try this...
+            try                            
             {
                 using (var conn = new MySqlConnection(ConnectionString))
                 using (var cmd = new MySqlCommand("SELECT Username, FullName, Role, IsActive FROM users", conn))
@@ -143,7 +143,7 @@ namespace rental
                     conn.Open();
                     using (var reader = cmd.ExecuteReader())
                     {
-                        while (reader.Read())        // one user at a time
+                        while (reader.Read())        
                         {
                             users.Add(new UserAccount
                             {
@@ -156,17 +156,17 @@ namespace rental
                     }
                 }
             }
-            catch (Exception ex)             // ...if it fails, show why
+            catch (Exception ex)           
             {
                 note.Text = "Database not connected: " + ex.Message;
             }
 
-            users.AddRange(UserAccount.Temporary);   // plus the ones kept in the app
+            users.AddRange(UserAccount.Temporary);   
         }
 
-        private void ShowUsers()             // fills the table and the two boxes
+        private void ShowUsers()          
         {
-            string word = textBox1.Text.Trim().ToLower();   // what you typed
+            string word = textBox1.Text.Trim().ToLower();   
 
             dataGridView1.Rows.Clear();
             foreach (UserAccount u in users.Where(x => $"{x.FullName} {x.Username} {x.Role}".ToLower().Contains(word)))
@@ -180,21 +180,20 @@ namespace rental
         {
             using (var addUser = new FRMAddUser())
             {
-                addUser.ShowDialog(this);    // open Add User and wait
+                addUser.ShowDialog(this);   
             }
-            LoadUsers();                     // read the users again
-            ShowUsers();                     // the new one shows up
+            LoadUsers();                    
+            ShowUsers();                 
         }
 
-        // the Designer file looks for these two, so keep them
         private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e) { }
         private void AccManagementUc_Load(object sender, EventArgs e) { }
     }
 
-    // a blank user slip. Keep it BELOW the AccManagementUc class.
+
     public class UserAccount
     {
-        // users kept only while the app is open (when the database is off)
+  
         public static List<UserAccount> Temporary = new List<UserAccount>();
 
         public string FullName { get; set; }

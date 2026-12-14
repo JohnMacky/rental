@@ -3,6 +3,7 @@ using System.Collections.Generic;    // lets us use List
 using System.Drawing;                // colors
 using System.Linq;                   // lets us filter a list
 using System.Windows.Forms;          // buttons, boxes, tables
+using MySql.Data.MySqlClient;
 
 namespace rental
 {
@@ -30,6 +31,15 @@ namespace rental
             };
 
             ConfigureCustomerTable();
+            try
+            {
+                Customer.All = new CustomerManager().GetAll();
+            }
+            catch (MySqlException ex)
+            {
+                MessageBox.Show("Could not load customers from the database: " + ex.Message,
+                    "Customer loading error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             ShowCustomers();                 // fill the customer table
         }
 
@@ -297,6 +307,8 @@ namespace rental
             r.Rate = txtRate.Text;
             r.MileageBefore = txtMileage.Text;
             r.Notes = txtNotes.Text;
+
+            if (!VehicleData.SetStatus(v.CarID, status)) return;
 
             RentalRecord.All.Add(r);      // keep the slip
             v.CarStatus = status;         // the car is now Rented or Reserved
