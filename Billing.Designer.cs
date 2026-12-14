@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.dgvInvoices = new System.Windows.Forms.DataGridView();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -44,19 +44,19 @@
             this.label10 = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.btndamage = new System.Windows.Forms.Button();
-            this.dataGridView2 = new System.Windows.Forms.DataGridView();
-            this.Column10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dgvLines = new System.Windows.Forms.DataGridView();
             this.Column9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.Column10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvInvoices)).BeginInit();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvLines)).BeginInit();
             this.SuspendLayout();
             // 
-            // dataGridView1
+            // dgvInvoices
             // 
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dgvInvoices.BackgroundColor = System.Drawing.Color.White;
+            this.dgvInvoices.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvInvoices.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Column1,
             this.Column2,
             this.Column3,
@@ -65,12 +65,12 @@
             this.Column6,
             this.Column7,
             this.Column8});
-            this.dataGridView1.Location = new System.Drawing.Point(20, 154);
-            this.dataGridView1.Margin = new System.Windows.Forms.Padding(4);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.Size = new System.Drawing.Size(1142, 185);
-            this.dataGridView1.TabIndex = 0;
+            this.dgvInvoices.Location = new System.Drawing.Point(20, 154);
+            this.dgvInvoices.Margin = new System.Windows.Forms.Padding(4);
+            this.dgvInvoices.Name = "dgvInvoices";
+            this.dgvInvoices.RowHeadersWidth = 51;
+            this.dgvInvoices.Size = new System.Drawing.Size(1142, 185);
+            this.dgvInvoices.TabIndex = 0;
             // 
             // Column1
             // 
@@ -215,26 +215,19 @@
             this.btndamage.UseVisualStyleBackColor = false;
             this.btndamage.Click += new System.EventHandler(this.btndamage_Click);
             // 
-            // dataGridView2
+            // dgvLines
             // 
-            this.dataGridView2.BackgroundColor = System.Drawing.Color.White;
-            this.dataGridView2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView2.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dgvLines.BackgroundColor = System.Drawing.Color.White;
+            this.dgvLines.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvLines.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Column9,
             this.Column10});
-            this.dataGridView2.Location = new System.Drawing.Point(20, 366);
-            this.dataGridView2.Margin = new System.Windows.Forms.Padding(4);
-            this.dataGridView2.Name = "dataGridView2";
-            this.dataGridView2.RowHeadersWidth = 51;
-            this.dataGridView2.Size = new System.Drawing.Size(1142, 167);
-            this.dataGridView2.TabIndex = 4;
-            // 
-            // Column10
-            // 
-            this.Column10.HeaderText = "Amount";
-            this.Column10.MinimumWidth = 6;
-            this.Column10.Name = "Column10";
-            this.Column10.Width = 125;
+            this.dgvLines.Location = new System.Drawing.Point(20, 366);
+            this.dgvLines.Margin = new System.Windows.Forms.Padding(4);
+            this.dgvLines.Name = "dgvLines";
+            this.dgvLines.RowHeadersWidth = 51;
+            this.dgvLines.Size = new System.Drawing.Size(1142, 167);
+            this.dgvLines.TabIndex = 4;
             // 
             // Column9
             // 
@@ -243,31 +236,38 @@
             this.Column9.Name = "Column9";
             this.Column9.Width = 125;
             // 
+            // Column10
+            // 
+            this.Column10.HeaderText = "Amount";
+            this.Column10.MinimumWidth = 6;
+            this.Column10.Name = "Column10";
+            this.Column10.Width = 125;
+            // 
             // Billing
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.Controls.Add(this.btndamage);
-            this.Controls.Add(this.dataGridView2);
+            this.Controls.Add(this.dgvLines);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.btnprint);
             this.Controls.Add(this.btnrecord);
-            this.Controls.Add(this.dataGridView1);
+            this.Controls.Add(this.dgvInvoices);
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Billing";
             this.Size = new System.Drawing.Size(1395, 817);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvInvoices)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvLines)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvInvoices;
         private System.Windows.Forms.Button btnrecord;
         private System.Windows.Forms.Button btnprint;
         private System.Windows.Forms.Panel panel1;
@@ -283,7 +283,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column7;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column8;
         private System.Windows.Forms.Button btndamage;
-        private System.Windows.Forms.DataGridView dataGridView2;
+        private System.Windows.Forms.DataGridView dgvLines;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column9;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column10;
     }

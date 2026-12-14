@@ -21,6 +21,7 @@ namespace rental
 
             btnSearch.Click += (s, e) => ShowCustomers();       // Search button
             txtSearch.TextChanged += (s, e) => ShowCustomers(); // while typing
+            btnReserve.Click += (s, e) => SaveRental("Reserved"); // Reserve button
 
             dgvCustomers.CellClick += (s, e) =>           // when you click the table
             {
@@ -116,6 +117,7 @@ namespace rental
 
             StyleRentalButton(btnSearch, Color.FromArgb(25, 55, 109));
             StyleRentalButton(button1, Color.FromArgb(55, 117, 173));
+            StyleRentalButton(btnReserve, Color.FromArgb(25, 55, 109));
             StyleRentalButton(btnrented, Color.FromArgb(25, 118, 80));
         }
 
@@ -180,8 +182,12 @@ namespace rental
             label8.Size = new Size(100, 22);
             txtNotes.Location = new Point(16, 236);
             txtNotes.Size = new Size(rentalWidth - 16, Math.Max(48, lowerHeight - 330));
+
+            // Rented on the far right, Reserve just to its left
             btnrented.Location = new Point(rentalWidth - 150, lowerHeight - 48);
             btnrented.Size = new Size(134, 36);
+            btnReserve.Location = new Point(rentalWidth - 150 - 144, lowerHeight - 48);
+            btnReserve.Size = new Size(134, 36);
         }
 
         private void LayoutRentalField(Label fieldLabel, Control field, int x, int y, int width)
@@ -244,6 +250,12 @@ namespace rental
 
         private void btnrented_Click(object sender, EventArgs e)   // Rented button
         {
+            SaveRental("Rented");
+        }
+
+        // One method for both buttons. status is "Rented" or "Reserved".
+        private void SaveRental(string status)
+        {
             Vehicle v = VehicleStatus.SelectedCar;                 // the chosen car
 
             if (v == null || v.CarStatus != "Available")           // no car, or taken
@@ -266,10 +278,15 @@ namespace rental
                 MessageBox.Show("Return date cannot be before pick up date.");
                 return;
             }
+            if (status == "Reserved" && dtpPickup.Value.Date < DateTime.Today)
+            {
+                MessageBox.Show("Reservation pick up date cannot be in the past.");
+                return;
+            }
 
             RentalRecord r = new RentalRecord();                   // take a blank slip
             r.RentalID = "R" + (RentalRecord.All.Count + 1);       // R1, R2, R3...
-            r.Status = "Rented";
+            r.Status = status;                                     // "Rented" or "Reserved"
             r.Transmission = $"{v.Transmission}";
             r.VehicleID = $"{v.CarID}";
             r.Customer = selectedCustomer.Name;
@@ -282,7 +299,9 @@ namespace rental
             r.Notes = txtNotes.Text;
 
             RentalRecord.All.Add(r);      // keep the slip
-            v.CarStatus = "Rented";       // the car is now taken
+            v.CarStatus = status;         // the car is now Rented or Reserved
+
+            MessageBox.Show(status == "Reserved" ? "Car reserved." : "Car rented.");
 
             if (this.Parent is Panel mainPanel)        // the area holding this screen
             {

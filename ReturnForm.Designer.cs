@@ -29,26 +29,26 @@
         private void InitializeComponent()
         {
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.textBox3 = new System.Windows.Forms.TextBox();
+            this.txtMileage = new System.Windows.Forms.TextBox();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
+            this.cboFuel = new System.Windows.Forms.ComboBox();
+            this.dtpReturned = new System.Windows.Forms.DateTimePicker();
             this.label1 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.txtExtraDescription = new System.Windows.Forms.TextBox();
+            this.txtExtraCharges = new System.Windows.Forms.TextBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.button1 = new System.Windows.Forms.Button();
             this.textBox5 = new System.Windows.Forms.TextBox();
-            this.textBox4 = new System.Windows.Forms.TextBox();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
+            this.txtDamageDescription = new System.Windows.Forms.TextBox();
+            this.cboDamage = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
-            this.button2 = new System.Windows.Forms.Button();
-            this.textBox6 = new System.Windows.Forms.TextBox();
+            this.btnSubmitReport = new System.Windows.Forms.Button();
+            this.txtRentalInfo = new System.Windows.Forms.TextBox();
             this.label8 = new System.Windows.Forms.Label();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -58,11 +58,11 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.Color.Silver;
-            this.groupBox1.Controls.Add(this.textBox3);
+            this.groupBox1.Controls.Add(this.txtMileage);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Controls.Add(this.comboBox1);
-            this.groupBox1.Controls.Add(this.dateTimePicker1);
+            this.groupBox1.Controls.Add(this.cboFuel);
+            this.groupBox1.Controls.Add(this.dtpReturned);
             this.groupBox1.Controls.Add(this.label1);
             this.groupBox1.Location = new System.Drawing.Point(18, 132);
             this.groupBox1.Name = "groupBox1";
@@ -71,12 +71,12 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Return Info";
             // 
-            // textBox3
+            // txtMileage
             // 
-            this.textBox3.Location = new System.Drawing.Point(150, 122);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(169, 22);
-            this.textBox3.TabIndex = 6;
+            this.txtMileage.Location = new System.Drawing.Point(150, 122);
+            this.txtMileage.Name = "txtMileage";
+            this.txtMileage.Size = new System.Drawing.Size(169, 22);
+            this.txtMileage.TabIndex = 6;
             // 
             // label3
             // 
@@ -96,20 +96,20 @@
             this.label2.TabIndex = 3;
             this.label2.Text = "Fuel Level";
             // 
-            // comboBox1
+            // cboFuel
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(150, 75);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(169, 24);
-            this.comboBox1.TabIndex = 2;
+            this.cboFuel.FormattingEnabled = true;
+            this.cboFuel.Location = new System.Drawing.Point(150, 75);
+            this.cboFuel.Name = "cboFuel";
+            this.cboFuel.Size = new System.Drawing.Size(169, 24);
+            this.cboFuel.TabIndex = 2;
             // 
-            // dateTimePicker1
+            // dtpReturned
             // 
-            this.dateTimePicker1.Location = new System.Drawing.Point(150, 35);
-            this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.Size = new System.Drawing.Size(410, 22);
-            this.dateTimePicker1.TabIndex = 1;
+            this.dtpReturned.Location = new System.Drawing.Point(150, 35);
+            this.dtpReturned.Name = "dtpReturned";
+            this.dtpReturned.Size = new System.Drawing.Size(410, 22);
+            this.dtpReturned.TabIndex = 1;
             // 
             // label1
             // 
@@ -141,8 +141,8 @@
             // groupBox2
             // 
             this.groupBox2.BackColor = System.Drawing.Color.Silver;
-            this.groupBox2.Controls.Add(this.textBox2);
-            this.groupBox2.Controls.Add(this.textBox1);
+            this.groupBox2.Controls.Add(this.txtExtraDescription);
+            this.groupBox2.Controls.Add(this.txtExtraCharges);
             this.groupBox2.Controls.Add(this.label5);
             this.groupBox2.Controls.Add(this.label6);
             this.groupBox2.Location = new System.Drawing.Point(18, 317);
@@ -152,28 +152,28 @@
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Additional Charges";
             // 
-            // textBox2
+            // txtExtraDescription
             // 
-            this.textBox2.Location = new System.Drawing.Point(150, 79);
-            this.textBox2.Multiline = true;
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(410, 67);
-            this.textBox2.TabIndex = 5;
+            this.txtExtraDescription.Location = new System.Drawing.Point(150, 79);
+            this.txtExtraDescription.Multiline = true;
+            this.txtExtraDescription.Name = "txtExtraDescription";
+            this.txtExtraDescription.Size = new System.Drawing.Size(410, 67);
+            this.txtExtraDescription.TabIndex = 5;
             // 
-            // textBox1
+            // txtExtraCharges
             // 
-            this.textBox1.Location = new System.Drawing.Point(150, 37);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(238, 22);
-            this.textBox1.TabIndex = 4;
+            this.txtExtraCharges.Location = new System.Drawing.Point(150, 37);
+            this.txtExtraCharges.Name = "txtExtraCharges";
+            this.txtExtraCharges.Size = new System.Drawing.Size(238, 22);
+            this.txtExtraCharges.TabIndex = 4;
             // 
             // groupBox3
             // 
             this.groupBox3.BackColor = System.Drawing.Color.Silver;
             this.groupBox3.Controls.Add(this.button1);
             this.groupBox3.Controls.Add(this.textBox5);
-            this.groupBox3.Controls.Add(this.textBox4);
-            this.groupBox3.Controls.Add(this.comboBox2);
+            this.groupBox3.Controls.Add(this.txtDamageDescription);
+            this.groupBox3.Controls.Add(this.cboDamage);
             this.groupBox3.Controls.Add(this.label4);
             this.groupBox3.Controls.Add(this.label7);
             this.groupBox3.Location = new System.Drawing.Point(18, 500);
@@ -203,21 +203,21 @@
             this.textBox5.TabIndex = 6;
             this.textBox5.TextChanged += new System.EventHandler(this.textBox5_TextChanged);
             // 
-            // textBox4
+            // txtDamageDescription
             // 
-            this.textBox4.Location = new System.Drawing.Point(150, 82);
-            this.textBox4.Multiline = true;
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(410, 67);
-            this.textBox4.TabIndex = 6;
+            this.txtDamageDescription.Location = new System.Drawing.Point(150, 82);
+            this.txtDamageDescription.Multiline = true;
+            this.txtDamageDescription.Name = "txtDamageDescription";
+            this.txtDamageDescription.Size = new System.Drawing.Size(410, 67);
+            this.txtDamageDescription.TabIndex = 6;
             // 
-            // comboBox2
+            // cboDamage
             // 
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(150, 37);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(169, 24);
-            this.comboBox2.TabIndex = 7;
+            this.cboDamage.FormattingEnabled = true;
+            this.cboDamage.Location = new System.Drawing.Point(150, 37);
+            this.cboDamage.Name = "cboDamage";
+            this.cboDamage.Size = new System.Drawing.Size(169, 24);
+            this.cboDamage.TabIndex = 7;
             // 
             // label4
             // 
@@ -237,24 +237,25 @@
             this.label7.TabIndex = 0;
             this.label7.Text = "Damage Type";
             // 
-            // button2
+            // btnSubmitReport
             // 
-            this.button2.BackColor = System.Drawing.Color.Navy;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button2.ForeColor = System.Drawing.SystemColors.ControlLight;
-            this.button2.Location = new System.Drawing.Point(463, 760);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(125, 26);
-            this.button2.TabIndex = 9;
-            this.button2.Text = "Submit report";
-            this.button2.UseVisualStyleBackColor = false;
+            this.btnSubmitReport.BackColor = System.Drawing.Color.Navy;
+            this.btnSubmitReport.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnSubmitReport.ForeColor = System.Drawing.SystemColors.ControlLight;
+            this.btnSubmitReport.Location = new System.Drawing.Point(463, 760);
+            this.btnSubmitReport.Name = "btnSubmitReport";
+            this.btnSubmitReport.Size = new System.Drawing.Size(125, 26);
+            this.btnSubmitReport.TabIndex = 9;
+            this.btnSubmitReport.Text = "Submit Report";
+            this.btnSubmitReport.UseVisualStyleBackColor = false;
             // 
-            // textBox6
+            // txtRentalInfo
             // 
-            this.textBox6.Location = new System.Drawing.Point(18, 91);
-            this.textBox6.Name = "textBox6";
-            this.textBox6.Size = new System.Drawing.Size(601, 22);
-            this.textBox6.TabIndex = 7;
+            this.txtRentalInfo.Location = new System.Drawing.Point(18, 64);
+            this.txtRentalInfo.Multiline = true;
+            this.txtRentalInfo.Name = "txtRentalInfo";
+            this.txtRentalInfo.Size = new System.Drawing.Size(601, 49);
+            this.txtRentalInfo.TabIndex = 7;
             // 
             // label8
             // 
@@ -276,8 +277,8 @@
             this.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
             this.ClientSize = new System.Drawing.Size(637, 807);
             this.Controls.Add(this.label8);
-            this.Controls.Add(this.textBox6);
-            this.Controls.Add(this.button2);
+            this.Controls.Add(this.txtRentalInfo);
+            this.Controls.Add(this.btnSubmitReport);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
@@ -298,25 +299,25 @@
 
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.ComboBox comboBox1;
-        private System.Windows.Forms.DateTimePicker dateTimePicker1;
+        private System.Windows.Forms.ComboBox cboFuel;
+        private System.Windows.Forms.DateTimePicker dtpReturned;
         private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.TextBox textBox3;
+        private System.Windows.Forms.TextBox txtMileage;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txtExtraDescription;
+        private System.Windows.Forms.TextBox txtExtraCharges;
         private System.Windows.Forms.GroupBox groupBox3;
-        private System.Windows.Forms.TextBox textBox4;
-        private System.Windows.Forms.ComboBox comboBox2;
+        private System.Windows.Forms.TextBox txtDamageDescription;
+        private System.Windows.Forms.ComboBox cboDamage;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.TextBox textBox5;
         private System.Windows.Forms.Button button1;
-        private System.Windows.Forms.Button button2;
-        private System.Windows.Forms.TextBox textBox6;
+        private System.Windows.Forms.Button btnSubmitReport;
+        private System.Windows.Forms.TextBox txtRentalInfo;
         private System.Windows.Forms.Label label8;
     }
 }

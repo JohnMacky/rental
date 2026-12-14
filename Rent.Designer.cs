@@ -29,12 +29,20 @@
         private void InitializeComponent()
         {
             this.gbCarInfo = new System.Windows.Forms.GroupBox();
+            this.picVehicle = new System.Windows.Forms.PictureBox();
             this.dgvBoxVehicle = new System.Windows.Forms.DataGridView();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.button1 = new System.Windows.Forms.Button();
+            this.btnSearch = new System.Windows.Forms.Button();
             this.dgvCustomers = new System.Windows.Forms.DataGridView();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.txtRate = new System.Windows.Forms.TextBox();
+            this.txtDownpayment = new System.Windows.Forms.TextBox();
+            this.txtMileage = new System.Windows.Forms.TextBox();
+            this.dtpReturned = new System.Windows.Forms.DateTimePicker();
+            this.dtpPickup = new System.Windows.Forms.DateTimePicker();
             this.label9 = new System.Windows.Forms.Label();
             this.btnrented = new System.Windows.Forms.Button();
             this.label8 = new System.Windows.Forms.Label();
@@ -43,20 +51,13 @@
             this.label7 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
-            this.btnSearch = new System.Windows.Forms.Button();
-            this.button1 = new System.Windows.Forms.Button();
-            this.picVehicle = new System.Windows.Forms.PictureBox();
-            this.dtpPickup = new System.Windows.Forms.DateTimePicker();
-            this.dtpReturned = new System.Windows.Forms.DateTimePicker();
-            this.txtMileage = new System.Windows.Forms.TextBox();
-            this.txtDownpayment = new System.Windows.Forms.TextBox();
-            this.txtRate = new System.Windows.Forms.TextBox();
+            this.btnReserve = new System.Windows.Forms.Button();
             this.gbCarInfo.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picVehicle)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBoxVehicle)).BeginInit();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).BeginInit();
             this.groupBox2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picVehicle)).BeginInit();
             this.SuspendLayout();
             // 
             // gbCarInfo
@@ -71,6 +72,16 @@
             this.gbCarInfo.TabIndex = 9;
             this.gbCarInfo.TabStop = false;
             this.gbCarInfo.Text = "Vehicle Info";
+            // 
+            // picVehicle
+            // 
+            this.picVehicle.BackColor = System.Drawing.Color.IndianRed;
+            this.picVehicle.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.picVehicle.Location = new System.Drawing.Point(896, 31);
+            this.picVehicle.Name = "picVehicle";
+            this.picVehicle.Size = new System.Drawing.Size(290, 216);
+            this.picVehicle.TabIndex = 23;
+            this.picVehicle.TabStop = false;
             // 
             // dgvBoxVehicle
             // 
@@ -99,6 +110,25 @@
             this.groupBox1.TabIndex = 10;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Customer Info";
+            // 
+            // button1
+            // 
+            this.button1.Location = new System.Drawing.Point(389, 273);
+            this.button1.Name = "button1";
+            this.button1.Size = new System.Drawing.Size(109, 24);
+            this.button1.TabIndex = 14;
+            this.button1.Text = "Add Customer";
+            this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click);
+            // 
+            // btnSearch
+            // 
+            this.btnSearch.Location = new System.Drawing.Point(389, 33);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.Size = new System.Drawing.Size(109, 24);
+            this.btnSearch.TabIndex = 13;
+            this.btnSearch.Text = "Search";
+            this.btnSearch.UseVisualStyleBackColor = true;
             // 
             // dgvCustomers
             // 
@@ -131,6 +161,7 @@
             // groupBox2
             // 
             this.groupBox2.BackColor = System.Drawing.Color.Gainsboro;
+            this.groupBox2.Controls.Add(this.btnReserve);
             this.groupBox2.Controls.Add(this.txtRate);
             this.groupBox2.Controls.Add(this.txtDownpayment);
             this.groupBox2.Controls.Add(this.txtMileage);
@@ -152,6 +183,41 @@
             this.groupBox2.TabIndex = 14;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Rental Info";
+            // 
+            // txtRate
+            // 
+            this.txtRate.Location = new System.Drawing.Point(122, 128);
+            this.txtRate.Name = "txtRate";
+            this.txtRate.Size = new System.Drawing.Size(194, 24);
+            this.txtRate.TabIndex = 23;
+            // 
+            // txtDownpayment
+            // 
+            this.txtDownpayment.Location = new System.Drawing.Point(477, 82);
+            this.txtDownpayment.Name = "txtDownpayment";
+            this.txtDownpayment.Size = new System.Drawing.Size(194, 24);
+            this.txtDownpayment.TabIndex = 22;
+            // 
+            // txtMileage
+            // 
+            this.txtMileage.Location = new System.Drawing.Point(122, 81);
+            this.txtMileage.Name = "txtMileage";
+            this.txtMileage.Size = new System.Drawing.Size(194, 24);
+            this.txtMileage.TabIndex = 21;
+            // 
+            // dtpReturned
+            // 
+            this.dtpReturned.Location = new System.Drawing.Point(477, 36);
+            this.dtpReturned.Name = "dtpReturned";
+            this.dtpReturned.Size = new System.Drawing.Size(194, 24);
+            this.dtpReturned.TabIndex = 20;
+            // 
+            // dtpPickup
+            // 
+            this.dtpPickup.Location = new System.Drawing.Point(122, 36);
+            this.dtpPickup.Name = "dtpPickup";
+            this.dtpPickup.Size = new System.Drawing.Size(194, 24);
+            this.dtpPickup.TabIndex = 19;
             // 
             // label9
             // 
@@ -234,69 +300,17 @@
             this.label2.TabIndex = 0;
             this.label2.Text = "Date Pick Up";
             // 
-            // btnSearch
+            // btnReserve
             // 
-            this.btnSearch.Location = new System.Drawing.Point(389, 33);
-            this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(109, 24);
-            this.btnSearch.TabIndex = 13;
-            this.btnSearch.Text = "Search";
-            this.btnSearch.UseVisualStyleBackColor = true;
-            // 
-            // button1
-            // 
-            this.button1.Location = new System.Drawing.Point(389, 273);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(109, 24);
-            this.button1.TabIndex = 14;
-            this.button1.Text = "Add Customer";
-            this.button1.UseVisualStyleBackColor = true;
-            this.button1.Click += new System.EventHandler(this.button1_Click);
-            // 
-            // picVehicle
-            // 
-            this.picVehicle.BackColor = System.Drawing.Color.IndianRed;
-            this.picVehicle.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.picVehicle.Location = new System.Drawing.Point(896, 31);
-            this.picVehicle.Name = "picVehicle";
-            this.picVehicle.Size = new System.Drawing.Size(290, 216);
-            this.picVehicle.TabIndex = 23;
-            this.picVehicle.TabStop = false;
-            // 
-            // dtpPickup
-            // 
-            this.dtpPickup.Location = new System.Drawing.Point(122, 36);
-            this.dtpPickup.Name = "dtpPickup";
-            this.dtpPickup.Size = new System.Drawing.Size(194, 24);
-            this.dtpPickup.TabIndex = 19;
-            // 
-            // dtpReturned
-            // 
-            this.dtpReturned.Location = new System.Drawing.Point(477, 36);
-            this.dtpReturned.Name = "dtpReturned";
-            this.dtpReturned.Size = new System.Drawing.Size(194, 24);
-            this.dtpReturned.TabIndex = 20;
-            // 
-            // txtMileage
-            // 
-            this.txtMileage.Location = new System.Drawing.Point(122, 81);
-            this.txtMileage.Name = "txtMileage";
-            this.txtMileage.Size = new System.Drawing.Size(194, 24);
-            this.txtMileage.TabIndex = 21;
-            // 
-            // txtDownpayment
-            // 
-            this.txtDownpayment.Location = new System.Drawing.Point(477, 82);
-            this.txtDownpayment.Name = "txtDownpayment";
-            this.txtDownpayment.Size = new System.Drawing.Size(194, 24);
-            this.txtDownpayment.TabIndex = 22;
-            // 
-            // txtRate
-            // 
-            this.txtRate.Location = new System.Drawing.Point(122, 128);
-            this.txtRate.Name = "txtRate";
-            this.txtRate.Size = new System.Drawing.Size(194, 24);
-            this.txtRate.TabIndex = 23;
+            this.btnReserve.BackColor = System.Drawing.Color.MidnightBlue;
+            this.btnReserve.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnReserve.ForeColor = System.Drawing.Color.White;
+            this.btnReserve.Location = new System.Drawing.Point(408, 278);
+            this.btnReserve.Name = "btnReserve";
+            this.btnReserve.Size = new System.Drawing.Size(123, 34);
+            this.btnReserve.TabIndex = 24;
+            this.btnReserve.Text = "Reserve";
+            this.btnReserve.UseVisualStyleBackColor = false;
             // 
             // Rent
             // 
@@ -309,13 +323,13 @@
             this.Name = "Rent";
             this.Size = new System.Drawing.Size(1263, 627);
             this.gbCarInfo.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.picVehicle)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvBoxVehicle)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCustomers)).EndInit();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picVehicle)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -344,5 +358,6 @@
         private System.Windows.Forms.DateTimePicker dtpPickup;
         private System.Windows.Forms.TextBox txtRate;
         private System.Windows.Forms.TextBox txtDownpayment;
+        private System.Windows.Forms.Button btnReserve;
     }
 }

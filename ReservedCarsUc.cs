@@ -8,6 +8,13 @@ namespace rental
 {
     public partial class ReservedCarsUc : UserControl
     {
+        // the choices shown in the Status dropdown
+        private readonly string[] statusChoices = { "Reserved", "Rented", "Returned", "Cancelled" };
+
+        // remembers each rental's status before the change (RentalID -> status)
+        private readonly Dictionary<string, string> lastStatus = new Dictionary<string, string>();
+        private bool reverting = false;     // true while we put an old status back
+
         public ReservedCarsUc()         // runs when the screen appears
         {
             InitializeComponent();      // draws the screen
@@ -15,9 +22,22 @@ namespace rental
             dgvRentals.Columns.Clear();               // remove the old columns
             dgvRentals.AutoGenerateColumns = true;    // make columns from the slip
             dgvRentals.DataSource = new List<RentalRecord>(RentalRecord.All); // show all slips
-            dgvRentals.ReadOnly = true;               // no typing in the table
             dgvRentals.AllowUserToAddRows = false;    // no empty last row
             dgvRentals.ScrollBars = ScrollBars.Both;  // lets you scroll
+
+            foreach (RentalRecord r in RentalRecord.All)
+                lastStatus[r.RentalID] = r.Status;    // remember the starting statuses
+
+            SetupStatusCombo();                       // Status column becomes a dropdown
+
+            // save the choice as soon as it is picked, then update the rental and car
+            dgvRentals.CurrentCellDirtyStateChanged += (s, e) =>
+            {
+                if (dgvRentals.IsCurrentCellDirty)
+                    dgvRentals.CommitEdit(DataGridViewDataErrorContexts.Commit);
+            };
+            dgvRentals.CellValueChanged += dgvRentals_StatusChanged;
+            dgvRentals.DataError += (s, e) => e.ThrowException = false;
 
             BackColor = SystemColors.InactiveCaption;
             label12.Dock = DockStyle.Top;
@@ -44,22 +64,120 @@ namespace rental
             btnSearch.Cursor = Cursors.Hand;
             btnSearch.Text = "Search";
 
-            btnsubmit.Text = "Process Return";
-            btnsubmit.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            btnsubmit.BackColor = Color.FromArgb(25, 118, 80);
-            btnsubmit.ForeColor = Color.White;
-            btnsubmit.FlatStyle = FlatStyle.Flat;
-            btnsubmit.FlatAppearance.BorderSize = 0;
-            btnsubmit.Cursor = Cursors.Hand;
-
             dgvRentals.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
             txtSearch.Anchor = AnchorStyles.Top;
             btnSearch.Anchor = AnchorStyles.Top;
             label6.Anchor = AnchorStyles.Top;
-            btnsubmit.Anchor = AnchorStyles.Left | AnchorStyles.Bottom;
             Resize += (s, e) => LayoutRentedCars();
             LayoutRentedCars();
             ShowCounts();                             // fill the five numbers
+        }
+
+        // Turns the Status column into a dropdown (combo box)
+        private void SetupStatusCombo()
+        {
+            if (!dgvRentals.Columns.Contains("Status")) return;
+            if (dgvRentals.Columns["Status"] is DataGridViewComboBoxColumn) return;
+
+            int index = dgvRentals.Columns["Status"].Index;
+            dgvRentals.Columns.Remove("Status");
+
+            var combo = new DataGridViewComboBoxColumn();
+            combo.Name = "Status";
+            combo.HeaderText = "Status";
+            combo.DataPropertyName = "Status";        // linked to RentalRecord.Status
+            combo.DataSource = statusChoices;         // the dropdown choices
+            combo.FlatStyle = FlatStyle.Flat;
+            combo.DisplayStyle = DataGridViewComboBoxDisplayStyle.DropDownButton;
+            dgvRentals.Columns.Insert(index, combo);
+
+            // only the Status column can be changed, everything else is locked
+            dgvRentals.ReadOnly = false;
+            dgvRentals.EditMode = DataGridViewEditMode.EditOnEnter;
+            foreach (DataGridViewColumn col in dgvRentals.Columns)
+                col.ReadOnly = col.Name != "Status";
+        }
+
+        // Runs when someone picks a new status in the dropdown
+        private void dgvRentals_StatusChanged(object sender, DataGridViewCellEventArgs e)
+        {
+            if (reverting) return;
+            if (e.RowIndex < 0 || dgvRentals.Columns[e.ColumnIndex].Name != "Status") return;
+
+            string rentalId = dgvRentals.Rows[e.RowIndex].Cells["RentalID"].Value?.ToString();
+            string newStatus = dgvRentals.Rows[e.RowIndex].Cells["Status"].Value?.ToString();
+            if (rentalId == null || newStatus == null) return;
+
+            RentalRecord r = RentalRecord.All.FirstOrDefault(x => x.RentalID == rentalId);
+            if (r == null) return;
+
+            string oldStatus;
+            if (!lastStatus.TryGetValue(rentalId, out oldStatus)) oldStatus = newStatus;
+            if (newStatus == oldStatus) return;       // nothing changed
+
+            // do the work after the grid finishes its edit
+            BeginInvoke(new Action(() => ApplyStatusChange(r, oldStatus, newStatus)));
+        }
+
+        private void ApplyStatusChange(RentalRecord r, string oldStatus, string newStatus)
+        {
+            // "Returned" opens the Return Form popup first
+            if (newStatus == "Returned")
+            {
+                if (oldStatus != "Rented")
+                {
+                    MessageBox.Show("Only a Rented car can be returned.");
+                    RevertStatus(r, oldStatus);
+                    return;
+                }
+
+                using (var returnForm = new ReturnForm(r))
+                {
+                    returnForm.StartPosition = FormStartPosition.CenterParent;
+
+                    // closed without submitting, so put the old status back
+                    if (returnForm.ShowDialog(this.FindForm()) != DialogResult.OK)
+                    {
+                        RevertStatus(r, oldStatus);
+                        return;
+                    }
+                }
+
+                // the Return Form already set the rental to Returned and freed the car
+                lastStatus[r.RentalID] = "Returned";
+                dgvRentals.Invalidate();
+                ShowCounts();
+                return;
+            }
+
+            // every other status: update the rental and the car
+            r.Status = newStatus;
+
+            Vehicle car = Car.vehicleList.FirstOrDefault(c => $"{c.CarID}" == r.VehicleID);
+            if (car != null)
+            {
+                if (newStatus == "Cancelled")
+                    car.CarStatus = "Available";      // car can be rented again
+                else
+                    car.CarStatus = newStatus;        // "Reserved" or "Rented"
+            }
+
+            lastStatus[r.RentalID] = newStatus;
+            ShowCounts();                             // refresh the five cards
+        }
+
+        // puts the old status back in the rental and in the table
+        private void RevertStatus(RentalRecord r, string oldStatus)
+        {
+            reverting = true;
+            r.Status = oldStatus;
+            foreach (DataGridViewRow row in dgvRentals.Rows)
+            {
+                if (row.Cells["RentalID"].Value?.ToString() == r.RentalID)
+                    row.Cells["Status"].Value = oldStatus;
+            }
+            reverting = false;
+            dgvRentals.Invalidate();
         }
 
         private void StyleSummaryCards()
@@ -129,39 +247,41 @@ namespace rental
             btnSearch.Location = new Point(searchLeft + 440, 217);
             btnSearch.Size = new Size(120, 34);
 
+            // no bottom button anymore, so the table can use the space
             dgvRentals.Location = new Point(margin, 280);
             dgvRentals.Size = new Size(Math.Max(300, Width - margin * 2),
-                Math.Max(120, Height - 350));
-            btnsubmit.Location = new Point(margin, Math.Max(320, Height - 54));
+                Math.Max(120, Height - 280 - margin));
+        }
+
+        // reads a date saved as text; returns false if it can't be read
+        private bool TryDate(string text, out DateTime date)
+        {
+            return DateTime.TryParse(text, out date);
         }
 
         private void ShowCounts()
         {
             DateTime today = DateTime.Today;          // today's date
             var all = RentalRecord.All;               // all the slips
+            DateTime d;
 
             // all slips
             lblTotal.Text = all.Count.ToString();
 
-            // already started, and not yet late
-            lblActive.Text = all.Count(r => DateTime.Parse(r.PickUpDate) <= today
-                                         && DateTime.Parse(r.ReturnDate) >= today).ToString();
+            // cars out right now: Rented and not yet late
+            lblActive.Text = all.Count(r => r.Status == "Rented"
+                                         && TryDate(r.ReturnDate, out d) && d.Date >= today).ToString();
 
-            // pick up day has not arrived yet
-            lblPickUp.Text = all.Count(r => DateTime.Parse(r.PickUpDate) > today).ToString();
+            // reserved, waiting to be picked up
+            lblPickUp.Text = all.Count(r => r.Status == "Reserved").ToString();
 
-            // must be returned today
-            lblReturn.Text = all.Count(r => DateTime.Parse(r.ReturnDate) == today).ToString();
+            // rented cars that must come back today
+            lblReturn.Text = all.Count(r => r.Status == "Rented"
+                                         && TryDate(r.ReturnDate, out d) && d.Date == today).ToString();
 
-            // return day has passed
-            lblOverdue.Text = all.Count(r => DateTime.Parse(r.ReturnDate) < today).ToString();
-        }
-
-        private void btnsubmit_Click(object sender, EventArgs e)   // Submit button
-        {
-            var returnfrm = new ReturnForm();   // make the Return window
-            returnfrm.Show();                   // show it
-            this.Hide();                        // hide this screen
+            // rented cars whose return day has passed
+            lblOverdue.Text = all.Count(r => r.Status == "Rented"
+                                          && TryDate(r.ReturnDate, out d) && d.Date < today).ToString();
         }
     }
 }

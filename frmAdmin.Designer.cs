@@ -32,7 +32,6 @@
             this.rentalToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.dahboardToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.billingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.reservationToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.vehiclesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.reportsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.maintenanceToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -54,7 +53,6 @@
             this.rentalToolStripMenuItem,
             this.dahboardToolStripMenuItem,
             this.billingToolStripMenuItem,
-            this.reservationToolStripMenuItem,
             this.vehiclesToolStripMenuItem,
             this.reportsToolStripMenuItem,
             this.maintenanceToolStripMenuItem,
@@ -64,8 +62,8 @@
             this.menuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow;
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Padding = new System.Windows.Forms.Padding(4, 1, 0, 1);
-            this.menuStrip1.Size = new System.Drawing.Size(124, 609);
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(5, 1, 0, 1);
+            this.menuStrip1.Size = new System.Drawing.Size(165, 750);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
             this.menuStrip1.ItemClicked += new System.Windows.Forms.ToolStripItemClickedEventHandler(this.menuStrip1_ItemClicked);
@@ -101,17 +99,6 @@
             this.billingToolStripMenuItem.Size = new System.Drawing.Size(119, 40);
             this.billingToolStripMenuItem.Text = "Billing";
             this.billingToolStripMenuItem.Click += new System.EventHandler(this.billingToolStripMenuItem_Click);
-            // 
-            // reservationToolStripMenuItem
-            // 
-            this.reservationToolStripMenuItem.AutoSize = false;
-            this.reservationToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(64)))));
-            this.reservationToolStripMenuItem.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.reservationToolStripMenuItem.ForeColor = System.Drawing.Color.White;
-            this.reservationToolStripMenuItem.Name = "reservationToolStripMenuItem";
-            this.reservationToolStripMenuItem.Size = new System.Drawing.Size(119, 40);
-            this.reservationToolStripMenuItem.Text = "Reservation";
-            this.reservationToolStripMenuItem.Click += new System.EventHandler(this.reservationToolStripMenuItem_Click);
             // 
             // vehiclesToolStripMenuItem
             // 
@@ -177,12 +164,13 @@
             this.userToolStripMenuItem.Click += new System.EventHandler(this.userToolStripMenuItem_Click);
             // 
             // rentalpanel
+            // 
             this.rentalpanel.BackColor = System.Drawing.SystemColors.InactiveCaption;
-            this.rentalpanel.Dock = System.Windows.Forms.DockStyle.Fill;   // fill the empty space
-            this.rentalpanel.Location = new System.Drawing.Point(169, 0);  // where it starts
-            this.rentalpanel.Margin = new System.Windows.Forms.Padding(4); // small gap around it
+            this.rentalpanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.rentalpanel.Location = new System.Drawing.Point(165, 0);
+            this.rentalpanel.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
             this.rentalpanel.Name = "rentalpanel";
-            this.rentalpanel.Size = new System.Drawing.Size(974, 602);
+            this.rentalpanel.Size = new System.Drawing.Size(1303, 750);
             this.rentalpanel.TabIndex = 1;
             this.rentalpanel.Paint += new System.Windows.Forms.PaintEventHandler(this.rentalpanel_Paint);
             // 
@@ -192,9 +180,10 @@
             this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnLogout.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLogout.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.btnLogout.Location = new System.Drawing.Point(21, 562);
+            this.btnLogout.Location = new System.Drawing.Point(28, 692);
+            this.btnLogout.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnLogout.Name = "btnLogout";
-            this.btnLogout.Size = new System.Drawing.Size(75, 23);
+            this.btnLogout.Size = new System.Drawing.Size(100, 28);
             this.btnLogout.TabIndex = 0;
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
@@ -202,12 +191,13 @@
             // 
             // frmAdmin
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1101, 609);
+            this.ClientSize = new System.Drawing.Size(1468, 750);
             this.Controls.Add(this.btnLogout);
             this.Controls.Add(this.rentalpanel);
             this.Controls.Add(this.menuStrip1);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "frmAdmin";
             this.Text = "Rental Management System";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
@@ -224,7 +214,6 @@
         private System.Windows.Forms.ToolStripMenuItem rentalToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem dahboardToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem billingToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem reservationToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem vehiclesToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem reportsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem maintenanceToolStripMenuItem;

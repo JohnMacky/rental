@@ -191,6 +191,7 @@
     <Compile Include="frmSelectLogin.Designer.cs">
       <DependentUpon>frmSelectLogin.cs</DependentUpon>
     </Compile>
+    <Compile Include="Invoices.cs" />
     <Compile Include="Maintenance.cs">
       <SubType>UserControl</SubType>
     </Compile>
