@@ -40,6 +40,76 @@ namespace rental
             dataGridView1.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
             Resize += (s, e) => LayoutDashboard();
             LayoutDashboard();
+            ShowNumbers();               // fill the nine boxes
+            ShowOverdueTable();          // fill the bottom table
+        }
+
+        private void ShowNumbers()       // counts everything and writes it in the boxes
+        {
+            DateTime today = DateTime.Today;                 // today's date
+            var rentals = RentalRecord.All;                  // all rental slips
+            var cars = Car.vehicleList;                      // all cars
+
+            // r => ... means "for each rental r, check this"
+            label2.Text = rentals.Count(r => r.Status != "Returned"
+                              && DateTime.Parse(r.PickUpDate).Date == today).ToString();   // today's pickups
+            label3.Text = rentals.Count(r => r.Status == "Rented"
+                              && DateTime.Parse(r.ReturnDate).Date == today).ToString();   // today's returns
+            label11.Text = rentals.Count(r => r.Status == "Rented").ToString();            // active rentals
+            label13.Text = cars.Count(c => c.CarStatus == "Available").ToString();         // available cars
+            label14.Text = rentals.Count(r => r.Status == "Reserved").ToString();          // pending reservations
+            label15.Text = cars.Count(c => c.CarStatus == "Maintenance").ToString();       // under maintenance
+            label16.Text = rentals.Count(r => IsOverdue(r)).ToString();                    // overdue returns
+
+            // money: payments from Record Payment + down payments (counted on pick up date)
+            decimal revenueToday = 0;
+            decimal revenueMonth = 0;
+
+            foreach (var day in Invoice.PaidPerDay)          // Key = date, Value = money
+            {
+                if (day.Key == today) revenueToday += day.Value;
+                if (day.Key.Month == today.Month && day.Key.Year == today.Year) revenueMonth += day.Value;
+            }
+
+            foreach (RentalRecord r in rentals)
+            {
+                if (r.Status == "Reserved") continue;        // skip cars not picked up yet
+                DateTime pickUp = DateTime.Parse(r.PickUpDate).Date;
+                decimal.TryParse(r.DownPayment, out decimal deposit);   // words to number
+                if (pickUp == today) revenueToday += deposit;
+                if (pickUp.Month == today.Month && pickUp.Year == today.Year) revenueMonth += deposit;
+            }
+
+            label17.Text = revenueToday.ToString("N0");      // N0 = no decimals
+            label18.Text = revenueMonth.ToString("N0");
+        }
+
+        private bool IsOverdue(RentalRecord r)   // still rented and return date has passed
+        {
+            return r.Status == "Rented" && DateTime.Parse(r.ReturnDate).Date < DateTime.Today;
+        }
+
+        private void ShowOverdueTable()          // lists the late rentals
+        {
+            dataGridView1.Columns.Clear();       // remove old columns
+            dataGridView1.Columns.Add("Rental", "Rental");
+            dataGridView1.Columns.Add("Customer", "Customer");
+            dataGridView1.Columns.Add("Vehicle", "Vehicle");
+            dataGridView1.Columns.Add("Due", "Due");
+            dataGridView1.Columns.Add("HoursLate", "Hours late");
+            dataGridView1.ReadOnly = true;
+            dataGridView1.AllowUserToAddRows = false;
+            dataGridView1.RowHeadersVisible = false;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            foreach (RentalRecord r in RentalRecord.All.Where(x => IsOverdue(x)))
+            {
+                // the due day ends at midnight, so start counting from there
+                DateTime deadline = DateTime.Parse(r.ReturnDate).Date.AddDays(1);
+                int hoursLate = (int)(DateTime.Now - deadline).TotalHours;
+
+                dataGridView1.Rows.Add(r.RentalID, r.Customer, r.Vehicle, r.ReturnDate, hoursLate);
+            }
         }
 
         private void StyleDashboardCards()

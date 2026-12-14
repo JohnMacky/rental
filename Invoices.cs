@@ -9,6 +9,9 @@ namespace rental
         public static List<Invoice> All = new List<Invoice>();
         private const decimal LateFeeMultiplier = 1.5m;   // late days cost 1.5x the daily rate
 
+        // money recorded per day: (date, total paid that day). Used by the Dashboard.
+        public static Dictionary<DateTime, decimal> PaidPerDay = new Dictionary<DateTime, decimal>();
+
         public string InvoiceID { get; set; }
         public string Customer { get; set; }
         public string Rental { get; set; }              // RentalID
@@ -31,6 +34,9 @@ namespace rental
         public void AddPayment(decimal amount)
         {
             Paid += amount;
+
+            PaidPerDay.TryGetValue(DateTime.Today, out decimal soFar);   // today's total so far
+            PaidPerDay[DateTime.Today] = soFar + amount;                 // add this payment
             Recalculate();
         }
 

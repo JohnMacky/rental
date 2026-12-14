@@ -125,10 +125,8 @@ namespace rental
 
         private void userToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            using (FRMAddUser adduser = new FRMAddUser())
-            {
-                adduser.ShowDialog(this);
-            }
+            ShowPage(new AccManagementUc());
+
         }
 
         private void btnLogout_Click(object sender, EventArgs e)

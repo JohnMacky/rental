@@ -69,13 +69,28 @@ namespace rental
 
             // damage found at inspection is noted on the invoice; the charge is added later with Damage Billing
             string damage = cboDamage.SelectedItem?.ToString();
-            if (!string.IsNullOrEmpty(damage) && damage != "None")
+            bool damaged = !string.IsNullOrEmpty(damage) && damage != "None";
+            if (damaged)
+            {
                 inv.Notes += (inv.Notes == "" ? "" : "; ") + "Inspection: " + damage + " " + txtDamageDescription.Text.Trim();
+
+                // send the damage to the Maintenance screen
+                MaintenanceRecord job = new MaintenanceRecord();
+                job.ID = "M" + (MaintenanceRecord.All.Count + 1);
+                job.RentalID = rental.RentalID;        // who caused it, for billing
+                job.VehicleID = rental.VehicleID;
+                job.Vehicle = rental.Vehicle;
+                job.Work = (damage + " " + txtDamageDescription.Text).Trim();
+                job.StartDate = dtpReturned.Value.ToShortDateString();
+                job.Status = "Pending";
+                MaintenanceRecord.All.Add(job);
+            }
 
             Vehicle car = Car.vehicleList.FirstOrDefault(c => $"{c.CarID}" == rental.VehicleID);
             if (car != null)
             {
-                car.CarStatus = "Available";              // the car can be rented again
+                // damaged cars go to Maintenance, others can be rented again
+                car.CarStatus = damaged ? "Maintenance" : "Available";
                 car.Mileage = mileageNow;                 // if Mileage is a string, use mileageNow.ToString()
             }
 

@@ -85,6 +85,93 @@ namespace rental
             dataGridView1.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
             Resize += (s, e) => LayoutMaintenance();
             LayoutMaintenance();
+
+            SetUpMaintenance();   // columns, status list, clicks
+            ShowRecords();        // fill the table
+        }
+
+        private void SetUpMaintenance()
+        {
+            dataGridView1.Columns.Clear();   // rebuild the columns, with ID first
+            dataGridView1.Columns.Add("ID", "ID");
+            dataGridView1.Columns.Add("Vehicle", "Vehicle");
+            dataGridView1.Columns.Add("Work", "Work to be done");
+            dataGridView1.Columns.Add("Start", "Start Date");
+            dataGridView1.Columns.Add("Completed", "Date Completed");
+            dataGridView1.Columns.Add("Person", "Maintenance Person");
+            dataGridView1.Columns.Add("Cost", "Cost");
+            dataGridView1.Columns.Add("Status", "Status");
+            dataGridView1.ReadOnly = true;                 // no typing in the table
+            dataGridView1.AllowUserToAddRows = false;      // no empty last row
+            dataGridView1.RowHeadersVisible = false;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;   // choose only
+            comboBox1.Items.Clear();
+            comboBox1.Items.AddRange(new object[] { "Pending", "In Progress", "Completed" });
+
+            textBox1.ReadOnly = true;        // ID fills itself when you click a row
+
+            // click a row: copy it into the boxes on top
+            dataGridView1.CellClick += (s, e) =>
+            {
+                if (e.RowIndex < 0) return;                          // title row
+                MaintenanceRecord m = MaintenanceRecord.All[e.RowIndex];
+                textBox1.Text = m.ID;
+                textBox2.Text = m.Person;
+                textBox3.Text = m.Cost;
+                comboBox1.Text = m.Status;
+            };
+
+            button1.Click += (s, e) => SaveRecord();   // Submit button
+        }
+
+        private void ShowRecords()               // puts every record in the table
+        {
+            dataGridView1.Rows.Clear();
+            foreach (MaintenanceRecord m in MaintenanceRecord.All)
+                dataGridView1.Rows.Add(m.ID, m.Vehicle, m.Work, m.StartDate,
+                                       m.DateCompleted, m.Person, m.Cost, m.Status);
+            dataGridView1.ClearSelection();
+        }
+
+        private void SaveRecord()                // saves what you typed on top
+        {
+            MaintenanceRecord m = MaintenanceRecord.All.FirstOrDefault(x => x.ID == textBox1.Text);
+            if (m == null)
+            {
+                MessageBox.Show("Click a record in the table first.");
+                return;
+            }
+            if (comboBox1.SelectedItem == null)
+            {
+                MessageBox.Show("Choose a status.");
+                return;
+            }
+            if (textBox3.Text.Trim() != "" && (!decimal.TryParse(textBox3.Text, out decimal cost) || cost < 0))
+            {
+                MessageBox.Show("Type the cost as a number.");
+                return;
+            }
+
+            m.Person = textBox2.Text.Trim();
+            m.Cost = textBox3.Text.Trim();
+            m.Status = comboBox1.Text;
+            // only a Completed job has a completed date
+            m.DateCompleted = m.Status == "Completed" ? dateTimePicker1.Value.ToShortDateString() : "";
+
+            // is there another unfinished job for this same car?
+            bool stillBroken = MaintenanceRecord.All.Any(x => x.VehicleID == m.VehicleID && x.Status != "Completed");
+            Vehicle car = Car.vehicleList.FirstOrDefault(c => $"{c.CarID}" == m.VehicleID);
+            if (car != null && !stillBroken && car.CarStatus == "Maintenance")
+                car.CarStatus = "Available";     // fixed, so it can be rented again
+
+            ShowRecords();                       // refresh the table
+
+            // if there is a cost, send it to Damage Billing for approval
+            bool sent = DamageClaim.Send(m);
+            MessageBox.Show(sent ? "Record saved. Cost sent to Damage Billing." : "Record saved.");
         }
 
         private void LayoutMaintenance()
@@ -124,5 +211,22 @@ namespace rental
         {
 
         }
+    }
+
+    // a blank maintenance slip. Keep it BELOW the Maintenance class.
+    public class MaintenanceRecord
+    {
+        public static List<MaintenanceRecord> All = new List<MaintenanceRecord>();   // all slips
+
+        public string ID { get; set; }             // M1, M2, M3
+        public string RentalID { get; set; }       // which rental caused the damage
+        public string VehicleID { get; set; }      // which car
+        public string Vehicle { get; set; }        // the car's name
+        public string Work { get; set; }           // what needs fixing
+        public string StartDate { get; set; }
+        public string DateCompleted { get; set; } = "";
+        public string Person { get; set; } = "";   // who fixes it
+        public string Cost { get; set; } = "";
+        public string Status { get; set; }         // Pending, In Progress, Completed
     }
 }
