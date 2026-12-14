@@ -53,10 +53,9 @@ namespace rental
 
             using (var dashboard = new frmAdmin())
             {
-                dashboard.Show();
+                dashboard.ShowDialog();
             }
 
-            // Closing the dashboard returns to the login screen
             tbPassword.Clear();
             Show();
         }

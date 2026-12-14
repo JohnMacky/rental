@@ -20,6 +20,7 @@ namespace rental
             dataGridView1.AutoGenerateColumns = true;    // make new columns
             dataGridView1.ReadOnly = true;               // no typing in the table
             dataGridView1.AllowUserToAddRows = false;    // no empty row
+            ConfigureCustomerTable();
 
             btnSave.Click += (s, e) => SaveCustomer();        // Save button
             btnDelete.Click += (s, e) => DeleteCustomer();    // Delete button
@@ -115,6 +116,51 @@ namespace rental
             dataGridView1.DataSource = new List<Customer>(Customer.All);  // fill it again
             if (dataGridView1.Columns.Contains("LicensePicture"))
                 dataGridView1.Columns["LicensePicture"].Visible = false;  // hide picture
+
+            ConfigureCustomerTable();
+        }
+
+        private void ConfigureCustomerTable()
+        {
+            dataGridView1.BackgroundColor = Color.White;
+            dataGridView1.BorderStyle = BorderStyle.None;
+            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dataGridView1.GridColor = Color.FromArgb(229, 234, 241);
+            dataGridView1.EnableHeadersVisualStyles = false;
+            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(25, 55, 109);
+            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dataGridView1.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dataGridView1.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 8, 0);
+            dataGridView1.ColumnHeadersHeight = 38;
+            dataGridView1.DefaultCellStyle.BackColor = Color.White;
+            dataGridView1.DefaultCellStyle.ForeColor = Color.FromArgb(45, 55, 70);
+            dataGridView1.DefaultCellStyle.Font = new Font("Segoe UI", 9F);
+            dataGridView1.DefaultCellStyle.Padding = new Padding(8, 3, 8, 3);
+            dataGridView1.DefaultCellStyle.SelectionBackColor = Color.FromArgb(219, 234, 254);
+            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.FromArgb(25, 55, 109);
+            dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(246, 249, 253);
+            dataGridView1.RowTemplate.Height = 34;
+            dataGridView1.RowHeadersVisible = false;
+            dataGridView1.MultiSelect = false;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView1.AllowUserToResizeRows = false;
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+            SetCustomerColumnHeader("Name", "Customer name");
+            SetCustomerColumnHeader("Email", "Email address");
+            SetCustomerColumnHeader("Phone", "Phone number");
+            SetCustomerColumnHeader("LicenseNumber", "Driver license");
+            SetCustomerColumnHeader("Classification", "Customer type");
+            SetCustomerColumnHeader("ValidLicense", "License valid");
+
+            foreach (DataGridViewColumn column in dataGridView1.Columns)
+                column.MinimumWidth = 90;
+        }
+
+        private void SetCustomerColumnHeader(string columnName, string headerText)
+        {
+            if (dataGridView1.Columns.Contains(columnName))
+                dataGridView1.Columns[columnName].HeaderText = headerText;
         }
 
         private void ClearFields()

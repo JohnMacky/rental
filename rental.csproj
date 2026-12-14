@@ -124,6 +124,12 @@
       <DependentUpon>AddCustomerInfo.cs</DependentUpon>
     </Compile>
     <Compile Include="Customer.cs" />
+    <Compile Include="frmDamageBilling.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDamageBilling.Designer.cs">
+      <DependentUpon>frmDamageBilling.cs</DependentUpon>
+    </Compile>
     <Compile Include="DBConnection.cs" />
     <Compile Include="frmAddCustomer.cs">
       <SubType>Form</SubType>
@@ -276,6 +282,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="AddCustomerInfo.resx">
       <DependentUpon>AddCustomerInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDamageBilling.resx">
+      <DependentUpon>frmDamageBilling.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="DashboardAdmin.resx">
       <DependentUpon>DashboardAdmin.cs</DependentUpon>

@@ -60,8 +60,8 @@
             this.menuStrip1.LayoutStyle = System.Windows.Forms.ToolStripLayoutStyle.VerticalStackWithOverflow;
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Padding = new System.Windows.Forms.Padding(4, 1, 0, 1);
-            this.menuStrip1.Size = new System.Drawing.Size(124, 534);
+            this.menuStrip1.Padding = new System.Windows.Forms.Padding(5, 1, 0, 1);
+            this.menuStrip1.Size = new System.Drawing.Size(165, 765);
             this.menuStrip1.TabIndex = 1;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -156,9 +156,10 @@
             this.btnLogout.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.btnLogout.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLogout.ForeColor = System.Drawing.SystemColors.ButtonFace;
-            this.btnLogout.Location = new System.Drawing.Point(23, 499);
+            this.btnLogout.Location = new System.Drawing.Point(33, 642);
+            this.btnLogout.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnLogout.Name = "btnLogout";
-            this.btnLogout.Size = new System.Drawing.Size(75, 23);
+            this.btnLogout.Size = new System.Drawing.Size(100, 28);
             this.btnLogout.TabIndex = 2;
             this.btnLogout.Text = "Logout";
             this.btnLogout.UseVisualStyleBackColor = false;
@@ -167,19 +168,21 @@
             // rentalpanel
             // 
             this.rentalpanel.BackColor = System.Drawing.SystemColors.InactiveCaption;
-            this.rentalpanel.Location = new System.Drawing.Point(127, 0);
+            this.rentalpanel.Location = new System.Drawing.Point(169, 0);
+            this.rentalpanel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.rentalpanel.Name = "rentalpanel";
-            this.rentalpanel.Size = new System.Drawing.Size(998, 534);
+            this.rentalpanel.Size = new System.Drawing.Size(1442, 765);
             this.rentalpanel.TabIndex = 3;
             // 
             // frmRentalAgent
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1129, 534);
+            this.ClientSize = new System.Drawing.Size(1607, 765);
             this.Controls.Add(this.rentalpanel);
             this.Controls.Add(this.btnLogout);
             this.Controls.Add(this.menuStrip1);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "frmRentalAgent";
             this.Text = "frmRentalAgent";
             this.menuStrip1.ResumeLayout(false);

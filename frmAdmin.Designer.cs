@@ -177,9 +177,10 @@
             this.userToolStripMenuItem.Click += new System.EventHandler(this.userToolStripMenuItem_Click);
             // 
             // rentalpanel
-            // 
             this.rentalpanel.BackColor = System.Drawing.SystemColors.InactiveCaption;
-            this.rentalpanel.Location = new System.Drawing.Point(127, 0);
+            this.rentalpanel.Dock = System.Windows.Forms.DockStyle.Fill;   // fill the empty space
+            this.rentalpanel.Location = new System.Drawing.Point(169, 0);  // where it starts
+            this.rentalpanel.Margin = new System.Windows.Forms.Padding(4); // small gap around it
             this.rentalpanel.Name = "rentalpanel";
             this.rentalpanel.Size = new System.Drawing.Size(974, 602);
             this.rentalpanel.TabIndex = 1;
@@ -208,7 +209,8 @@
             this.Controls.Add(this.rentalpanel);
             this.Controls.Add(this.menuStrip1);
             this.Name = "frmAdmin";
-            this.Text = "frmAdmin";
+            this.Text = "Rental Management System";
+            this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Load += new System.EventHandler(this.frmAdmin_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();

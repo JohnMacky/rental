@@ -42,7 +42,144 @@ namespace rental
             dataGridView1.CellClick += dataGridView1_CellClick;
 
             btnSave.Enabled = false;
+            panel1.Anchor = AnchorStyles.Top;
+            dataGridView1.Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
+            StyleVehicleEntry();
+            Resize += (s, e) => LayoutVehiclePage();
+            LayoutVehiclePage();
             RefreshTable();
+        }
+
+        private void StyleVehicleEntry()
+        {
+            BackColor = Color.FromArgb(240, 244, 249);
+            label1.Text = "Vehicle Information";
+            label1.TextAlign = ContentAlignment.MiddleCenter;
+            label1.ForeColor = Color.White;
+            label1.BackColor = Color.FromArgb(25, 55, 109);
+            label1.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+
+            label2.Text = "Vehicle ID";
+            label3.Text = "Vehicle name";
+            label4.Text = "Model";
+            label5.Text = "Registration";
+            label6.Text = "Daily rental price";
+            label7.Text = "Status";
+            label8.Text = "Color";
+            label9.Text = "VIN";
+            label10.Text = "Category";
+            label11.Text = "Fuel type";
+            label12.Text = "Transmission";
+            label13.Text = "Seating capacity";
+            label14.Text = "Mileage";
+            label16.Text = "Cargo capacity";
+            groupBox1.Text = "Features and specifications";
+
+            panel1.BackColor = Color.White;
+            panel1.BorderStyle = BorderStyle.FixedSingle;
+            groupBox1.BackColor = Color.FromArgb(247, 249, 252);
+            groupBox1.ForeColor = Color.FromArgb(25, 55, 109);
+            groupBox1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+
+            foreach (TextBox textBox in new[] { txtCarID, txtCarName, txtModel, txtNumber,
+                txtPrice, txtColor, txtVin, txtCapacity, txtMileage, txtCargoCapacity })
+            {
+                textBox.Font = new Font("Segoe UI", 9F);
+                textBox.BorderStyle = BorderStyle.FixedSingle;
+                textBox.BackColor = Color.FromArgb(248, 250, 252);
+            }
+
+            foreach (ComboBox comboBox in new[] { cmbStatus, cmbCategory, cmbFuelType, cmbTransmission })
+            {
+                comboBox.Font = new Font("Segoe UI", 9F);
+                comboBox.FlatStyle = FlatStyle.Standard;
+                comboBox.BackColor = Color.White;
+            }
+
+            foreach (CheckBox checkBox in new[] { chkAirCondition, chkGps, chkBluetooth,
+                chkChildSeat, chkInsurance, chkFuelEffiency })
+            {
+                checkBox.Font = new Font("Segoe UI", 9F);
+                checkBox.ForeColor = Color.FromArgb(55, 65, 81);
+            }
+
+            foreach (Control control in panel1.Controls)
+                if (control is Label && control != label15)
+                    control.ForeColor = Color.FromArgb(55, 65, 81);
+
+            picVehicle.BackColor = Color.FromArgb(245, 247, 250);
+            picVehicle.BorderStyle = BorderStyle.FixedSingle;
+            picVehicle.SizeMode = PictureBoxSizeMode.Zoom;
+
+            StyleVehicleButton(btnAdd, Color.FromArgb(25, 118, 80));
+            StyleVehicleButton(btnSave, Color.FromArgb(25, 55, 109));
+            StyleVehicleButton(btnDelete, Color.FromArgb(183, 54, 54));
+            StyleVehicleButton(btnClear, Color.FromArgb(96, 110, 128));
+            StyleVehicleButton(btnInsert, Color.FromArgb(37, 99, 170));
+            StyleVehicleButton(btnRemove, Color.FromArgb(96, 110, 128));
+        }
+
+        private void StyleVehicleButton(Button button, Color color)
+        {
+            button.FlatStyle = FlatStyle.Flat;
+            button.FlatAppearance.BorderSize = 0;
+            button.BackColor = color;
+            button.ForeColor = Color.White;
+            button.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            button.Cursor = Cursors.Hand;
+        }
+
+        private void LayoutVehiclePage()
+        {
+            panel1.Size = new Size(1209, 490);
+            panel1.Location = new Point(Math.Max(18, (Width - panel1.Width) / 2), 87);
+
+            int leftFieldX = 142;
+            int leftFieldWidth = 190;
+            Label[] leftLabels = { label2, label3, label4, label5, label6, label7, label8, label9, label10, label11 };
+            Control[] leftFields = { txtCarID, txtCarName, txtModel, txtNumber, txtPrice,
+                cmbStatus, txtColor, txtVin, cmbCategory, cmbFuelType };
+            int[] leftRows = { 24, 70, 116, 162, 208, 254, 300, 346, 392, 428 };
+            for (int i = 0; i < leftLabels.Length; i++)
+            {
+                leftLabels[i].Location = new Point(24, leftRows[i] + 4);
+                leftLabels[i].Size = new Size(112, 22);
+                leftFields[i].Location = new Point(leftFieldX, leftRows[i]);
+                leftFields[i].Size = new Size(leftFieldWidth, 28);
+            }
+
+            label12.Location = new Point(360, 32);
+            cmbTransmission.Location = new Point(480, 28);
+            cmbTransmission.Size = new Size(205, 28);
+            label13.Location = new Point(360, 80);
+            txtCapacity.Location = new Point(480, 76);
+            txtCapacity.Size = new Size(205, 26);
+            label14.Location = new Point(360, 120);
+            txtMileage.Location = new Point(480, 116);
+            txtMileage.Size = new Size(205, 26);
+            groupBox1.Location = new Point(350, 158);
+            groupBox1.Size = new Size(360, 260);
+
+            picVehicle.Location = new Point(740, 24);
+            picVehicle.Size = new Size(445, 320);
+            btnInsert.Location = new Point(770, 358);
+            btnRemove.Location = new Point(1060, 358);
+            btnInsert.Size = new Size(100, 32);
+            btnRemove.Size = new Size(100, 32);
+
+            int actionWidth = 94;
+            int actionGap = 12;
+            int actionStart = 740 + (445 - (actionWidth * 4 + actionGap * 3)) / 2;
+            Button[] actions = { btnSave, btnAdd, btnClear, btnDelete };
+            for (int i = 0; i < actions.Length; i++)
+            {
+                actions[i].Location = new Point(actionStart + i * (actionWidth + actionGap), 430);
+                actions[i].Size = new Size(actionWidth, 34);
+            }
+
+            dataGridView1.Location = new Point(18, 606);
+            dataGridView1.Size = new Size(Math.Max(300, Width - 36),
+                Math.Max(120, Height - 624));
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
@@ -187,6 +324,57 @@ namespace rental
 
             if (dataGridView1.Columns.Contains("Picture"))
                 dataGridView1.Columns["Picture"].Visible = false;
+
+            ConfigureVehicleTableColumns();
+        }
+
+        private void ConfigureVehicleTableColumns()
+        {
+            var headers = new Dictionary<string, string>
+            {
+                { "CarID", "Vehicle ID" },
+                { "CarName", "Vehicle Name" },
+                { "CarModel", "Model" },
+                { "CarNumber", "Registration Number" },
+                { "RentPrice", "Rental Price" },
+                { "CarStatus", "Vehicle Status" },
+                { "CarColor", "Vehicle Color" },
+                { "VIN", "Vehicle Identification Number (VIN)" },
+                { "Category", "Vehicle Category" },
+                { "FuelType", "Fuel Type" },
+                { "Transmission", "Transmission Type" },
+                { "SeatingCapacity", "Seating Capacity" },
+                { "Mileage", "Mileage" },
+                { "Rate", "Rate" },
+                { "CargoCapacity", "Cargo Capacity" },
+                { "AirConditioning", "Air Conditioning" },
+                { "GPS", "GPS" },
+                { "Bluetooth", "Bluetooth" },
+                { "ChildSeat", "Child Seat" },
+                { "Insurance", "Insurance" },
+                { "FuelEfficiency", "Fuel Efficiency" }
+            };
+
+            dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+            dataGridView1.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            dataGridView1.ColumnHeadersHeight = 58;
+            dataGridView1.ScrollBars = ScrollBars.Both;
+            Font headerFont = dataGridView1.ColumnHeadersDefaultCellStyle.Font ?? dataGridView1.Font;
+
+            foreach (DataGridViewColumn column in dataGridView1.Columns)
+            {
+                string header;
+                if (headers.TryGetValue(column.DataPropertyName, out header))
+                    column.HeaderText = header;
+
+                if (column.Visible)
+                {
+                    int headerWidth = TextRenderer.MeasureText(column.HeaderText, headerFont).Width + 28;
+                    column.Width = Math.Max(105, Math.Min(190, headerWidth));
+                    column.MinimumWidth = 90;
+                }
+            }
         }
 
         private void ClearFields()
