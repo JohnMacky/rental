@@ -1,34 +1,52 @@
-﻿using System;                           
-using System.Collections.Generic;       
-using System.Drawing;                   
-using System.Linq;                      
-using System.Windows.Forms;             
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace rental
 {
     public partial class ReservedCarsUc : UserControl
     {
-        
         private readonly string[] statusChoices = { "Reserved", "Rented", "Returned", "Cancelled" };
 
-        
         private readonly Dictionary<string, string> lastStatus = new Dictionary<string, string>();
-        private bool reverting = false;     
-        public ReservedCarsUc()         
-        {
-            InitializeComponent();     
+        private bool reverting = false;
 
-            dgvRentals.Columns.Clear();               
-            dgvRentals.AutoGenerateColumns = true;    
-            dgvRentals.DataSource = new List<RentalRecord>(RentalRecord.All); 
-            dgvRentals.AllowUserToAddRows = false;    
-            dgvRentals.ScrollBars = ScrollBars.Both;  
+        public ReservedCarsUc()
+        {
+            InitializeComponent();
+
+            dgvRentals.Columns.Clear();
+            dgvRentals.AutoGenerateColumns = true;
+            dgvRentals.DataSource = new List<RentalRecord>(
+                 RentalRecord.All.OrderByDescending(r =>
+                 int.TryParse((r.RentalID ?? "").TrimStart('R', 'r'), out int n) ? n : 0));
+            dgvRentals.AllowUserToAddRows = false;
+            dgvRentals.ScrollBars = ScrollBars.Both;
 
             foreach (RentalRecord r in RentalRecord.All)
-                lastStatus[r.RentalID] = r.Status;    
+                lastStatus[r.RentalID] = r.Status;
 
-            SetupStatusCombo();                       
-            
+            SetupStatusCombo();
+
+            // Use our own header colors so the green Status header can show
+            dgvRentals.EnableHeadersVisualStyles = false;
+            dgvRentals.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(25, 55, 109);
+            dgvRentals.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvRentals.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            dgvRentals.Columns["Status"].HeaderCell.Style.BackColor = Color.FromArgb(25, 118, 80);
+            dgvRentals.Columns["Status"].HeaderCell.Style.ForeColor = Color.White;
+
+            // Hand cursor when the mouse is over the Status column
+            dgvRentals.CellMouseEnter += (s, e) =>
+            {
+                if (e.RowIndex >= 0 && e.ColumnIndex >= 0 &&
+                    dgvRentals.Columns[e.ColumnIndex].Name == "Status")
+                    dgvRentals.Cursor = Cursors.Hand;
+            };
+            dgvRentals.CellMouseLeave += (s, e) => dgvRentals.Cursor = Cursors.Default;
+
             dgvRentals.CurrentCellDirtyStateChanged += (s, e) =>
             {
                 if (dgvRentals.IsCurrentCellDirty)
@@ -68,7 +86,7 @@ namespace rental
             label6.Anchor = AnchorStyles.Top;
             Resize += (s, e) => LayoutRentedCars();
             LayoutRentedCars();
-            ShowCounts();                            
+            ShowCounts();
         }
 
         private void SetupStatusCombo()
@@ -76,17 +94,24 @@ namespace rental
             if (!dgvRentals.Columns.Contains("Status")) return;
             if (dgvRentals.Columns["Status"] is DataGridViewComboBoxColumn) return;
 
-            int index = dgvRentals.Columns["Status"].Index;
             dgvRentals.Columns.Remove("Status");
 
             var combo = new DataGridViewComboBoxColumn();
             combo.Name = "Status";
-            combo.HeaderText = "Status";
-            combo.DataPropertyName = "Status";      
-            combo.DataSource = statusChoices;        
+            combo.HeaderText = "Status (click to change)";
+            combo.DataPropertyName = "Status";
+            combo.DataSource = statusChoices;
             combo.FlatStyle = FlatStyle.Flat;
             combo.DisplayStyle = DataGridViewComboBoxDisplayStyle.DropDownButton;
-            dgvRentals.Columns.Insert(index, combo);
+            combo.MinimumWidth = 170;
+
+            combo.HeaderCell.Style.BackColor = Color.FromArgb(25, 118, 80);
+            combo.HeaderCell.Style.ForeColor = Color.White;
+            combo.DefaultCellStyle.BackColor = Color.FromArgb(255, 248, 220);
+            combo.DefaultCellStyle.ForeColor = Color.FromArgb(25, 55, 109);
+            combo.DefaultCellStyle.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+
+            dgvRentals.Columns.Add(combo);
 
             dgvRentals.ReadOnly = false;
             dgvRentals.EditMode = DataGridViewEditMode.EditOnEnter;
@@ -108,7 +133,7 @@ namespace rental
 
             string oldStatus;
             if (!lastStatus.TryGetValue(rentalId, out oldStatus)) oldStatus = newStatus;
-            if (newStatus == oldStatus) return;       
+            if (newStatus == oldStatus) return;
 
             BeginInvoke(new Action(() => ApplyStatusChange(r, oldStatus, newStatus)));
         }
@@ -128,14 +153,16 @@ namespace rental
                 {
                     returnForm.StartPosition = FormStartPosition.CenterParent;
 
-                if (returnForm.ShowDialog(this.FindForm()) != DialogResult.OK)
+                    if (returnForm.ShowDialog(this.FindForm()) != DialogResult.OK)
                     {
                         RevertStatus(r, oldStatus);
                         return;
                     }
                 }
 
+                r.Status = "Returned";
                 lastStatus[r.RentalID] = "Returned";
+                RefreshOpenBillingViews();
                 dgvRentals.Invalidate();
                 ShowCounts();
                 return;
@@ -153,7 +180,19 @@ namespace rental
             if (car != null) car.CarStatus = vehicleStatus;
 
             lastStatus[r.RentalID] = newStatus;
-            ShowCounts();                             
+            RefreshOpenBillingViews();
+            ShowCounts();
+        }
+
+        private void RefreshOpenBillingViews()
+        {
+            Form parentForm = this.FindForm();
+            if (parentForm == null) return;
+
+            foreach (Billing billingControl in parentForm.Controls.OfType<Billing>())
+            {
+                billingControl.Refresh();
+            }
         }
 
         private void RevertStatus(RentalRecord r, string oldStatus)
@@ -248,8 +287,8 @@ namespace rental
 
         private void ShowCounts()
         {
-            DateTime today = DateTime.Today;         
-            var all = RentalRecord.All;             
+            DateTime today = DateTime.Today;
+            var all = RentalRecord.All;
             DateTime d;
 
             lblTotal.Text = all.Count.ToString();
@@ -264,6 +303,11 @@ namespace rental
 
             lblOverdue.Text = all.Count(r => r.Status == "Rented"
                                           && TryDate(r.ReturnDate, out d) && d.Date < today).ToString();
+        }
+
+        private void ReservedCarsUc_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

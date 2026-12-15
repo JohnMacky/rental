@@ -64,10 +64,11 @@ namespace rental
         {
             object value = ReadValue(row, names);
             if (value == null || value == DBNull.Value) return "";
-            DateTime date;
-            return DateTime.TryParse(Convert.ToString(value), out date)
+
+            string text = Convert.ToString(value);
+            return DateTime.TryParse(text, out DateTime date)
                 ? date.ToShortDateString()
-                : Convert.ToString(value);
+                : "";
         }
 
         private static bool ReadBool(DataRow row, params string[] names)

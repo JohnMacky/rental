@@ -237,15 +237,15 @@ namespace rental
                 return;
             }
 
-            Control container = this.Parent;
-            if (container == null) return;
+            Control host = this.Parent;      // 1
+            if (host == null) return;        // 2
 
-            Rent rent = new Rent();
-            rent.Dock = DockStyle.Fill;
+            host.Controls.Clear();           // 3
 
-            container.Controls.Add(rent);
-            rent.BringToFront();
-            container.Controls.Remove(this);
+            Rent rent = new Rent();          // 4
+            rent.Dock = DockStyle.Fill;      // 5
+            host.Controls.Add(rent);         // 6
+            rent.BringToFront();             // 7
         }
 
         private void VehicleStatus_Load(object sender, EventArgs e)

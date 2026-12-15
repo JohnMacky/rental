@@ -59,5 +59,12 @@ namespace rental
             tbPassword.Clear();
             Show();
         }
+
+        private void btnreturn_Click(object sender, EventArgs e)
+        {
+            var selectLoginForm = new frmSelectLogin();
+            selectLoginForm.Show();
+            this.Close();
+        }
     }
 }

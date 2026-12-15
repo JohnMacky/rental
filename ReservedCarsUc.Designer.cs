@@ -50,7 +50,6 @@
             this.lblOverdue = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
-            this.btnsubmit = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvRentals)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -273,24 +272,11 @@
             this.label12.TabIndex = 10;
             this.label12.Text = "Rented Cars";
             // 
-            // btnsubmit
-            // 
-            this.btnsubmit.BackColor = System.Drawing.Color.SeaGreen;
-            this.btnsubmit.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnsubmit.ForeColor = System.Drawing.Color.White;
-            this.btnsubmit.Location = new System.Drawing.Point(44, 646);
-            this.btnsubmit.Name = "btnsubmit";
-            this.btnsubmit.Size = new System.Drawing.Size(105, 46);
-            this.btnsubmit.TabIndex = 13;
-            this.btnsubmit.Text = "Submit";
-            this.btnsubmit.UseVisualStyleBackColor = false;
-            // 
             // ReservedCarsUc
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaption;
-            this.Controls.Add(this.btnsubmit);
             this.Controls.Add(this.label12);
             this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.groupBox3);
@@ -303,6 +289,7 @@
             this.Controls.Add(this.dgvRentals);
             this.Name = "ReservedCarsUc";
             this.Size = new System.Drawing.Size(1276, 780);
+            this.Load += new System.EventHandler(this.ReservedCarsUc_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvRentals)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
@@ -342,6 +329,5 @@
         private System.Windows.Forms.Label lblOverdue;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label12;
-        public System.Windows.Forms.Button btnsubmit;
     }
 }

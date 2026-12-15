@@ -1,10 +1,10 @@
-﻿using System;                        
-using System.Collections.Generic;    
-using System.ComponentModel;        
-using System.Drawing;                
-using System.Linq;                 
-using System.Windows.Forms;         
-using MySql.Data.MySqlClient;      
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace rental
 {
@@ -13,28 +13,28 @@ namespace rental
         private const string ConnectionString =
             "server=localhost;database=vehiclerentaldb;uid=root;pwd=;connection timeout=3;";
 
-        private List<UserAccount> users = new List<UserAccount>();   
-        private Label note = new Label();  
+        private List<UserAccount> users = new List<UserAccount>();
+        private Label note = new Label();
 
         private readonly Color navy = Color.FromArgb(25, 55, 109);
         private readonly Color gray = Color.FromArgb(91, 103, 120);
 
-        public AccManagementUc()            
+        public AccManagementUc()
         {
-            InitializeComponent();         
-            StylePage();                  
+            InitializeComponent();
+            StylePage();
             Resize += (s, e) => LayoutPage();
             LayoutPage();
 
-            button1.Click += (s, e) => ShowUsers();          
-            textBox1.TextChanged += (s, e) => ShowUsers();   
-            button2.Click += (s, e) => AddUser();           
+            button1.Click += (s, e) => ShowUsers();
+            textBox1.TextChanged += (s, e) => ShowUsers();
+            button2.Click += (s, e) => AddUser();
 
-            LoadUsers();                     
-            ShowUsers();                     
+            LoadUsers();
+            ShowUsers();
         }
 
-        private void StylePage()           
+        private void StylePage()
         {
             BackColor = Color.FromArgb(240, 244, 249);
 
@@ -43,7 +43,7 @@ namespace rental
             label8.TextAlign = ContentAlignment.MiddleLeft;
             label8.Padding = new Padding(22, 0, 0, 0);
 
-            foreach (GroupBox card in new[] { groupBox1, groupBox3 })     
+            foreach (GroupBox card in new[] { groupBox1, groupBox3 })
                 card.BackColor = Color.White;
 
             label1.Text = "Total accounts";
@@ -108,7 +108,7 @@ namespace rental
             button.Cursor = Cursors.Hand;
         }
 
-        private void LayoutPage()         
+        private void LayoutPage()
         {
             int margin = 24;
             int width = Math.Max(600, ClientSize.Width - margin * 2);
@@ -131,11 +131,11 @@ namespace rental
             dataGridView1.Size = new Size(width, Math.Max(150, ClientSize.Height - 256 - margin));
         }
 
-        private void LoadUsers()           
+        private void LoadUsers()
         {
             users.Clear();
             note.Text = "";
-            try                            
+            try
             {
                 using (var conn = new MySqlConnection(ConnectionString))
                 using (var cmd = new MySqlCommand("SELECT Username, FullName, Role, IsActive FROM users", conn))
@@ -143,7 +143,7 @@ namespace rental
                     conn.Open();
                     using (var reader = cmd.ExecuteReader())
                     {
-                        while (reader.Read())        
+                        while (reader.Read())
                         {
                             users.Add(new UserAccount
                             {
@@ -156,17 +156,17 @@ namespace rental
                     }
                 }
             }
-            catch (Exception ex)           
+            catch (Exception ex)
             {
                 note.Text = "Database not connected: " + ex.Message;
             }
 
-            users.AddRange(UserAccount.Temporary);   
+            users.AddRange(UserAccount.Temporary);
         }
 
-        private void ShowUsers()          
+        private void ShowUsers()
         {
-            string word = textBox1.Text.Trim().ToLower();   
+            string word = textBox1.Text.Trim().ToLower();
 
             dataGridView1.Rows.Clear();
             foreach (UserAccount u in users.Where(x => $"{x.FullName} {x.Username} {x.Role}".ToLower().Contains(word)))
@@ -180,10 +180,10 @@ namespace rental
         {
             using (var addUser = new FRMAddUser())
             {
-                addUser.ShowDialog(this);   
+                addUser.ShowDialog(this);
             }
-            LoadUsers();                    
-            ShowUsers();                 
+            LoadUsers();
+            ShowUsers();
         }
 
         private void backgroundWorker1_DoWork(object sender, DoWorkEventArgs e) { }
@@ -193,7 +193,7 @@ namespace rental
 
     public class UserAccount
     {
-  
+
         public static List<UserAccount> Temporary = new List<UserAccount>();
 
         public string FullName { get; set; }

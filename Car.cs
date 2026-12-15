@@ -27,12 +27,13 @@ namespace rental
             cmbFuelType.Items.AddRange(new object[] { "Gasoline", "Diesel", "Electric", "Hybrid" });
 
             cmbTransmission.Items.Clear();
-            cmbTransmission.Items.AddRange(new object[] { "Manual", "Automatic", "CVT" });
+            cmbTransmission.Items.AddRange(new object[] { "Manual", "Automatic" });
 
             dataGridView1.Columns.Clear();
             dataGridView1.AutoGenerateColumns = true;
+            dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridView1.ReadOnly = true;
 
-       
             btnAdd.Click -= btnAdd_Click; btnAdd.Click += btnAdd_Click;
             btnSave.Click -= btnSave_Click; btnSave.Click += btnSave_Click;
             btnDelete.Click -= btnDelete_Click; btnDelete.Click += btnDelete_Click;
@@ -68,7 +69,6 @@ namespace rental
             label1.BackColor = Color.FromArgb(25, 55, 109);
             label1.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
 
-            label2.Text = "Vehicle ID";
             label3.Text = "Vehicle name";
             label4.Text = "Model";
             label5.Text = "Registration";
@@ -90,7 +90,7 @@ namespace rental
             groupBox1.ForeColor = Color.FromArgb(25, 55, 109);
             groupBox1.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
 
-            foreach (TextBox textBox in new[] { txtCarID, txtCarName, txtModel, txtNumber,
+            foreach (TextBox textBox in new[] { txtCarName, txtModel, txtNumber,
                 txtPrice, txtColor, txtVin, txtCapacity, txtMileage, txtCargoCapacity })
             {
                 textBox.Font = new Font("Segoe UI", 9F);
@@ -145,8 +145,8 @@ namespace rental
 
             int leftFieldX = 142;
             int leftFieldWidth = 190;
-            Label[] leftLabels = { label2, label3, label4, label5, label6, label7, label8, label9, label10, label11 };
-            Control[] leftFields = { txtCarID, txtCarName, txtModel, txtNumber, txtPrice,
+            Label[] leftLabels = { label3, label4, label5, label6, label7, label8, label9, label10, label11 };
+            Control[] leftFields = { txtCarName, txtModel, txtNumber, txtPrice,
                 cmbStatus, txtColor, txtVin, cmbCategory, cmbFuelType };
             int[] leftRows = { 24, 70, 116, 162, 208, 254, 300, 346, 392, 428 };
             for (int i = 0; i < leftLabels.Length; i++)
@@ -190,6 +190,25 @@ namespace rental
             dataGridView1.Size = new Size(Math.Max(300, Width - 36),
                 Math.Max(120, Height - 624));
         }
+
+        // ---------- PICTURE HELPERS ----------
+
+        // Makes an independent in-memory copy (no file lock, safe to dispose/replace)
+        private static Image CloneImage(Image source)
+        {
+            return source == null ? null : new Bitmap(source);
+        }
+
+        // Shows the vehicle's picture in the box on the right
+        private void ShowVehiclePicture(Vehicle v)
+        {
+            Image old = picVehicle.Image;
+            picVehicle.SizeMode = PictureBoxSizeMode.Zoom;
+            picVehicle.Image = (v == null) ? null : CloneImage(v.Picture);
+            if (old != null) old.Dispose();
+        }
+
+        // ---------- BUTTONS ----------
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
@@ -257,26 +276,37 @@ namespace rental
                 dialog.Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp";
                 if (dialog.ShowDialog() == DialogResult.OK)
                 {
-                    picVehicle.SizeMode = PictureBoxSizeMode.Zoom;
-                    picVehicle.Image = Image.FromFile(dialog.FileName);
+                    // Load into memory so the file is not locked
+                    using (Image temp = Image.FromFile(dialog.FileName))
+                    {
+                        Image old = picVehicle.Image;
+                        picVehicle.SizeMode = PictureBoxSizeMode.Zoom;
+                        picVehicle.Image = new Bitmap(temp);
+                        if (old != null) old.Dispose();
+                    }
                 }
             }
         }
 
         private void btnRemove_Click(object sender, EventArgs e)
         {
+            Image old = picVehicle.Image;
             picVehicle.Image = null;
+            if (old != null) old.Dispose();
         }
+
+        // ---------- GRID CLICK: fill fields AND show picture ----------
 
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
 
-            Vehicle v = (Vehicle)dataGridView1.Rows[e.RowIndex].DataBoundItem;
+            Vehicle v = dataGridView1.Rows[e.RowIndex].DataBoundItem as Vehicle;
+            if (v == null) return;
+
             ClearFields();
             selectedVehicle = v;
 
-            txtCarID.Text = v.CarID.ToString();
             txtCarName.Text = v.CarName;
             txtModel.Text = v.CarModel;
             txtNumber.Text = v.CarNumber;
@@ -297,7 +327,9 @@ namespace rental
             chkChildSeat.Checked = v.ChildSeat;
             chkInsurance.Checked = v.Insurance;
             chkFuelEffiency.Checked = v.FuelEfficiency;
-            picVehicle.Image = v.Picture;
+
+            // Show the vehicle's picture in the box on the right
+            ShowVehiclePicture(v);
 
             btnSave.Enabled = true;
         }
@@ -332,7 +364,7 @@ namespace rental
             v.ChildSeat = chkChildSeat.Checked;
             v.Insurance = chkInsurance.Checked;
             v.FuelEfficiency = chkFuelEffiency.Checked;
-            v.Picture = picVehicle.Image;
+            v.Picture = CloneImage(picVehicle.Image);   // independent copy
             return true;
         }
 
@@ -398,7 +430,7 @@ namespace rental
 
         private void ClearFields()
         {
-            foreach (TextBox box in new[] { txtCarID, txtCarName, txtModel, txtNumber,
+            foreach (TextBox box in new[] { txtCarName, txtModel, txtNumber,
                 txtPrice, txtColor, txtVin, txtCapacity, txtMileage, txtCargoCapacity })
             {
                 box.Clear();
@@ -416,7 +448,10 @@ namespace rental
             chkInsurance.Checked = false;
             chkFuelEffiency.Checked = false;
 
+            Image old = picVehicle.Image;
             picVehicle.Image = null;
+            if (old != null) old.Dispose();
+
             selectedVehicle = null;
             btnSave.Enabled = false;
         }
@@ -429,15 +464,12 @@ namespace rental
         private void comboBox2_SelectedIndexChanged(object sender, EventArgs e) { }
         private void comboBox3_SelectedIndexChanged(object sender, EventArgs e) { }
         private void button1_Click(object sender, EventArgs e) { }
-        private void button2_Click(object sender, EventArgs e) { }
         private void button3_Click(object sender, EventArgs e) { }
-        private void button4_Click(object sender, EventArgs e) { }
         private void button5_Click(object sender, EventArgs e) { }
         private void picVehicle_Click(object sender, EventArgs e) { }
         private void pictureBox1_Click(object sender, EventArgs e) { }
         private void checkBox5_CheckedChanged(object sender, EventArgs e) { }
         private void label1_Click(object sender, EventArgs e) { }
-        private void label2_Click(object sender, EventArgs e) { }
         private void label3_Click(object sender, EventArgs e) { }
         private void label4_Click(object sender, EventArgs e) { }
         private void label5_Click(object sender, EventArgs e) { }

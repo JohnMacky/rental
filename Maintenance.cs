@@ -1,12 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace rental
 {
@@ -86,13 +83,14 @@ namespace rental
             Resize += (s, e) => LayoutMaintenance();
             LayoutMaintenance();
 
-            SetUpMaintenance();   // columns, status list, clicks
-            ShowRecords();        // fill the table
+            SetUpMaintenance();
+            ShowRecords();
+            VisibleChanged += (s, e) => { if (Visible) ShowRecords(); };
         }
 
         private void SetUpMaintenance()
         {
-            dataGridView1.Columns.Clear();   // rebuild the columns, with ID first
+            dataGridView1.Columns.Clear();
             dataGridView1.Columns.Add("ID", "ID");
             dataGridView1.Columns.Add("Vehicle", "Vehicle");
             dataGridView1.Columns.Add("Work", "Work to be done");
@@ -101,33 +99,33 @@ namespace rental
             dataGridView1.Columns.Add("Person", "Maintenance Person");
             dataGridView1.Columns.Add("Cost", "Cost");
             dataGridView1.Columns.Add("Status", "Status");
-            dataGridView1.ReadOnly = true;                 // no typing in the table
-            dataGridView1.AllowUserToAddRows = false;      // no empty last row
+            dataGridView1.ReadOnly = true;
+            dataGridView1.AllowUserToAddRows = false;
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
-            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;   // choose only
+            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.Items.Clear();
             comboBox1.Items.AddRange(new object[] { "Pending", "In Progress", "Completed" });
 
-            textBox1.ReadOnly = true;        // ID fills itself when you click a row
+            textBox1.ReadOnly = true;
 
-            // click a row: copy it into the boxes on top
             dataGridView1.CellClick += (s, e) =>
             {
-                if (e.RowIndex < 0) return;                          // title row
+                if (e.RowIndex < 0) return;
                 MaintenanceRecord m = MaintenanceRecord.All[e.RowIndex];
                 textBox1.Text = m.ID;
                 textBox2.Text = m.Person;
                 textBox3.Text = m.Cost;
+                textBox3.ReadOnly = !string.IsNullOrEmpty(m.Cost);   // lock after first entry
                 comboBox1.Text = m.Status;
             };
 
-            button1.Click += (s, e) => SaveRecord();   // Submit button
+            button1.Click += (s, e) => SaveRecord();
         }
 
-        private void ShowRecords()               // puts every record in the table
+        private void ShowRecords()
         {
             dataGridView1.Rows.Clear();
             foreach (MaintenanceRecord m in MaintenanceRecord.All)
@@ -136,45 +134,52 @@ namespace rental
             dataGridView1.ClearSelection();
         }
 
-        private void SaveRecord()                // saves what you typed on top
+        private void SaveRecord()
         {
             MaintenanceRecord m = MaintenanceRecord.All.FirstOrDefault(x => x.ID == textBox1.Text);
-            if (m == null)
+            if (m == null) { MessageBox.Show("Click a record in the table first."); return; }
+            if (comboBox1.SelectedItem == null) { MessageBox.Show("Choose a status."); return; }
+
+            bool newCost = string.IsNullOrEmpty(m.Cost) && textBox3.Text.Trim() != "";
+            if (newCost && (!decimal.TryParse(textBox3.Text, out decimal cost) || cost <= 0))
             {
-                MessageBox.Show("Click a record in the table first.");
+                MessageBox.Show("Type a cost greater than 0.");
                 return;
             }
-            if (comboBox1.SelectedItem == null)
-            {
-                MessageBox.Show("Choose a status.");
-                return;
-            }
-            if (textBox3.Text.Trim() != "" && (!decimal.TryParse(textBox3.Text, out decimal cost) || cost < 0))
-            {
-                MessageBox.Show("Type the cost as a number.");
-                return;
-            }
+            if (newCost && MessageBox.Show("The cost can only be entered once. Submit it?",
+                    "Confirm", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
 
             m.Person = textBox2.Text.Trim();
-            m.Cost = textBox3.Text.Trim();
             m.Status = comboBox1.Text;
-            // only a Completed job has a completed date
             m.DateCompleted = m.Status == "Completed" ? dateTimePicker1.Value.ToShortDateString() : "";
 
-            // is there another unfinished job for this same car?
+            bool sent = false;
+            try
+            {
+                if (newCost)
+                {
+                    m.Cost = textBox3.Text.Trim();
+                    sent = DamageClaim.Send(m);
+                    if (!sent) { m.Cost = ""; MessageBox.Show("The cost could not be sent."); return; }
+                }
+                m.Save();
+            }
+            catch (MySqlException ex)
+            {
+                if (newCost && !sent) m.Cost = "";
+                MessageBox.Show("Could not save: " + ex.Message);
+                return;
+            }
+            textBox3.ReadOnly = !string.IsNullOrEmpty(m.Cost);
+
             bool stillBroken = MaintenanceRecord.All.Any(x => x.VehicleID == m.VehicleID && x.Status != "Completed");
             Vehicle car = Car.vehicleList.FirstOrDefault(c => $"{c.CarID}" == m.VehicleID);
-            if (car != null && !stillBroken && car.CarStatus == "Maintenance")
-            {
-                if (!VehicleData.SetStatus(car.CarID, "Available")) return;
-                car.CarStatus = "Available";     // fixed, so it can be rented again
-            }
+            if (car != null && !stillBroken && car.CarStatus == "Maintenance"
+                && VehicleData.SetStatus(car.CarID, "Available"))
+                car.CarStatus = "Available";
 
-            ShowRecords();                       // refresh the table
-
-            // if there is a cost, send it to Damage Billing for approval
-            bool sent = DamageClaim.Send(m);
-            MessageBox.Show(sent ? "Record saved. Cost sent to Damage Billing." : "Record saved.");
+            ShowRecords();
+            MessageBox.Show(sent ? "Saved. Cost sent for approval." : "Record saved.");
         }
 
         private void LayoutMaintenance()
@@ -212,24 +217,69 @@ namespace rental
 
         private void label1_Click(object sender, EventArgs e)
         {
-
         }
     }
 
-    // a blank maintenance slip. Keep it BELOW the Maintenance class.
     public class MaintenanceRecord
     {
-        public static List<MaintenanceRecord> All = new List<MaintenanceRecord>();   // all slips
+        private const string ConnStr = "Server=localhost;Database=vehiclerentaldb;Uid=root;Pwd=;";
+        private static List<MaintenanceRecord> all;
+        public static List<MaintenanceRecord> All
+        {
+            get { return all ?? (all = Load()); }
+            set { all = value; }
+        }
 
-        public string ID { get; set; }             // M1, M2, M3
-        public string RentalID { get; set; }       // which rental caused the damage
-        public string VehicleID { get; set; }      // which car
-        public string Vehicle { get; set; }        // the car's name
-        public string Work { get; set; }           // what needs fixing
+        public string ID { get; set; }
+        public string RentalID { get; set; }
+        public string VehicleID { get; set; }
+        public string Vehicle { get; set; }
+        public string Work { get; set; }
         public string StartDate { get; set; }
         public string DateCompleted { get; set; } = "";
-        public string Person { get; set; } = "";   // who fixes it
+        public string Person { get; set; } = "";
         public string Cost { get; set; } = "";
-        public string Status { get; set; }         // Pending, In Progress, Completed
+        public string Status { get; set; }
+
+        private static List<MaintenanceRecord> Load()
+        {
+            var list = new List<MaintenanceRecord>();
+            using (var conn = new MySqlConnection(ConnStr))
+            using (var cmd = new MySqlCommand("SELECT * FROM maintenance_records ORDER BY LENGTH(ID), ID", conn))
+            {
+                conn.Open();
+                using (var r = cmd.ExecuteReader())
+                    while (r.Read())
+                        list.Add(new MaintenanceRecord
+                        {
+                            ID = r["ID"].ToString(),
+                            RentalID = r["RentalID"].ToString(),
+                            VehicleID = r["VehicleID"].ToString(),
+                            Vehicle = r["Vehicle"].ToString(),
+                            Work = r["Work"].ToString(),
+                            StartDate = r["StartDate"].ToString(),
+                            DateCompleted = r["DateCompleted"].ToString(),
+                            Person = r["Person"].ToString(),
+                            Cost = r["Cost"].ToString(),
+                            Status = r["Status"].ToString()
+                        });
+            }
+            return list;
+        }
+
+        public void Save()
+        {
+            const string sql = "REPLACE INTO maintenance_records VALUES " +
+                "(@id,@rental,@vid,@vehicle,@work,@start,@done,@person,@cost,@status)";
+            using (var conn = new MySqlConnection(ConnStr))
+            using (var cmd = new MySqlCommand(sql, conn))
+            {
+                object[] values = { ID, RentalID, VehicleID, Vehicle, Work, StartDate, DateCompleted, Person, Cost, Status };
+                string[] names = { "@id", "@rental", "@vid", "@vehicle", "@work", "@start", "@done", "@person", "@cost", "@status" };
+                for (int i = 0; i < names.Length; i++) cmd.Parameters.AddWithValue(names[i], values[i]);
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
     }
 }

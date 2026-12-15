@@ -5,19 +5,15 @@ using MySql.Data.MySqlClient;        // lets us talk to MySQL
 
 namespace rental
 {
-   
     public static class VehicleData
     {
-       
         private const string ConnectionString =
             "server=localhost;database=vehiclerentaldb;uid=root;pwd=;";
 
-       
         public static List<Vehicle> Load()
         {
-            var list = new List<Vehicle>();   
+            var list = new List<Vehicle>();
 
-         
             const string sql =
                 "SELECT v.*, c.Name AS CategoryName FROM vehicles v " +
                 "LEFT JOIN vehiclecategories c ON c.CategoryId = v.CategoryId " +
@@ -28,15 +24,14 @@ namespace rental
                 using (var conn = new MySqlConnection(ConnectionString))
                 using (var cmd = new MySqlCommand(sql, conn))
                 {
-                    conn.Open();  
+                    conn.Open();
 
-                    using (var r = cmd.ExecuteReader()) 
+                    using (var r = cmd.ExecuteReader())
                     {
-                        while (r.Read())   
+                        while (r.Read())
                         {
                             string status = r["Status"].ToString();
 
-                           
                             if (status == "UnderMaintenance") status = "Maintenance";
 
                             list.Add(new Vehicle
@@ -54,16 +49,21 @@ namespace rental
                                 Transmission = r["Transmission"].ToString(),
                                 SeatingCapacity = Convert.ToInt32(r["Seats"]),
                                 Mileage = Convert.ToDecimal(r["Odometer"]),
-                                
+
                                 CargoCapacity = r["CargoCapacityKg"] == DBNull.Value
                                     ? 0 : Convert.ToDecimal(r["CargoCapacityKg"]),
-                                Insurance = Convert.ToBoolean(r["InsuranceIncluded"])
+                                Insurance = Convert.ToBoolean(r["InsuranceIncluded"]),
+
+                                // NEW: read the picture from the database
+                                Picture = r["Picture"] == DBNull.Value
+                                    ? null
+                                    : ImageHelper.FromBytes((byte[])r["Picture"])
                             });
                         }
                     }
                 }
             }
-            catch (MySqlException ex)   
+            catch (MySqlException ex)
             {
                 MessageBox.Show("Could not load cars: " + ex.Message);
             }
@@ -71,16 +71,15 @@ namespace rental
             return list;
         }
 
-       
         public static bool Add(Vehicle v)
         {
             const string sql =
                 "INSERT INTO vehicles (Code, Make, Model, Year, Color, PlateNumber, VIN, " +
                 "CategoryId, Transmission, FuelType, Seats, Odometer, Status, " +
-                "CargoCapacityKg, InsuranceIncluded, DailyRate) " +
+                "CargoCapacityKg, InsuranceIncluded, DailyRate, Picture) " +
                 "VALUES (@code, @make, @model, YEAR(CURDATE()), @color, @plate, @vin, " +
                 "@category, @transmission, @fuel, @seats, @odometer, @status, " +
-                "@cargo, @insurance, @rate)";
+                "@cargo, @insurance, @rate, @picture)";
 
             try
             {
@@ -90,13 +89,12 @@ namespace rental
                     conn.Open();
                     FillValues(cmd, v, GetCategoryId(conn, v.Category));
 
-                  
                     cmd.Parameters.AddWithValue("@code",
                         "CAR-" + Guid.NewGuid().ToString("N").Substring(0, 8).ToUpper());
 
-                    cmd.ExecuteNonQuery();   
+                    cmd.ExecuteNonQuery();
 
-                    v.CarID = (int)cmd.LastInsertedId;  
+                    v.CarID = (int)cmd.LastInsertedId;
                     return true;
                 }
             }
@@ -107,7 +105,6 @@ namespace rental
             }
         }
 
-     
         public static bool Update(Vehicle v)
         {
             const string sql =
@@ -115,8 +112,8 @@ namespace rental
                 "PlateNumber=@plate, VIN=@vin, CategoryId=@category, " +
                 "Transmission=@transmission, FuelType=@fuel, Seats=@seats, " +
                 "Odometer=@odometer, Status=@status, CargoCapacityKg=@cargo, " +
-                "InsuranceIncluded=@insurance, DailyRate=@rate " +
-                "WHERE VehicleId=@id";  
+                "InsuranceIncluded=@insurance, DailyRate=@rate, Picture=@picture " +
+                "WHERE VehicleId=@id";
 
             try
             {
@@ -137,7 +134,6 @@ namespace rental
             }
         }
 
-        
         public static bool Delete(int id)
         {
             try
@@ -229,6 +225,11 @@ namespace rental
             cmd.Parameters.AddWithValue("@cargo", v.CargoCapacity);
             cmd.Parameters.AddWithValue("@insurance", v.Insurance);
             cmd.Parameters.AddWithValue("@rate", v.RentPrice);
+
+            // NEW: picture saved as binary (NULL if no picture)
+            byte[] pic = ImageHelper.ToBytes(v.Picture);
+            cmd.Parameters.Add("@picture", MySqlDbType.LongBlob).Value =
+                (object)pic ?? DBNull.Value;
         }
 
         // Turns a category name (like SUV) into its number.

@@ -9,25 +9,35 @@ namespace rental
 {
     public partial class Rent : UserControl
     {
+        private const string ConnStr = "Server=localhost;Database=vehiclerentaldb;Uid=root;Pwd=;";
+        private const int AgentId = 1;          // change later to the logged-in user's ID
+        private const int StartFuelPercent = 100;   // assumes the car leaves with a full tank
+
+        private const decimal MinReserveDownpayment = 1800m;  
+        private const decimal MinRentDownpayment = 1500m;
         private Customer selectedCustomer;                      // the customer you clicked
         private List<Customer> shown = new List<Customer>();    // customers now in the table
 
-        public Rent()                        // runs when the screen opens
+        public Rent()
         {
-            InitializeComponent();           // draws the screen
+            InitializeComponent();                  // build the screen ONE time only
+            Dock = DockStyle.Fill;
+            DoubleBuffered = true;
+            ConfigureDatePickers();
             StyleRentalScreen();
             Resize += (s, e) => LayoutRentalScreen();
+            Load += (s, e) => LayoutRentalScreen();
+            ParentChanged += (s, e) => LayoutRentalScreen();
             LayoutRentalScreen();
-            ShowSelectedCar();               // shows the chosen car
 
-            btnSearch.Click += (s, e) => ShowCustomers();       // Search button
-            txtSearch.TextChanged += (s, e) => ShowCustomers(); // while typing
-            btnReserve.Click += (s, e) => SaveRental("Reserved"); // Reserve button
+            btnSearch.Click += (s, e) => ShowCustomers();
+            txtSearch.TextChanged += (s, e) => ShowCustomers();
+            btnReserve.Click += (s, e) => SaveRental("Reserved");
 
-            dgvCustomers.CellClick += (s, e) =>           // when you click the table
+            dgvCustomers.CellClick += (s, e) =>
             {
-                if (e.RowIndex >= 0)                      // not the title row
-                    selectedCustomer = shown[e.RowIndex]; // remember that customer
+                if (e.RowIndex >= 0)
+                    selectedCustomer = shown[e.RowIndex];
             };
 
             ConfigureCustomerTable();
@@ -40,9 +50,9 @@ namespace rental
                 MessageBox.Show("Could not load customers from the database: " + ex.Message,
                     "Customer loading error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            ShowCustomers();                 // fill the customer table
+            ShowCustomers();
+            ShowSelectedCar();                      // fill the car info at the end
         }
-
         private void ConfigureCustomerTable()
         {
             dgvCustomers.ReadOnly = true;
@@ -129,6 +139,25 @@ namespace rental
             StyleRentalButton(button1, Color.FromArgb(55, 117, 173));
             StyleRentalButton(btnReserve, Color.FromArgb(25, 55, 109));
             StyleRentalButton(btnrented, Color.FromArgb(25, 118, 80));
+        }
+
+        private void ConfigureDatePickers()
+        {
+            // Pick up: today is the earliest date
+            dtpPickup.MinDate = DateTime.Today;
+            dtpPickup.Value = DateTime.Today;
+
+            // Return: the earliest date is whatever pick up is
+            dtpReturned.MinDate = DateTime.Today;
+            dtpReturned.Value = DateTime.Today;
+
+            // When pick up changes, return can't be before it
+            dtpPickup.ValueChanged += (s, e) =>
+            {
+                dtpReturned.MinDate = dtpPickup.Value.Date;
+                if (dtpReturned.Value.Date < dtpPickup.Value.Date)
+                    dtpReturned.Value = dtpPickup.Value.Date;
+            };
         }
 
         private void StyleRentalButton(Button button, Color color)
@@ -278,9 +307,9 @@ namespace rental
                 MessageBox.Show("Click a customer in the table.");
                 return;
             }
-            if (txtDownpayment.Text.Trim() == "")                  // nothing typed
+            if (!decimal.TryParse(txtDownpayment.Text.Trim(), out decimal deposit) || deposit < 0)
             {
-                MessageBox.Show("Type the down payment.");
+                MessageBox.Show("Type the down payment as a number.");
                 return;
             }
             if (dtpReturned.Value.Date < dtpPickup.Value.Date)     // return is too early
@@ -293,9 +322,48 @@ namespace rental
                 MessageBox.Show("Reservation pick up date cannot be in the past.");
                 return;
             }
+            if (!int.TryParse($"{v.CarID}", out int vehicleId))
+            {
+                MessageBox.Show("Car ID " + v.CarID + " is not a number, so the rental cannot be saved.");
+                return;
+            }
+
+            decimal.TryParse(txtMileage.Text.Trim(), out decimal mileage);
+
+            int rentalId;
+            try
+            {
+                rentalId = InsertRental(vehicleId, status, deposit, Convert.ToInt32(mileage));
+            }
+            catch (MySqlException ex)
+            {
+                MessageBox.Show("Could not save the rental: " + ex.Message);
+                return;
+            }
+            if (rentalId == 0)
+            {
+                MessageBox.Show("This customer was not found in the database.");
+                return;
+            }
+
+            if (!VehicleData.SetStatus(v.CarID, status))
+            {
+                DeleteRental(rentalId);       // the car was not updated, so undo
+                return;
+            }
+
+            decimal minimumDeposit = status == "Reserved" ? MinReserveDownpayment : MinRentDownpayment;
+            if (deposit < minimumDeposit)
+            {
+                MessageBox.Show($"A down payment of at least {minimumDeposit:N0} PHP is required to " +
+                                (status == "Reserved" ? "reserve" : "rent") + " this car.",
+                                "Down payment too low", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtDownpayment.Focus();
+                return;
+            }
 
             RentalRecord r = new RentalRecord();                   // take a blank slip
-            r.RentalID = "R" + (RentalRecord.All.Count + 1);       // R1, R2, R3...
+            r.RentalID = "R" + rentalId;                           // same number as the database
             r.Status = status;                                     // "Rented" or "Reserved"
             r.Transmission = $"{v.Transmission}";
             r.VehicleID = $"{v.CarID}";
@@ -308,8 +376,6 @@ namespace rental
             r.MileageBefore = txtMileage.Text;
             r.Notes = txtNotes.Text;
 
-            if (!VehicleData.SetStatus(v.CarID, status)) return;
-
             RentalRecord.All.Add(r);      // keep the slip
             v.CarStatus = status;         // the car is now Rented or Reserved
 
@@ -321,6 +387,59 @@ namespace rental
                 reservedCars.Dock = DockStyle.Fill;    // fill the area
                 mainPanel.Controls.Clear();            // remove the Rent screen
                 mainPanel.Controls.Add(reservedCars);  // show Rented Cars
+            }
+        }
+
+        // Saves the rental and returns its new RentalId (0 = customer not found)
+        private int InsertRental(int vehicleId, string status, decimal deposit, int mileage)
+        {
+            using (var conn = new MySqlConnection(ConnStr))
+            {
+                conn.Open();
+
+                object customerId;
+                using (var find = new MySqlCommand(
+                    "SELECT CustomerId FROM customers WHERE FullName = @name AND Phone = @phone LIMIT 1;", conn))
+                {
+                    find.Parameters.AddWithValue("@name", selectedCustomer.Name);
+                    find.Parameters.AddWithValue("@phone", selectedCustomer.Phone);
+                    customerId = find.ExecuteScalar();
+                }
+                if (customerId == null) return 0;
+
+                const string sql = @"
+                    INSERT INTO rentals
+                        (CustomerId, VehicleId, AgentId, PickupDate, ExpectedReturn,
+                         StartOdometer, StartFuelPct, DepositPaid, Status)
+                    VALUES
+                        (@customer, @vehicle, @agent, @pickup, @expected,
+                         @odometer, @fuel, @deposit, @status);";
+
+                using (var cmd = new MySqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@customer", customerId);
+                    cmd.Parameters.AddWithValue("@vehicle", vehicleId);
+                    cmd.Parameters.AddWithValue("@agent", AgentId);
+                    cmd.Parameters.AddWithValue("@pickup", dtpPickup.Value);
+                    cmd.Parameters.AddWithValue("@expected", dtpReturned.Value);
+                    cmd.Parameters.AddWithValue("@odometer", mileage);
+                    cmd.Parameters.AddWithValue("@fuel", StartFuelPercent);
+                    cmd.Parameters.AddWithValue("@deposit", deposit);
+                    cmd.Parameters.AddWithValue("@status", "Active");   // the table only allows Active or Completed
+                    cmd.ExecuteNonQuery();
+                    return (int)cmd.LastInsertedId;
+                }
+            }
+        }
+
+        private void DeleteRental(int rentalId)
+        {
+            using (var conn = new MySqlConnection(ConnStr))
+            using (var cmd = new MySqlCommand("DELETE FROM rentals WHERE RentalId = @id;", conn))
+            {
+                conn.Open();
+                cmd.Parameters.AddWithValue("@id", rentalId);
+                cmd.ExecuteNonQuery();
             }
         }
 

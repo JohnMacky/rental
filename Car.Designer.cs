@@ -30,6 +30,7 @@
         {
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.cmbStatus = new System.Windows.Forms.ComboBox();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.chkFuelEffiency = new System.Windows.Forms.CheckBox();
             this.chkInsurance = new System.Windows.Forms.CheckBox();
@@ -50,7 +51,6 @@
             this.txtNumber = new System.Windows.Forms.TextBox();
             this.txtModel = new System.Windows.Forms.TextBox();
             this.txtCarName = new System.Windows.Forms.TextBox();
-            this.txtCarID = new System.Windows.Forms.TextBox();
             this.btnInsert = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnRemove = new System.Windows.Forms.Button();
@@ -71,9 +71,7 @@
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.cmbStatus = new System.Windows.Forms.ComboBox();
             this.panel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle)).BeginInit();
@@ -112,7 +110,6 @@
             this.panel1.Controls.Add(this.txtNumber);
             this.panel1.Controls.Add(this.txtModel);
             this.panel1.Controls.Add(this.txtCarName);
-            this.panel1.Controls.Add(this.txtCarID);
             this.panel1.Controls.Add(this.btnInsert);
             this.panel1.Controls.Add(this.btnDelete);
             this.panel1.Controls.Add(this.btnRemove);
@@ -133,12 +130,19 @@
             this.panel1.Controls.Add(this.label5);
             this.panel1.Controls.Add(this.label4);
             this.panel1.Controls.Add(this.label3);
-            this.panel1.Controls.Add(this.label2);
             this.panel1.Location = new System.Drawing.Point(18, 87);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1209, 490);
             this.panel1.TabIndex = 1;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
+            // 
+            // cmbStatus
+            // 
+            this.cmbStatus.FormattingEnabled = true;
+            this.cmbStatus.Location = new System.Drawing.Point(160, 230);
+            this.cmbStatus.Name = "cmbStatus";
+            this.cmbStatus.Size = new System.Drawing.Size(191, 24);
+            this.cmbStatus.TabIndex = 6;
             // 
             // groupBox1
             // 
@@ -241,7 +245,7 @@
             // cmbFuelType
             // 
             this.cmbFuelType.FormattingEnabled = true;
-            this.cmbFuelType.Location = new System.Drawing.Point(154, 427);
+            this.cmbFuelType.Location = new System.Drawing.Point(159, 388);
             this.cmbFuelType.Name = "cmbFuelType";
             this.cmbFuelType.Size = new System.Drawing.Size(193, 24);
             this.cmbFuelType.TabIndex = 4;
@@ -259,7 +263,7 @@
             // cmbCategory
             // 
             this.cmbCategory.FormattingEnabled = true;
-            this.cmbCategory.Location = new System.Drawing.Point(154, 389);
+            this.cmbCategory.Location = new System.Drawing.Point(159, 350);
             this.cmbCategory.Name = "cmbCategory";
             this.cmbCategory.Size = new System.Drawing.Size(193, 24);
             this.cmbCategory.TabIndex = 4;
@@ -283,7 +287,7 @@
             // 
             // txtVin
             // 
-            this.txtVin.Location = new System.Drawing.Point(154, 352);
+            this.txtVin.Location = new System.Drawing.Point(159, 313);
             this.txtVin.Name = "txtVin";
             this.txtVin.Size = new System.Drawing.Size(193, 22);
             this.txtVin.TabIndex = 3;
@@ -291,7 +295,7 @@
             // 
             // txtColor
             // 
-            this.txtColor.Location = new System.Drawing.Point(154, 310);
+            this.txtColor.Location = new System.Drawing.Point(159, 271);
             this.txtColor.Name = "txtColor";
             this.txtColor.Size = new System.Drawing.Size(193, 22);
             this.txtColor.TabIndex = 3;
@@ -299,7 +303,7 @@
             // 
             // txtPrice
             // 
-            this.txtPrice.Location = new System.Drawing.Point(154, 222);
+            this.txtPrice.Location = new System.Drawing.Point(159, 183);
             this.txtPrice.Name = "txtPrice";
             this.txtPrice.Size = new System.Drawing.Size(193, 22);
             this.txtPrice.TabIndex = 3;
@@ -307,7 +311,7 @@
             // 
             // txtNumber
             // 
-            this.txtNumber.Location = new System.Drawing.Point(154, 172);
+            this.txtNumber.Location = new System.Drawing.Point(159, 133);
             this.txtNumber.Name = "txtNumber";
             this.txtNumber.Size = new System.Drawing.Size(193, 22);
             this.txtNumber.TabIndex = 3;
@@ -315,7 +319,7 @@
             // 
             // txtModel
             // 
-            this.txtModel.Location = new System.Drawing.Point(154, 122);
+            this.txtModel.Location = new System.Drawing.Point(159, 83);
             this.txtModel.Name = "txtModel";
             this.txtModel.Size = new System.Drawing.Size(193, 22);
             this.txtModel.TabIndex = 3;
@@ -323,19 +327,11 @@
             // 
             // txtCarName
             // 
-            this.txtCarName.Location = new System.Drawing.Point(154, 79);
+            this.txtCarName.Location = new System.Drawing.Point(159, 40);
             this.txtCarName.Name = "txtCarName";
             this.txtCarName.Size = new System.Drawing.Size(193, 22);
             this.txtCarName.TabIndex = 3;
             this.txtCarName.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
-            // 
-            // txtCarID
-            // 
-            this.txtCarID.Location = new System.Drawing.Point(154, 24);
-            this.txtCarID.Name = "txtCarID";
-            this.txtCarID.Size = new System.Drawing.Size(193, 22);
-            this.txtCarID.TabIndex = 3;
-            this.txtCarID.TextChanged += new System.EventHandler(this.textBox1_TextChanged);
             // 
             // btnInsert
             // 
@@ -429,7 +425,7 @@
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(62, 430);
+            this.label11.Location = new System.Drawing.Point(67, 391);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(68, 16);
             this.label11.TabIndex = 0;
@@ -439,7 +435,7 @@
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(61, 389);
+            this.label10.Location = new System.Drawing.Point(66, 350);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(62, 16);
             this.label10.TabIndex = 0;
@@ -449,7 +445,7 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(62, 355);
+            this.label9.Location = new System.Drawing.Point(67, 316);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(29, 16);
             this.label9.TabIndex = 0;
@@ -459,7 +455,7 @@
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(61, 316);
+            this.label8.Location = new System.Drawing.Point(66, 277);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(60, 16);
             this.label8.TabIndex = 0;
@@ -478,7 +474,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(61, 271);
+            this.label7.Location = new System.Drawing.Point(66, 232);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(65, 16);
             this.label7.TabIndex = 0;
@@ -518,7 +514,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(61, 222);
+            this.label6.Location = new System.Drawing.Point(66, 183);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(66, 16);
             this.label6.TabIndex = 0;
@@ -528,7 +524,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(61, 172);
+            this.label5.Location = new System.Drawing.Point(66, 133);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(76, 16);
             this.label5.TabIndex = 0;
@@ -538,7 +534,7 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(61, 122);
+            this.label4.Location = new System.Drawing.Point(66, 83);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(66, 16);
             this.label4.TabIndex = 0;
@@ -548,22 +544,12 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(62, 79);
+            this.label3.Location = new System.Drawing.Point(67, 40);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(65, 16);
             this.label3.TabIndex = 0;
             this.label3.Text = "CarName";
             this.label3.Click += new System.EventHandler(this.label3_Click);
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(62, 30);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(41, 16);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "CarID";
-            this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
             // dataGridView1
             // 
@@ -576,14 +562,6 @@
             this.dataGridView1.Size = new System.Drawing.Size(1209, 156);
             this.dataGridView1.TabIndex = 2;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
-            // 
-            // cmbStatus
-            // 
-            this.cmbStatus.FormattingEnabled = true;
-            this.cmbStatus.Location = new System.Drawing.Point(155, 269);
-            this.cmbStatus.Name = "cmbStatus";
-            this.cmbStatus.Size = new System.Drawing.Size(191, 24);
-            this.cmbStatus.TabIndex = 6;
             // 
             // Car
             // 
@@ -614,11 +592,9 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label2;
         private System.Windows.Forms.PictureBox picVehicle;
         private System.Windows.Forms.Button btnSave;
         private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.TextBox txtCarID;
         private System.Windows.Forms.TextBox txtPrice;
         private System.Windows.Forms.TextBox txtNumber;
         private System.Windows.Forms.TextBox txtModel;

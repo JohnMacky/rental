@@ -41,8 +41,6 @@
             this.txtExtraDescription = new System.Windows.Forms.TextBox();
             this.txtExtraCharges = new System.Windows.Forms.TextBox();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.button1 = new System.Windows.Forms.Button();
-            this.textBox5 = new System.Windows.Forms.TextBox();
             this.txtDamageDescription = new System.Windows.Forms.TextBox();
             this.cboDamage = new System.Windows.Forms.ComboBox();
             this.label4 = new System.Windows.Forms.Label();
@@ -170,8 +168,6 @@
             // groupBox3
             // 
             this.groupBox3.BackColor = System.Drawing.Color.Silver;
-            this.groupBox3.Controls.Add(this.button1);
-            this.groupBox3.Controls.Add(this.textBox5);
             this.groupBox3.Controls.Add(this.txtDamageDescription);
             this.groupBox3.Controls.Add(this.cboDamage);
             this.groupBox3.Controls.Add(this.label4);
@@ -182,26 +178,6 @@
             this.groupBox3.TabIndex = 7;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Inspection Info";
-            // 
-            // button1
-            // 
-            this.button1.BackColor = System.Drawing.Color.DarkBlue;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
-            this.button1.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.button1.Location = new System.Drawing.Point(28, 174);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(92, 26);
-            this.button1.TabIndex = 8;
-            this.button1.Text = "Add Picture";
-            this.button1.UseVisualStyleBackColor = false;
-            // 
-            // textBox5
-            // 
-            this.textBox5.Location = new System.Drawing.Point(150, 174);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(410, 22);
-            this.textBox5.TabIndex = 6;
-            this.textBox5.TextChanged += new System.EventHandler(this.textBox5_TextChanged);
             // 
             // txtDamageDescription
             // 
@@ -248,6 +224,7 @@
             this.btnSubmitReport.TabIndex = 9;
             this.btnSubmitReport.Text = "Submit Report";
             this.btnSubmitReport.UseVisualStyleBackColor = false;
+            this.btnSubmitReport.Click += new System.EventHandler(this.btnSubmitReport_Click);
             // 
             // txtRentalInfo
             // 
@@ -314,8 +291,6 @@
         private System.Windows.Forms.ComboBox cboDamage;
         private System.Windows.Forms.Label label4;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.TextBox textBox5;
-        private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button btnSubmitReport;
         private System.Windows.Forms.TextBox txtRentalInfo;
         private System.Windows.Forms.Label label8;

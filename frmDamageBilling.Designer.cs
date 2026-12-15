@@ -157,8 +157,9 @@
             this.btnrecord.TabIndex = 36;
             this.btnrecord.Text = "Approve";
             this.btnrecord.UseVisualStyleBackColor = false;
+            this.btnrecord.Click += new System.EventHandler(this.btnrecord_Click);
             // 
-            // DamageBilling
+            // frmDamageBilling
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -168,7 +169,7 @@
             this.Controls.Add(this.button2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.btnrecord);
-            this.Name = "DamageBilling";
+            this.Name = "frmDamageBilling";
             this.Text = "DamageBilling";
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView2)).EndInit();
             this.ResumeLayout(false);

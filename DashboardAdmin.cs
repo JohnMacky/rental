@@ -7,11 +7,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace rental
 {
     public partial class UserControl1 : UserControl
     {
+        private const string ConnStr = "Server=localhost;Database=vehiclerentaldb;Uid=root;Pwd=;";
+
         public UserControl1()
         {
             InitializeComponent();
@@ -42,6 +45,12 @@ namespace rental
             LayoutDashboard();
             ShowNumbers();               // fill the nine boxes
             ShowOverdueTable();          // fill the bottom table
+
+            // recalculate every time the dashboard is shown again
+            VisibleChanged += (s, e) =>
+            {
+                if (Visible) { ShowNumbers(); ShowOverdueTable(); }
+            };
         }
 
         private void ShowNumbers()       // counts everything and writes it in the boxes
@@ -57,7 +66,7 @@ namespace rental
                               && DateTime.Parse(r.ReturnDate).Date == today).ToString();   // today's returns
             label11.Text = rentals.Count(r => r.Status == "Rented").ToString();            // active rentals
             label13.Text = cars.Count(c => c.CarStatus == "Available").ToString();         // available cars
-            label14.Text = rentals.Count(r => r.Status == "Reserved").ToString();          // pending reservations
+            label14.Text = CountPendingReservations().ToString();                          // pending reservations
             label15.Text = cars.Count(c => c.CarStatus == "Maintenance").ToString();       // under maintenance
             label16.Text = rentals.Count(r => IsOverdue(r)).ToString();                    // overdue returns
 
@@ -82,6 +91,26 @@ namespace rental
 
             label17.Text = revenueToday.ToString("N0");      // N0 = no decimals
             label18.Text = revenueMonth.ToString("N0");
+        }
+
+        private int CountPendingReservations()   // reads the reservations table
+        {
+            const string sql = "SELECT COUNT(*) FROM reservations " +
+                "WHERE Status IN ('Reserved','Pending') AND StartDate >= CURDATE()";
+            try
+            {
+                using (var conn = new MySqlConnection(ConnStr))
+                using (var cmd = new MySqlCommand(sql, conn))
+                {
+                    conn.Open();
+                    return Convert.ToInt32(cmd.ExecuteScalar());
+                }
+            }
+            catch (MySqlException ex)
+            {
+                MessageBox.Show("Could not count reservations: " + ex.Message);
+                return 0;
+            }
         }
 
         private bool IsOverdue(RentalRecord r)   // still rented and return date has passed
@@ -193,6 +222,5 @@ namespace rental
             values[index].Location = new Point(12, 38);
             values[index].Size = new Size(width - 28, 40);
         }
-
     }
 }

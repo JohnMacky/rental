@@ -228,6 +228,7 @@
             this.dgvLines.RowHeadersWidth = 51;
             this.dgvLines.Size = new System.Drawing.Size(1142, 167);
             this.dgvLines.TabIndex = 4;
+            this.dgvLines.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvLines_CellContentClick);
             // 
             // Column9
             // 
@@ -257,6 +258,7 @@
             this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "Billing";
             this.Size = new System.Drawing.Size(1395, 817);
+            this.Load += new System.EventHandler(this.Billing_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvInvoices)).EndInit();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
