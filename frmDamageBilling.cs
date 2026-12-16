@@ -10,6 +10,7 @@ namespace rental
     {
         private const string ConnStr = "Server=localhost;Database=vehiclerentaldb;Uid=root;Pwd=;";
         private List<DamageClaim> shown = new List<DamageClaim>();
+        private bool busy = false;   // blocks a second click while a claim is being processed
 
         public frmDamageBilling()
         {
@@ -21,7 +22,11 @@ namespace rental
             dataGridView2.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView2.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
+            // remove first, then add, so the handler is attached only ONCE
+            // (the designer may already have attached it)
+            btnrecord.Click -= btnrecord_Click;
             btnrecord.Click += btnrecord_Click;
+            button2.Click -= button2_Click;
             button2.Click += button2_Click;
 
             ShowClaims();
@@ -46,11 +51,18 @@ namespace rental
                     enteredBy
                 );
             }
+
+            // do not leave the next claim selected, so the next one is never approved by accident
+            dataGridView2.ClearSelection();
+            dataGridView2.CurrentCell = null;
         }
 
         private void Decide(bool approve)
         {
-            if (dataGridView2.CurrentRow == null || dataGridView2.CurrentRow.Index < 0)
+            if (busy) return;                                   // already handling a claim
+
+            if (dataGridView2.CurrentRow == null || dataGridView2.CurrentRow.Index < 0
+                || dataGridView2.CurrentRow.Index >= shown.Count)
             {
                 MessageBox.Show("Click a claim in the table first.");
                 return;
@@ -58,6 +70,13 @@ namespace rental
 
             DamageClaim claim = shown[dataGridView2.CurrentRow.Index];
 
+            string action = approve ? "Approve" : "Reject";
+            if (MessageBox.Show(
+                    $"{action} claim {claim.ClaimID} for {claim.RentalID} ({claim.Cost:N2})?",
+                    "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            busy = true;
             try
             {
                 if (approve)
@@ -100,6 +119,10 @@ namespace rental
             catch (Exception ex)
             {
                 MessageBox.Show("Database error while updating claim: " + ex.Message);
+            }
+            finally
+            {
+                busy = false;
             }
         }
 

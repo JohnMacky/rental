@@ -17,7 +17,7 @@ namespace rental
     public partial class UCReport : UserControl
     {
         private const string RevenueReport = "Revenue by date";
-           private const string DetailReport = "Detailed (per rental)";
+        private const string DetailReport = "Detailed (per rental)";
         private string shownReport = RevenueReport;
 
         private ComboBox cboReport;
@@ -26,14 +26,13 @@ namespace rental
         private DateTime shownFrom, shownTo;
         private int cardsBottom = 110;
 
-     
-
         public UCReport()
         {
             InitializeComponent();
             SetUpReports();
             Resize += (s, e) => LayoutReport();
             LayoutReport();
+            ApplyReportDesign();
 
             // run when the screen is shown, not at app startup
             VisibleChanged += (s, e) => { if (Visible) RunReport(); };
@@ -75,10 +74,15 @@ namespace rental
 
             panel2.Dock = DockStyle.None;
 
+            // hide the Overdue card
+            Label overdue = FindLabel("Overdue");
+            if (overdue?.Parent != null && overdue.Parent.Parent == panel2)
+                overdue.Parent.Visible = false;
+
             // work out where the summary cards end...  
 
             // work out where the summary cards end so the grid sits below them
-            foreach (string title in new[] { "Total billed", "Paid", "Outstanding", "Rentals", "Overdue" })
+            foreach (string title in new[] { "Total billed", "Paid", "Outstanding", "Rentals" })
             {
                 Label t = FindLabel(title);
                 if (t?.Parent != null && t.Parent.Parent == panel2)
@@ -110,7 +114,7 @@ namespace rental
                 BackColor = Color.FromArgb(25, 55, 109),
                 ForeColor = Color.White
             };
-                
+
 
             btnRunNew.Click += (s, e) => RunReport();
 
@@ -129,7 +133,7 @@ namespace rental
             foreach (Control c in Controls.Cast<Control>().ToList())
                 if (c != panel1 && c != panel2) c.BringToFront();
 
-          
+
             WireButton("Export Excel", ExportExcel);
             WireButton("Print / PDF", PrintReport);
         }
@@ -363,11 +367,10 @@ namespace rental
             SetCard("Paid", totalPaid.ToString("N2"));
             SetCard("Outstanding", totalOutstanding.ToString("N2"));
             SetCard("Rentals", totalRentals.ToString());
-            SetCard("Overdue", rentals.Count(r => r.Status == "Rented"
-                && DateTime.TryParse(r.ReturnDate, out DateTime rd) && rd.Date < DateTime.Today).ToString());
 
             shownFrom = from;
             shownTo = to;
+            shownReport = RevenueReport;
 
             if (dgvReport.Rows.Count == 0)
             {
@@ -446,8 +449,6 @@ namespace rental
             SetCard("Paid", totalPaid.ToString("N2"));
             SetCard("Outstanding", totalOutstanding.ToString("N2"));
             SetCard("Rentals", rows.Count.ToString());
-            SetCard("Overdue", rentals.Count(r => r.Status == "Rented"
-                && DateTime.TryParse(r.ReturnDate, out DateTime rd) && rd.Date < DateTime.Today).ToString());
 
             shownFrom = from;
             shownTo = to;
@@ -496,7 +497,7 @@ namespace rental
                 {
                     if (nextRow == 0)
                     {
-                        e.Graphics.DrawString(RevenueReport, titleFont, Brushes.Black, area.Left, y);
+                        e.Graphics.DrawString(shownReport, titleFont, Brushes.Black, area.Left, y);
                         y += 30;
                         e.Graphics.DrawString(
                             "From " + shownFrom.ToString("MMM dd, yyyy") + " to " + shownTo.ToString("MMM dd, yyyy"),
@@ -551,6 +552,156 @@ namespace rental
             };
             var padded = new Rectangle(cell.Left + 6, cell.Top, cell.Width - 12, cell.Height);
             g.DrawString(text, font, Brushes.Black, padded, format);
+        }
+
+        // ---------- DESIGN ----------
+        private static readonly Color Navy = Color.FromArgb(25, 55, 109);
+        private static readonly Color PageColor = Color.FromArgb(240, 244, 249);
+
+        private readonly Panel toolbar = new Panel { BackColor = Color.White };
+        private Button exportButton, printButton;
+
+        private void ApplyReportDesign()
+        {
+            BackColor = PageColor;
+
+            // header
+            panel1.BackColor = Navy;
+            foreach (Label l in AllControls(panel1).OfType<Label>())
+            {
+                l.ForeColor = Color.White;
+                l.BackColor = Color.Transparent;
+            }
+
+            panel2.BackColor = PageColor;
+            panel2.BorderStyle = BorderStyle.None;
+
+            // white strip behind the filters
+            Controls.Add(toolbar);
+            toolbar.SendToBack();
+
+            foreach (Label l in Controls.OfType<Label>()
+                .Where(x => x.Text == "Report" || x.Text == "From" || x.Text == "To"))
+            {
+                l.BackColor = Color.White;
+                l.ForeColor = Navy;
+                l.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            }
+
+            // buttons
+            Button view = FindButton("View Report");
+            if (view != null)
+            {
+                view.Width = 100;
+                StyleButton(view, Navy);
+            }
+
+            exportButton = MoveToToolbar("Export Excel", Color.FromArgb(25, 118, 80));
+            printButton = MoveToToolbar("Print / PDF", Color.FromArgb(96, 110, 128));
+
+            StyleCard("Total billed", Navy);
+            StyleCard("Paid", Color.FromArgb(25, 118, 80));
+            StyleCard("Outstanding", Color.FromArgb(202, 126, 24));
+            StyleCard("Rentals", Color.FromArgb(37, 99, 170));
+
+            // table
+            dgvReport.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            dgvReport.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dgvReport.GridColor = Color.FromArgb(226, 232, 240);
+            dgvReport.DefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
+            dgvReport.ColumnHeadersDefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
+
+            Resize += (s, e) => ArrangeDesign();
+            ArrangeDesign();
+        }
+
+        private void ArrangeDesign()
+        {
+            toolbar.SetBounds(30, 104, Math.Max(300, Width - 54), 46);
+
+            // export and print sit on the right side
+            int right = Math.Max(949, Width - 36);
+            if (printButton != null) printButton.Location = new Point(right - 105, 113);
+            if (exportButton != null) exportButton.Location = new Point(right - 222, 113);
+
+            // four equal summary cards
+            string[] titles = { "Total billed", "Paid", "Outstanding", "Rentals" };
+            int gap = 12;
+            int width = (Math.Max(300, Width - 54) - 24 - gap * 3) / 4;
+
+            for (int i = 0; i < titles.Length; i++)
+            {
+                Label title = FindLabel(titles[i]);
+                if (title?.Parent == null || title.Parent.Parent != panel2) continue;
+
+                Control card = title.Parent;
+                card.SetBounds(12 + i * (width + gap), 8, width, 86);
+                title.SetBounds(16, 10, width - 24, 22);
+
+                Label value = card.Controls.OfType<Label>().FirstOrDefault(l => l != title);
+                if (value != null) value.SetBounds(16, 38, width - 24, 36);
+            }
+
+            cardsBottom = 94;
+            LayoutReport();
+        }
+
+        private void StyleCard(string titleText, Color accent)
+        {
+            Label title = FindLabel(titleText);
+            if (title?.Parent == null || title.Parent.Parent != panel2) return;
+
+            Control card = title.Parent;
+            card.BackColor = Color.White;
+
+            Label value = card.Controls.OfType<Label>().FirstOrDefault(l => l != title);
+
+            title.AutoSize = false;
+            title.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            title.ForeColor = Color.FromArgb(100, 116, 139);
+            title.BackColor = Color.White;
+
+            if (value != null)
+            {
+                value.AutoSize = false;
+                value.AutoEllipsis = true;
+                value.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+                value.ForeColor = accent;
+                value.BackColor = Color.White;
+            }
+
+            // colored stripe on the left edge
+            card.Controls.Add(new Panel { BackColor = accent, Dock = DockStyle.Left, Width = 5 });
+        }
+
+        private Button FindButton(string text)
+        {
+            return AllControls(this).OfType<Button>()
+                .FirstOrDefault(b => b.Text.Trim().Equals(text, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private Button MoveToToolbar(string text, Color color)
+        {
+            Button b = FindButton(text);
+            if (b == null) return null;
+
+            Controls.Add(b);
+            b.Dock = DockStyle.None;
+            b.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+            b.Size = new Size(105, 28);
+            StyleButton(b, color);
+            b.BringToFront();
+            return b;
+        }
+
+        private void StyleButton(Button b, Color color)
+        {
+            b.FlatStyle = FlatStyle.Flat;
+            b.FlatAppearance.BorderSize = 0;
+            b.BackColor = color;
+            b.ForeColor = Color.White;
+            b.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            b.Cursor = Cursors.Hand;
         }
     }
 }

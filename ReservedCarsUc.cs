@@ -16,6 +16,12 @@ namespace rental
         public ReservedCarsUc()
         {
             InitializeComponent();
+            try { RentalLoader.LoadMissing(); }
+            catch (MySql.Data.MySqlClient.MySqlException ex)
+            {
+                MessageBox.Show("Could not load rentals: " + ex.Message);
+            }
+
 
             dgvRentals.Columns.Clear();
             dgvRentals.AutoGenerateColumns = true;

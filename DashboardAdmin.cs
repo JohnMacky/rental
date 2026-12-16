@@ -33,7 +33,7 @@ namespace rental
             label21.ForeColor = Color.FromArgb(220, 230, 242);
 
             StyleDashboardCards();
-            label19.Text = "Overdue returns";
+            label19.Text = "Active rentals and reservations";
             label19.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             label19.ForeColor = Color.FromArgb(25, 55, 109);
             groupBox10.BackColor = Color.White;
@@ -43,31 +43,36 @@ namespace rental
             dataGridView1.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
             Resize += (s, e) => LayoutDashboard();
             LayoutDashboard();
-            ShowNumbers();               // fill the nine boxes
-            ShowOverdueTable();          // fill the bottom table
+            ShowNumbers();                 // fill the nine boxes
+            ShowActiveRentalsTable();      // fill the bottom table
 
             // recalculate every time the dashboard is shown again
             VisibleChanged += (s, e) =>
             {
-                if (Visible) { ShowNumbers(); ShowOverdueTable(); }
+                if (Visible) { ShowNumbers(); ShowActiveRentalsTable(); }
             };
         }
 
         private void ShowNumbers()       // counts everything and writes it in the boxes
         {
+            // load saved rentals from the database first
+            try { RentalLoader.LoadMissing(); }
+            catch (MySqlException ex)
+            {
+                MessageBox.Show("Could not load rentals: " + ex.Message);
+            }
+
             DateTime today = DateTime.Today;                 // today's date
             var rentals = RentalRecord.All;                  // all rental slips
-            var cars = Car.vehicleList;                      // all cars
 
-            // r => ... means "for each rental r, check this"
             label2.Text = rentals.Count(r => r.Status != "Returned"
                               && DateTime.Parse(r.PickUpDate).Date == today).ToString();   // today's pickups
             label3.Text = rentals.Count(r => r.Status == "Rented"
                               && DateTime.Parse(r.ReturnDate).Date == today).ToString();   // today's returns
             label11.Text = rentals.Count(r => r.Status == "Rented").ToString();            // active rentals
-            label13.Text = cars.Count(c => c.CarStatus == "Available").ToString();         // available cars
+            label13.Text = CountVehicles("Available").ToString();                          // available cars
             label14.Text = CountPendingReservations().ToString();                          // pending reservations
-            label15.Text = cars.Count(c => c.CarStatus == "Maintenance").ToString();       // under maintenance
+            label15.Text = CountMaintenance().ToString();                                  // under maintenance
             label16.Text = rentals.Count(r => IsOverdue(r)).ToString();                    // overdue returns
 
             // money: payments from Record Payment + down payments (counted on pick up date)
@@ -93,10 +98,16 @@ namespace rental
             label18.Text = revenueMonth.ToString("N0");
         }
 
-        private int CountPendingReservations()   // reads the reservations table
+        private int CountPendingReservations()   // reserved cars not picked up yet
         {
-            const string sql = "SELECT COUNT(*) FROM reservations " +
-                "WHERE Status IN ('Reserved','Pending') AND StartDate >= CURDATE()";
+            const string sql = @"
+                SELECT COUNT(*)
+                FROM rentals r
+                JOIN vehicles v ON v.VehicleId = r.VehicleId
+                WHERE r.Status = 'Active'
+                  AND v.Status = 'Reserved'
+                  AND r.RentalId = (SELECT MAX(r2.RentalId) FROM rentals r2
+                                    WHERE r2.VehicleId = r.VehicleId AND r2.Status = 'Active');";
             try
             {
                 using (var conn = new MySqlConnection(ConnStr))
@@ -113,32 +124,81 @@ namespace rental
             }
         }
 
+        private int CountVehicles(string status)
+        {
+            try
+            {
+                using (var conn = new MySqlConnection(ConnStr))
+                using (var cmd = new MySqlCommand("SELECT COUNT(*) FROM vehicles WHERE Status = @s;", conn))
+                {
+                    conn.Open();
+                    cmd.Parameters.AddWithValue("@s", status);
+                    return Convert.ToInt32(cmd.ExecuteScalar());
+                }
+            }
+            catch (MySqlException ex)
+            {
+                MessageBox.Show("Could not count vehicles: " + ex.Message);
+                return 0;
+            }
+        }
+
+        private int CountMaintenance()    // any status that contains "maint", e.g. Maintenance
+        {
+            try
+            {
+                using (var conn = new MySqlConnection(ConnStr))
+                using (var cmd = new MySqlCommand(
+                    "SELECT COUNT(*) FROM vehicles WHERE Status LIKE '%maint%';", conn))
+                {
+                    conn.Open();
+                    return Convert.ToInt32(cmd.ExecuteScalar());
+                }
+            }
+            catch (MySqlException ex)
+            {
+                MessageBox.Show("Could not count maintenance: " + ex.Message);
+                return 0;
+            }
+        }
+
         private bool IsOverdue(RentalRecord r)   // still rented and return date has passed
         {
             return r.Status == "Rented" && DateTime.Parse(r.ReturnDate).Date < DateTime.Today;
         }
 
-        private void ShowOverdueTable()          // lists the late rentals
+        private void ShowActiveRentalsTable()    // lists rentals that are Rented or Reserved
         {
-            dataGridView1.Columns.Clear();       // remove old columns
+            dataGridView1.Columns.Clear();
             dataGridView1.Columns.Add("Rental", "Rental");
             dataGridView1.Columns.Add("Customer", "Customer");
             dataGridView1.Columns.Add("Vehicle", "Vehicle");
-            dataGridView1.Columns.Add("Due", "Due");
-            dataGridView1.Columns.Add("HoursLate", "Hours late");
+            dataGridView1.Columns.Add("PickUp", "Pick up");
+            dataGridView1.Columns.Add("Return", "Return");
+            dataGridView1.Columns.Add("Status", "Status");
+            dataGridView1.Columns.Add("Down", "Down payment");
             dataGridView1.ReadOnly = true;
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.RowHeadersVisible = false;
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
-            foreach (RentalRecord r in RentalRecord.All.Where(x => IsOverdue(x)))
+            foreach (RentalRecord r in RentalRecord.All
+                         .Where(x => x.Status == "Rented" || x.Status == "Reserved")
+                         .OrderByDescending(x => RentalNumber(x)))
             {
-                // the due day ends at midnight, so start counting from there
-                DateTime deadline = DateTime.Parse(r.ReturnDate).Date.AddDays(1);
-                int hoursLate = (int)(DateTime.Now - deadline).TotalHours;
+                int row = dataGridView1.Rows.Add(r.RentalID, r.Customer, r.Vehicle,
+                                                 r.PickUpDate, r.ReturnDate, r.Status, r.DownPayment);
 
-                dataGridView1.Rows.Add(r.RentalID, r.Customer, r.Vehicle, r.ReturnDate, hoursLate);
+                if (IsOverdue(r))                 // overdue rentals get a light red background
+                    dataGridView1.Rows[row].DefaultCellStyle.BackColor = Color.FromArgb(253, 232, 232);
+                else if (r.Status == "Reserved")  // reservations get a light yellow background
+                    dataGridView1.Rows[row].DefaultCellStyle.BackColor = Color.FromArgb(255, 248, 220);
             }
+        }
+
+        private int RentalNumber(RentalRecord r)    // "R12" becomes 12, used for sorting
+        {
+            return int.TryParse((r.RentalID ?? "").TrimStart('R', 'r'), out int n) ? n : 0;
         }
 
         private void StyleDashboardCards()

@@ -243,6 +243,7 @@
     <Compile Include="Rent.Designer.cs">
       <DependentUpon>Rent.cs</DependentUpon>
     </Compile>
+    <Compile Include="RentalLoader.cs" />
     <Compile Include="RentalRecord.cs" />
     <Compile Include="RentedCarsUc.Designer.cs">
       <AutoGen>True</AutoGen>

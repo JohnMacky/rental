@@ -9,6 +9,10 @@ namespace rental
 {
     public partial class Maintenance : UserControl
     {
+        // search box, created in code so the designer does not need to change
+        private Label lblSearchMaint;
+        private TextBox txtSearchMaint;
+
         public Maintenance()
         {
             InitializeComponent();
@@ -77,6 +81,8 @@ namespace rental
             dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(246, 249, 253);
             dataGridView1.RowTemplate.Height = 32;
 
+            CreateSearchBox();
+
             groupBox1.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
             groupBox2.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right;
             dataGridView1.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
@@ -86,6 +92,26 @@ namespace rental
             SetUpMaintenance();
             ShowRecords();
             VisibleChanged += (s, e) => { if (Visible) ShowRecords(); };
+        }
+
+        private void CreateSearchBox()
+        {
+            lblSearchMaint = new Label();
+            lblSearchMaint.Text = "Search";
+            lblSearchMaint.AutoSize = true;
+            lblSearchMaint.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSearchMaint.ForeColor = Color.FromArgb(55, 65, 81);
+
+            txtSearchMaint = new TextBox();
+            txtSearchMaint.Width = 300;
+            txtSearchMaint.Font = new Font("Segoe UI", 9F);
+            txtSearchMaint.BorderStyle = BorderStyle.FixedSingle;
+
+            // filter as you type
+            txtSearchMaint.TextChanged += (s, e) => ShowRecords();
+
+            groupBox1.Controls.Add(lblSearchMaint);
+            groupBox1.Controls.Add(txtSearchMaint);
         }
 
         private void SetUpMaintenance()
@@ -114,7 +140,12 @@ namespace rental
             dataGridView1.CellClick += (s, e) =>
             {
                 if (e.RowIndex < 0) return;
-                MaintenanceRecord m = MaintenanceRecord.All[e.RowIndex];
+
+                // find the record by its ID, because the table may be filtered by the search box
+                string id = dataGridView1.Rows[e.RowIndex].Cells["ID"].Value?.ToString();
+                MaintenanceRecord m = MaintenanceRecord.All.FirstOrDefault(x => x.ID == id);
+                if (m == null) return;
+
                 textBox1.Text = m.ID;
                 textBox2.Text = m.Person;
                 textBox3.Text = m.Cost;
@@ -125,12 +156,20 @@ namespace rental
             button1.Click += (s, e) => SaveRecord();
         }
 
+        // Shows the records that match the search box (empty box = show all)
         private void ShowRecords()
         {
+            string word = (txtSearchMaint?.Text ?? "").Trim().ToLower();
+
             dataGridView1.Rows.Clear();
             foreach (MaintenanceRecord m in MaintenanceRecord.All)
+            {
+                string haystack = $"{m.ID} {m.Vehicle} {m.RentalID} {m.Work} {m.Person} {m.Status}".ToLower();
+                if (word.Length > 0 && !haystack.Contains(word)) continue;
+
                 dataGridView1.Rows.Add(m.ID, m.Vehicle, m.Work, m.StartDate,
                                        m.DateCompleted, m.Person, m.Cost, m.Status);
+            }
             dataGridView1.ClearSelection();
         }
 
@@ -209,9 +248,16 @@ namespace rental
             button1.Location = new Point(submitX, 65);
             button1.Size = new Size(cellWidth, 34);
 
-            dataGridView1.Location = new Point(16, 190);
+            // search row sits between the add form and the table
+            if (txtSearchMaint != null)
+            {
+                lblSearchMaint.Location = new Point(16, 188);
+                txtSearchMaint.Location = new Point(16 + lblSearchMaint.Width + 8, 185);
+            }
+
+            dataGridView1.Location = new Point(16, 222);
             dataGridView1.Size = new Size(Math.Max(260, groupBox1.ClientSize.Width - 32),
-                Math.Max(100, groupBox1.ClientSize.Height - 210));
+                Math.Max(100, groupBox1.ClientSize.Height - 242));
             label8.Location = new Point(Math.Max(12, Width - label8.Width - 24), 22);
         }
 

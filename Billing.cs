@@ -1,8 +1,8 @@
-﻿using System;                        
-using System.Collections.Generic;      
-using System.Drawing;               
-using System.Linq;                   
-using System.Windows.Forms;          
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
 using MySql.Data.MySqlClient;
 
 namespace rental
@@ -12,12 +12,18 @@ namespace rental
         private const string ConnStr = "server=localhost;database=vehiclerentaldb;uid=root;pwd=;";
         private const string InvoicesTable = "invoices";
 
+        // search box, created in code so the designer does not need to change
+        private Label lblSearchInvoice;
+        private TextBox txtSearchInvoice;
+
         public Billing()
         {
             InitializeComponent();
             panel1.Dock = DockStyle.Top;
             panel1.Height = 56;
             label10.Text = "Billing";
+
+            CreateSearchBox();
 
             label9.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnrecord.Anchor = AnchorStyles.Top | AnchorStyles.Left;
@@ -41,6 +47,30 @@ namespace rental
             };
 
             ShowInvoices();
+        }
+
+        private void CreateSearchBox()
+        {
+            lblSearchInvoice = new Label();
+            lblSearchInvoice.Text = "Search";
+            lblSearchInvoice.AutoSize = true;
+            lblSearchInvoice.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSearchInvoice.ForeColor = Color.FromArgb(55, 65, 81);
+
+            txtSearchInvoice = new TextBox();
+            txtSearchInvoice.Width = 260;
+            txtSearchInvoice.Font = new Font("Segoe UI", 9F);
+            txtSearchInvoice.BorderStyle = BorderStyle.FixedSingle;
+            txtSearchInvoice.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblSearchInvoice.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+
+            // filter as you type (does not reload the database, only the table)
+            txtSearchInvoice.TextChanged += (s, e) => FillInvoiceTable();
+
+            Controls.Add(lblSearchInvoice);
+            Controls.Add(txtSearchInvoice);
+            lblSearchInvoice.BringToFront();
+            txtSearchInvoice.BringToFront();
         }
 
         private void SetUpColumns()
@@ -101,6 +131,8 @@ namespace rental
             string digits = (invoiceId ?? "").Replace("INV-", "").Trim();
             return int.TryParse(digits, out int n) ? n : 0;
         }
+
+        // Loads from the database, then fills the table (respecting the search box)
         public void ShowInvoices()
         {
             Dictionary<string, decimal> previousChanges = Invoice.All?
@@ -132,14 +164,25 @@ namespace rental
                 }
             }
             Invoice.All = Invoice.All
-            .OrderByDescending(x => GetInvoiceNumber(x.InvoiceID))
-             .ToList();
+                .OrderByDescending(x => GetInvoiceNumber(x.InvoiceID))
+                .ToList();
+
+            FillInvoiceTable();
+        }
+
+        // Shows the invoices that match the search box (empty box = show all)
+        private void FillInvoiceTable()
+        {
+            string word = (txtSearchInvoice?.Text ?? "").Trim().ToLower();
 
             dgvInvoices.Rows.Clear();
             dgvLines.Rows.Clear();
 
             foreach (Invoice inv in Invoice.All)
             {
+                string haystack = $"{inv.InvoiceID} {inv.Rental} {inv.Customer}".ToLower();
+                if (word.Length > 0 && !haystack.Contains(word)) continue;
+
                 dgvInvoices.Rows.Add(
                     inv.InvoiceID,
                     inv.Customer,
@@ -148,7 +191,7 @@ namespace rental
                     inv.Deposit.ToString("N2"),
                     inv.Paid.ToString("N2"),
                     inv.Outstanding.ToString("N2"),
-                    inv.Change.ToString("N2"),                                  // NEW LINE
+                    inv.Change.ToString("N2"),
                     inv.Outstanding <= 0m ? "Fully Paid" : "Pending");
             }
 
@@ -286,7 +329,8 @@ namespace rental
                     Deposit = deposit,
                     Paid = 0m,
                     Notes = r.Notes ?? "",
-                    PlannedReturn = plannedReturn
+                    PlannedReturn = plannedReturn,
+                    ReturnedOn = Invoice.GetReturnDate(r)   // NEW
                 };
                 newInvoice.Recalculate();
                 Invoice.All.Add(newInvoice);
@@ -349,6 +393,15 @@ namespace rental
             btnrecord.Location = new Point(margin, 76);
             btnprint.Location = new Point(margin + btnrecord.Width + 12, 76);
             btndamage.Location = new Point(Math.Max(margin, ClientSize.Width - margin - btndamage.Width), 76);
+
+            // search box sits to the left of the Damage button, lined up with the buttons
+            if (txtSearchInvoice != null)
+            {
+                int boxY = 76 + Math.Max(0, (btnrecord.Height - txtSearchInvoice.Height) / 2);
+                int boxX = Math.Max(margin + 200, btndamage.Left - 16 - txtSearchInvoice.Width);
+                txtSearchInvoice.Location = new Point(boxX, boxY);
+                lblSearchInvoice.Location = new Point(boxX - lblSearchInvoice.Width - 8, boxY + 2);
+            }
 
             dgvInvoices.Location = new Point(margin, 136);
             dgvInvoices.Size = new Size(contentWidth, firstGridHeight);

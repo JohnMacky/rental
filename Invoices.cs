@@ -8,17 +8,17 @@ namespace rental
     public class Invoice
     {
         public static List<Invoice> All = new List<Invoice>();
-        private const decimal LateFeeMultiplier = 1.5m;   
+        private const decimal LateFeeMultiplier = 1.5m;
 
         public static Dictionary<DateTime, decimal> PaidPerDay = new Dictionary<DateTime, decimal>();
 
         public string InvoiceID { get; set; }
         public string Customer { get; set; }
-        public string Rental { get; set; }             
+        public string Rental { get; set; }
         public decimal RentalCharges { get; set; }
         public decimal LateFee { get; set; }
-        public decimal ExtraCharges { get; set; }       
-        public decimal DamageCharges { get; set; }      
+        public decimal ExtraCharges { get; set; }
+        public decimal DamageCharges { get; set; }
         public string Notes { get; set; } = "";
         public decimal Subtotal { get; set; }
         public decimal Deposit { get; set; }
@@ -26,7 +26,7 @@ namespace rental
         public decimal Outstanding { get; set; }
         public string Status { get; set; }
         public decimal Change { get; set; }
-        public DateTime? ReturnedOn { get; set; }       
+        public DateTime? ReturnedOn { get; set; }
 
         public decimal Rate { get; set; }
         public int PlannedDays { get; set; }
@@ -38,8 +38,8 @@ namespace rental
         {
             Paid += amount;
 
-            PaidPerDay.TryGetValue(DateTime.Today, out decimal soFar);   
-            PaidPerDay[DateTime.Today] = soFar + amount;                 
+            PaidPerDay.TryGetValue(DateTime.Today, out decimal soFar);
+            PaidPerDay[DateTime.Today] = soFar + amount;
             Recalculate();
         }
 
@@ -92,6 +92,13 @@ namespace rental
                 Status = (Paid + Deposit) > 0 ? "Partial" : "Unpaid";
         }
 
+        // NEW: tells us when a car came back. Empty means it is not back yet.
+        public static DateTime? GetReturnDate(RentalRecord r)
+        {
+            if (r.Status != "Returned") return null;
+            return r.ActualReturn ?? ParseDate(r.ReturnDate);
+        }
+
         public void SetRentalInfo(RentalRecord r)
         {
             if (r == null) return;
@@ -102,6 +109,7 @@ namespace rental
 
             decimal.TryParse(r.Rate, out decimal rate);
             Rate = rate;
+            ReturnedOn = GetReturnDate(r);   // NEW
         }
 
         public void SaveChargesToDatabase()
@@ -188,7 +196,7 @@ namespace rental
 
                 Invoice inv = FindOrCreate(r);
                 if (r.Status == "Returned" && inv.ReturnedOn == null)
-                    inv.ReturnedOn = DateTime.Today;
+                    inv.ReturnedOn = GetReturnDate(r);   // NEW
                 inv.LoadFrom(r);
             }
         }

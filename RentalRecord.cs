@@ -46,12 +46,13 @@ namespace rental                    // same "family name" as your project
         public string Rate { get; set; }           // rent price
         public string MileageBefore { get; set; }  // mileage before renting
         public string Notes { get; set; }          // extra remarks (not saved in the database)
+        public DateTime? ActualReturn { get; set; } // NEW: the day the car really came back
 
         public static void LoadFromDatabase()
         {
             const string sql = @"
                 SELECT r.RentalId, r.VehicleId, r.PickupDate, r.ExpectedReturn,
-                       r.StartOdometer, r.DepositPaid, r.Status,
+                       r.StartOdometer, r.DepositPaid, r.Status, r.ActualReturn,
                        c.FullName, v.Make, v.Model
                 FROM rentals r
                 LEFT JOIN customers c ON c.CustomerId = r.CustomerId
@@ -91,7 +92,9 @@ namespace rental                    // same "family name" as your project
                             DownPayment = Convert.ToDecimal(reader["DepositPaid"]).ToString("0.00"),
                             Rate = car != null ? $"{car.RentPrice}" : "",
                             MileageBefore = reader["StartOdometer"].ToString(),
-                            Notes = ""
+                            Notes = "",
+                            ActualReturn = reader["ActualReturn"] == DBNull.Value                 // NEW
+                                ? (DateTime?)null : Convert.ToDateTime(reader["ActualReturn"])    // NEW
                         });
                     }
                 }
@@ -157,6 +160,10 @@ namespace rental                    // same "family name" as your project
                 cmd.Parameters.AddWithValue("@id", id);
                 cmd.ExecuteNonQuery();
             }
+
+            // NEW: also remember the date in the list the app is already holding
+            RentalRecord record = all?.FirstOrDefault(x => x.RentalID == rentalId);
+            if (record != null) record.ActualReturn = returnedOn;
         }
     }
 }

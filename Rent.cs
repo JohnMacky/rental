@@ -13,7 +13,7 @@ namespace rental
         private const int AgentId = 1;          // change later to the logged-in user's ID
         private const int StartFuelPercent = 100;   // assumes the car leaves with a full tank
 
-        private const decimal MinReserveDownpayment = 1800m;  
+        private const decimal MinReserveDownpayment = 1800m;
         private const decimal MinRentDownpayment = 1500m;
         private Customer selectedCustomer;                      // the customer you clicked
         private List<Customer> shown = new List<Customer>();    // customers now in the table
@@ -328,6 +328,17 @@ namespace rental
                 return;
             }
 
+            // Down payment check: done BEFORE anything is saved to the database
+            decimal minimumDeposit = status == "Reserved" ? MinReserveDownpayment : MinRentDownpayment;
+            if (deposit < minimumDeposit)
+            {
+                MessageBox.Show($"A down payment of at least {minimumDeposit:N0} PHP is required to " +
+                                (status == "Reserved" ? "reserve" : "rent") + " this car.",
+                                "Down payment too low", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtDownpayment.Focus();
+                return;
+            }
+
             decimal.TryParse(txtMileage.Text.Trim(), out decimal mileage);
 
             int rentalId;
@@ -349,16 +360,6 @@ namespace rental
             if (!VehicleData.SetStatus(v.CarID, status))
             {
                 DeleteRental(rentalId);       // the car was not updated, so undo
-                return;
-            }
-
-            decimal minimumDeposit = status == "Reserved" ? MinReserveDownpayment : MinRentDownpayment;
-            if (deposit < minimumDeposit)
-            {
-                MessageBox.Show($"A down payment of at least {minimumDeposit:N0} PHP is required to " +
-                                (status == "Reserved" ? "reserve" : "rent") + " this car.",
-                                "Down payment too low", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtDownpayment.Focus();
                 return;
             }
 

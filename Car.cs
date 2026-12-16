@@ -12,6 +12,10 @@ namespace rental
         private Vehicle selectedVehicle;
         private static int nextCarID = 1;
 
+        // ---------- SEARCH CONTROLS (NEW) ----------
+        private readonly Label lblSearch = new Label();
+        private readonly TextBox txtSearch = new TextBox();
+
         public Car()
         {
             InitializeComponent();
@@ -47,6 +51,7 @@ namespace rental
             panel1.Anchor = AnchorStyles.Top;
             dataGridView1.Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom;
             StyleVehicleEntry();
+            SetupSearch();
             Resize += (s, e) => LayoutVehiclePage();
             LayoutVehiclePage();
             ReloadVehicles();
@@ -186,9 +191,52 @@ namespace rental
                 actions[i].Size = new Size(actionWidth, 34);
             }
 
-            dataGridView1.Location = new Point(18, 606);
+            // Search bar sits between the panel and the table
+            lblSearch.Location = new Point(18, 584);
+            lblSearch.Size = new Size(64, 26);
+            txtSearch.Location = new Point(86, 584);
+            txtSearch.Size = new Size(300, 26);
+
+            dataGridView1.Location = new Point(18, 618);
             dataGridView1.Size = new Size(Math.Max(300, Width - 36),
-                Math.Max(120, Height - 624));
+                Math.Max(120, Height - 636));
+        }
+
+        // ---------- SEARCH (NEW) ----------
+
+        private void SetupSearch()
+        {
+            lblSearch.Text = "Search:";
+            lblSearch.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSearch.ForeColor = Color.FromArgb(25, 55, 109);
+            lblSearch.TextAlign = ContentAlignment.MiddleLeft;
+
+            txtSearch.Font = new Font("Segoe UI", 10F);
+            txtSearch.BorderStyle = BorderStyle.FixedSingle;
+            txtSearch.TextChanged += (s, e) =>
+            {
+                RefreshTable();
+                dataGridView1.ClearSelection();
+            };
+
+            Controls.Add(lblSearch);
+            Controls.Add(txtSearch);
+        }
+
+        private List<Vehicle> GetFilteredVehicles()
+        {
+            string[] terms = txtSearch.Text.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+            // Every word typed must match at least one field
+            return vehicleList.Where(v => terms.All(term =>
+                new[]
+                {
+                    v.CarID.ToString(), v.CarName, v.CarModel, v.CarNumber, v.VIN,
+                    v.CarColor, v.Category, v.CarStatus, v.FuelType, v.Transmission
+                }
+                .Any(field => field != null &&
+                     field.IndexOf(term, StringComparison.OrdinalIgnoreCase) >= 0)))
+                .ToList();
         }
 
         // ---------- PICTURE HELPERS ----------
@@ -371,7 +419,7 @@ namespace rental
         private void RefreshTable()
         {
             dataGridView1.DataSource = null;
-            dataGridView1.DataSource = new List<Vehicle>(vehicleList);
+            dataGridView1.DataSource = GetFilteredVehicles();
 
             if (dataGridView1.Columns.Contains("Picture"))
                 dataGridView1.Columns["Picture"].Visible = false;
