@@ -136,8 +136,9 @@ namespace rental
 
             if (answer == DialogResult.Yes)
             {
-                Application.Restart();   
+                this.Close();
             }
         }
     }
 }
+    

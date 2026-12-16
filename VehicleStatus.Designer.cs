@@ -36,6 +36,15 @@
             this.label7 = new System.Windows.Forms.Label();
             this.btnRent = new System.Windows.Forms.Button();
             this.gbCarInfo = new System.Windows.Forms.GroupBox();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.chkFuelEffiency = new System.Windows.Forms.CheckBox();
+            this.chkInsurance = new System.Windows.Forms.CheckBox();
+            this.chkChildSeat = new System.Windows.Forms.CheckBox();
+            this.chkBluetooth = new System.Windows.Forms.CheckBox();
+            this.txtCargoCapacity = new System.Windows.Forms.TextBox();
+            this.chkGps = new System.Windows.Forms.CheckBox();
+            this.chkAirCondition = new System.Windows.Forms.CheckBox();
+            this.label16 = new System.Windows.Forms.Label();
             this.cmbFuelType = new System.Windows.Forms.ComboBox();
             this.cmbTransmission = new System.Windows.Forms.ComboBox();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
@@ -62,15 +71,6 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label15 = new System.Windows.Forms.Label();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.chkFuelEffiency = new System.Windows.Forms.CheckBox();
-            this.chkInsurance = new System.Windows.Forms.CheckBox();
-            this.chkChildSeat = new System.Windows.Forms.CheckBox();
-            this.chkBluetooth = new System.Windows.Forms.CheckBox();
-            this.txtCargoCapacity = new System.Windows.Forms.TextBox();
-            this.chkGps = new System.Windows.Forms.CheckBox();
-            this.chkAirCondition = new System.Windows.Forms.CheckBox();
-            this.label16 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picVehicle)).BeginInit();
             this.gbCarInfo.SuspendLayout();
@@ -146,7 +146,7 @@
             this.btnRent.Name = "btnRent";
             this.btnRent.Size = new System.Drawing.Size(189, 50);
             this.btnRent.TabIndex = 21;
-            this.btnRent.Text = "Rent";
+            this.btnRent.Text = "Next";
             this.btnRent.UseVisualStyleBackColor = false;
             this.btnRent.Click += new System.EventHandler(this.btnRent_Click);
             // 
@@ -192,6 +192,100 @@
             this.gbCarInfo.TabIndex = 6;
             this.gbCarInfo.TabStop = false;
             this.gbCarInfo.Text = "Vehicle Info";
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.groupBox1.Controls.Add(this.chkFuelEffiency);
+            this.groupBox1.Controls.Add(this.chkInsurance);
+            this.groupBox1.Controls.Add(this.chkChildSeat);
+            this.groupBox1.Controls.Add(this.chkBluetooth);
+            this.groupBox1.Controls.Add(this.txtCargoCapacity);
+            this.groupBox1.Controls.Add(this.chkGps);
+            this.groupBox1.Controls.Add(this.chkAirCondition);
+            this.groupBox1.Controls.Add(this.label16);
+            this.groupBox1.Location = new System.Drawing.Point(351, 223);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(438, 187);
+            this.groupBox1.TabIndex = 49;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Featured / Specification";
+            // 
+            // chkFuelEffiency
+            // 
+            this.chkFuelEffiency.AutoSize = true;
+            this.chkFuelEffiency.Location = new System.Drawing.Point(172, 92);
+            this.chkFuelEffiency.Name = "chkFuelEffiency";
+            this.chkFuelEffiency.Size = new System.Drawing.Size(138, 22);
+            this.chkFuelEffiency.TabIndex = 0;
+            this.chkFuelEffiency.Text = "Fuel efficiency";
+            this.chkFuelEffiency.UseVisualStyleBackColor = true;
+            // 
+            // chkInsurance
+            // 
+            this.chkInsurance.AutoSize = true;
+            this.chkInsurance.Location = new System.Drawing.Point(172, 65);
+            this.chkInsurance.Name = "chkInsurance";
+            this.chkInsurance.Size = new System.Drawing.Size(244, 22);
+            this.chkInsurance.TabIndex = 0;
+            this.chkInsurance.Text = "Insurance coverage included";
+            this.chkInsurance.UseVisualStyleBackColor = true;
+            // 
+            // chkChildSeat
+            // 
+            this.chkChildSeat.AutoSize = true;
+            this.chkChildSeat.Location = new System.Drawing.Point(172, 37);
+            this.chkChildSeat.Name = "chkChildSeat";
+            this.chkChildSeat.Size = new System.Drawing.Size(187, 22);
+            this.chkChildSeat.TabIndex = 0;
+            this.chkChildSeat.Text = "Child seat availability";
+            this.chkChildSeat.UseVisualStyleBackColor = true;
+            // 
+            // chkBluetooth
+            // 
+            this.chkBluetooth.AutoSize = true;
+            this.chkBluetooth.Location = new System.Drawing.Point(17, 89);
+            this.chkBluetooth.Name = "chkBluetooth";
+            this.chkBluetooth.Size = new System.Drawing.Size(102, 22);
+            this.chkBluetooth.TabIndex = 0;
+            this.chkBluetooth.Text = "Bluetooth";
+            this.chkBluetooth.UseVisualStyleBackColor = true;
+            // 
+            // txtCargoCapacity
+            // 
+            this.txtCargoCapacity.Location = new System.Drawing.Point(141, 129);
+            this.txtCargoCapacity.Name = "txtCargoCapacity";
+            this.txtCargoCapacity.Size = new System.Drawing.Size(96, 24);
+            this.txtCargoCapacity.TabIndex = 3;
+            // 
+            // chkGps
+            // 
+            this.chkGps.AutoSize = true;
+            this.chkGps.Location = new System.Drawing.Point(17, 63);
+            this.chkGps.Name = "chkGps";
+            this.chkGps.Size = new System.Drawing.Size(149, 22);
+            this.chkGps.TabIndex = 0;
+            this.chkGps.Text = "GPS Navigation";
+            this.chkGps.UseVisualStyleBackColor = true;
+            // 
+            // chkAirCondition
+            // 
+            this.chkAirCondition.AutoSize = true;
+            this.chkAirCondition.Location = new System.Drawing.Point(17, 37);
+            this.chkAirCondition.Name = "chkAirCondition";
+            this.chkAirCondition.Size = new System.Drawing.Size(146, 22);
+            this.chkAirCondition.TabIndex = 0;
+            this.chkAirCondition.Text = "Air conditioning";
+            this.chkAirCondition.UseVisualStyleBackColor = true;
+            // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.Location = new System.Drawing.Point(14, 132);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(121, 18);
+            this.label16.TabIndex = 0;
+            this.label16.Text = "Cargo capacity";
             // 
             // cmbFuelType
             // 
@@ -403,100 +497,6 @@
             this.label15.Size = new System.Drawing.Size(51, 18);
             this.label15.TabIndex = 23;
             this.label15.Text = "CarID";
-            // 
-            // groupBox1
-            // 
-            this.groupBox1.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.groupBox1.Controls.Add(this.chkFuelEffiency);
-            this.groupBox1.Controls.Add(this.chkInsurance);
-            this.groupBox1.Controls.Add(this.chkChildSeat);
-            this.groupBox1.Controls.Add(this.chkBluetooth);
-            this.groupBox1.Controls.Add(this.txtCargoCapacity);
-            this.groupBox1.Controls.Add(this.chkGps);
-            this.groupBox1.Controls.Add(this.chkAirCondition);
-            this.groupBox1.Controls.Add(this.label16);
-            this.groupBox1.Location = new System.Drawing.Point(351, 223);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(438, 187);
-            this.groupBox1.TabIndex = 49;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Featured / Specification";
-            // 
-            // chkFuelEffiency
-            // 
-            this.chkFuelEffiency.AutoSize = true;
-            this.chkFuelEffiency.Location = new System.Drawing.Point(172, 92);
-            this.chkFuelEffiency.Name = "chkFuelEffiency";
-            this.chkFuelEffiency.Size = new System.Drawing.Size(138, 22);
-            this.chkFuelEffiency.TabIndex = 0;
-            this.chkFuelEffiency.Text = "Fuel efficiency";
-            this.chkFuelEffiency.UseVisualStyleBackColor = true;
-            // 
-            // chkInsurance
-            // 
-            this.chkInsurance.AutoSize = true;
-            this.chkInsurance.Location = new System.Drawing.Point(172, 65);
-            this.chkInsurance.Name = "chkInsurance";
-            this.chkInsurance.Size = new System.Drawing.Size(244, 22);
-            this.chkInsurance.TabIndex = 0;
-            this.chkInsurance.Text = "Insurance coverage included";
-            this.chkInsurance.UseVisualStyleBackColor = true;
-            // 
-            // chkChildSeat
-            // 
-            this.chkChildSeat.AutoSize = true;
-            this.chkChildSeat.Location = new System.Drawing.Point(172, 37);
-            this.chkChildSeat.Name = "chkChildSeat";
-            this.chkChildSeat.Size = new System.Drawing.Size(187, 22);
-            this.chkChildSeat.TabIndex = 0;
-            this.chkChildSeat.Text = "Child seat availability";
-            this.chkChildSeat.UseVisualStyleBackColor = true;
-            // 
-            // chkBluetooth
-            // 
-            this.chkBluetooth.AutoSize = true;
-            this.chkBluetooth.Location = new System.Drawing.Point(17, 89);
-            this.chkBluetooth.Name = "chkBluetooth";
-            this.chkBluetooth.Size = new System.Drawing.Size(102, 22);
-            this.chkBluetooth.TabIndex = 0;
-            this.chkBluetooth.Text = "Bluetooth";
-            this.chkBluetooth.UseVisualStyleBackColor = true;
-            // 
-            // txtCargoCapacity
-            // 
-            this.txtCargoCapacity.Location = new System.Drawing.Point(123, 129);
-            this.txtCargoCapacity.Name = "txtCargoCapacity";
-            this.txtCargoCapacity.Size = new System.Drawing.Size(96, 24);
-            this.txtCargoCapacity.TabIndex = 3;
-            // 
-            // chkGps
-            // 
-            this.chkGps.AutoSize = true;
-            this.chkGps.Location = new System.Drawing.Point(17, 63);
-            this.chkGps.Name = "chkGps";
-            this.chkGps.Size = new System.Drawing.Size(149, 22);
-            this.chkGps.TabIndex = 0;
-            this.chkGps.Text = "GPS Navigation";
-            this.chkGps.UseVisualStyleBackColor = true;
-            // 
-            // chkAirCondition
-            // 
-            this.chkAirCondition.AutoSize = true;
-            this.chkAirCondition.Location = new System.Drawing.Point(17, 37);
-            this.chkAirCondition.Name = "chkAirCondition";
-            this.chkAirCondition.Size = new System.Drawing.Size(146, 22);
-            this.chkAirCondition.TabIndex = 0;
-            this.chkAirCondition.Text = "Air conditioning";
-            this.chkAirCondition.UseVisualStyleBackColor = true;
-            // 
-            // label16
-            // 
-            this.label16.AutoSize = true;
-            this.label16.Location = new System.Drawing.Point(14, 132);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(121, 18);
-            this.label16.TabIndex = 0;
-            this.label16.Text = "Cargo capacity";
             // 
             // VehicleStatus
             // 

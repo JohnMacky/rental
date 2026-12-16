@@ -8,14 +8,14 @@ namespace rental
 {
     public static class ImageHelper
     {
-        private const int MaxSize = 1024;     // longest side in pixels
-        private const long JpegQuality = 85L; // 0-100
+        private const int MaxSize = 1024;     
+        private const long JpegQuality = 85L; 
 
         public static byte[] ToBytes(Image img)
         {
             if (img == null) return null;
 
-            // Work out the smaller size, keeping the same proportions
+            
             double scale = System.Math.Min(1.0,
                 (double)MaxSize / System.Math.Max(img.Width, img.Height));
             int w = System.Math.Max(1, (int)(img.Width * scale));
@@ -25,7 +25,7 @@ namespace rental
             {
                 using (var g = Graphics.FromImage(resized))
                 {
-                    g.Clear(Color.White); // JPEG has no transparency
+                    g.Clear(Color.White); 
                     g.InterpolationMode = InterpolationMode.HighQualityBicubic;
                     g.DrawImage(img, 0, 0, w, h);
                 }

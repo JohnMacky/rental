@@ -1,8 +1,8 @@
-﻿using System;                        // basic tools, like dates
-using System.Collections.Generic;    // lets us use List
-using System.Drawing;                // colors
-using System.Linq;                   // lets us filter a list
-using System.Windows.Forms;          // buttons, boxes, tables
+﻿using System;                       
+using System.Collections.Generic;    
+using System.Drawing;                
+using System.Linq;                   
+using System.Windows.Forms;          
 using MySql.Data.MySqlClient;
 
 namespace rental
@@ -10,17 +10,17 @@ namespace rental
     public partial class Rent : UserControl
     {
         private const string ConnStr = "Server=localhost;Database=vehiclerentaldb;Uid=root;Pwd=;";
-        private const int AgentId = 1;          // change later to the logged-in user's ID
-        private const int StartFuelPercent = 100;   // assumes the car leaves with a full tank
+        private const int AgentId = 1;          
+        private const int StartFuelPercent = 100;   
 
         private const decimal MinReserveDownpayment = 1800m;
         private const decimal MinRentDownpayment = 1500m;
-        private Customer selectedCustomer;                      // the customer you clicked
-        private List<Customer> shown = new List<Customer>();    // customers now in the table
+        private Customer selectedCustomer;                      
+        private List<Customer> shown = new List<Customer>();    
 
         public Rent()
         {
-            InitializeComponent();                  // build the screen ONE time only
+            InitializeComponent();                  
             Dock = DockStyle.Fill;
             DoubleBuffered = true;
             ConfigureDatePickers();
@@ -51,7 +51,7 @@ namespace rental
                     "Customer loading error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             ShowCustomers();
-            ShowSelectedCar();                      // fill the car info at the end
+            ShowSelectedCar();                      
         }
         private void ConfigureCustomerTable()
         {
@@ -143,15 +143,15 @@ namespace rental
 
         private void ConfigureDatePickers()
         {
-            // Pick up: today is the earliest date
+            
             dtpPickup.MinDate = DateTime.Today;
             dtpPickup.Value = DateTime.Today;
 
-            // Return: the earliest date is whatever pick up is
+          
             dtpReturned.MinDate = DateTime.Today;
             dtpReturned.Value = DateTime.Today;
 
-            // When pick up changes, return can't be before it
+            
             dtpPickup.ValueChanged += (s, e) =>
             {
                 dtpReturned.MinDate = dtpPickup.Value.Date;
@@ -222,7 +222,7 @@ namespace rental
             txtNotes.Location = new Point(16, 236);
             txtNotes.Size = new Size(rentalWidth - 16, Math.Max(48, lowerHeight - 330));
 
-            // Rented on the far right, Reserve just to its left
+           
             btnrented.Location = new Point(rentalWidth - 150, lowerHeight - 48);
             btnrented.Size = new Size(134, 36);
             btnReserve.Location = new Point(rentalWidth - 150 - 144, lowerHeight - 48);
@@ -239,15 +239,15 @@ namespace rental
 
         private void ShowCustomers()
         {
-            string word = txtSearch.Text.Trim().ToLower();   // what you typed
+            string word = txtSearch.Text.Trim().ToLower();   
 
-            shown = Customer.All             // from all customers, keep the matches
+            shown = Customer.All             
                 .Where(c => $"{c.Name} {c.Phone} {c.LicenseNumber}".ToLower().Contains(word))
                 .ToList();
 
-            selectedCustomer = null;         // the table changed, so choose again
+            selectedCustomer = null;         
 
-            dgvCustomers.DataSource = shown  // show only 3 details
+            dgvCustomers.DataSource = shown  
                 .Select(c => new { c.Name, c.Phone, c.LicenseNumber })
                 .ToList();
 
@@ -261,14 +261,14 @@ namespace rental
 
         private void ShowSelectedCar()
         {
-            Vehicle v = VehicleStatus.SelectedCar;   // the car from Vehicle Status
-            if (v == null) return;                   // no car, so stop
+            Vehicle v = VehicleStatus.SelectedCar;   
+            if (v == null) return;                   
 
-            Label details = new Label();             // make a text area
-            details.Dock = DockStyle.Fill;           // fill the white box
-            details.Padding = new Padding(10);       // space around the text
-            details.BackColor = Color.White;         // white background
-            details.Text =                           // the words to show
+            Label details = new Label();             
+            details.Dock = DockStyle.Fill;           
+            details.Padding = new Padding(10);       
+            details.BackColor = Color.White;        
+            details.Text =                           
                 $"Car ID: {v.CarID}\n" +
                 $"Car: {v.CarName} {v.CarModel}\n" +
                 $"Plate Number: {v.CarNumber}\n" +
@@ -277,32 +277,32 @@ namespace rental
                 $"Mileage: {v.Mileage}\n" +
                 $"Status: {v.CarStatus}";
 
-            dgvBoxVehicle.Controls.Clear();          // empty the box
-            dgvBoxVehicle.Controls.Add(details);     // put the text in
+            dgvBoxVehicle.Controls.Clear();          
+            dgvBoxVehicle.Controls.Add(details);     
 
-            picVehicle.SizeMode = PictureBoxSizeMode.Zoom;  // fit the picture
-            picVehicle.Image = v.Picture;                   // show the picture
+            picVehicle.SizeMode = PictureBoxSizeMode.Zoom;  
+            picVehicle.Image = v.Picture;                   
 
-            txtRate.Text = $"{v.RentPrice}";         // fill Rate for you
-            txtMileage.Text = $"{v.Mileage}";        // fill Mileage for you
+            txtRate.Text = $"{v.RentPrice}";         
+            txtMileage.Text = $"{v.Mileage}";        
         }
 
-        private void btnrented_Click(object sender, EventArgs e)   // Rented button
+        private void btnrented_Click(object sender, EventArgs e)   
         {
             SaveRental("Rented");
         }
 
-        // One method for both buttons. status is "Rented" or "Reserved".
+        
         private void SaveRental(string status)
         {
-            Vehicle v = VehicleStatus.SelectedCar;                 // the chosen car
+            Vehicle v = VehicleStatus.SelectedCar;                 
 
-            if (v == null || v.CarStatus != "Available")           // no car, or taken
+            if (v == null || v.CarStatus != "Available")           
             {
                 MessageBox.Show("Choose an Available car first.");
-                return;                                            // stop here
+                return;                                            
             }
-            if (selectedCustomer == null)                          // no customer clicked
+            if (selectedCustomer == null)                         
             {
                 MessageBox.Show("Click a customer in the table.");
                 return;
@@ -312,7 +312,7 @@ namespace rental
                 MessageBox.Show("Type the down payment as a number.");
                 return;
             }
-            if (dtpReturned.Value.Date < dtpPickup.Value.Date)     // return is too early
+            if (dtpReturned.Value.Date < dtpPickup.Value.Date)     
             {
                 MessageBox.Show("Return date cannot be before pick up date.");
                 return;
@@ -328,7 +328,7 @@ namespace rental
                 return;
             }
 
-            // Down payment check: done BEFORE anything is saved to the database
+            
             decimal minimumDeposit = status == "Reserved" ? MinReserveDownpayment : MinRentDownpayment;
             if (deposit < minimumDeposit)
             {
@@ -359,39 +359,39 @@ namespace rental
 
             if (!VehicleData.SetStatus(v.CarID, status))
             {
-                DeleteRental(rentalId);       // the car was not updated, so undo
+                DeleteRental(rentalId);       
                 return;
             }
 
-            RentalRecord r = new RentalRecord();                   // take a blank slip
-            r.RentalID = "R" + rentalId;                           // same number as the database
-            r.Status = status;                                     // "Rented" or "Reserved"
+            RentalRecord r = new RentalRecord();                   
+            r.RentalID = "R" + rentalId;                           
+            r.Status = status;                                     
             r.Transmission = $"{v.Transmission}";
             r.VehicleID = $"{v.CarID}";
             r.Customer = selectedCustomer.Name;
             r.Vehicle = $"{v.CarName} {v.CarModel}";
-            r.PickUpDate = dtpPickup.Value.ToShortDateString();    // date as words
+            r.PickUpDate = dtpPickup.Value.ToShortDateString();    
             r.ReturnDate = dtpReturned.Value.ToShortDateString();
             r.DownPayment = txtDownpayment.Text;
             r.Rate = txtRate.Text;
             r.MileageBefore = txtMileage.Text;
             r.Notes = txtNotes.Text;
 
-            RentalRecord.All.Add(r);      // keep the slip
-            v.CarStatus = status;         // the car is now Rented or Reserved
+            RentalRecord.All.Add(r);      
+            v.CarStatus = status;         
 
             MessageBox.Show(status == "Reserved" ? "Car reserved." : "Car rented.");
 
-            if (this.Parent is Panel mainPanel)        // the area holding this screen
+            if (this.Parent is Panel mainPanel)       
             {
-                ReservedCarsUc reservedCars = new ReservedCarsUc(); // make Rented Cars
-                reservedCars.Dock = DockStyle.Fill;    // fill the area
-                mainPanel.Controls.Clear();            // remove the Rent screen
-                mainPanel.Controls.Add(reservedCars);  // show Rented Cars
+                ReservedCarsUc reservedCars = new ReservedCarsUc(); 
+                reservedCars.Dock = DockStyle.Fill;    
+                mainPanel.Controls.Clear();            
+                mainPanel.Controls.Add(reservedCars);  
             }
         }
 
-        // Saves the rental and returns its new RentalId (0 = customer not found)
+        
         private int InsertRental(int vehicleId, string status, decimal deposit, int mileage)
         {
             using (var conn = new MySqlConnection(ConnStr))
@@ -426,7 +426,7 @@ namespace rental
                     cmd.Parameters.AddWithValue("@odometer", mileage);
                     cmd.Parameters.AddWithValue("@fuel", StartFuelPercent);
                     cmd.Parameters.AddWithValue("@deposit", deposit);
-                    cmd.Parameters.AddWithValue("@status", "Active");   // the table only allows Active or Completed
+                    cmd.Parameters.AddWithValue("@status", "Active");   
                     cmd.ExecuteNonQuery();
                     return (int)cmd.LastInsertedId;
                 }
@@ -444,13 +444,15 @@ namespace rental
             }
         }
 
-        private void button1_Click(object sender, EventArgs e)   // Add button
+        private void button1_Click(object sender, EventArgs e)   
         {
             using (var addCustomer = new frmAddCustomer())
             {
-                addCustomer.ShowDialog();   // open Add Customer and wait
+                addCustomer.ShowDialog();
             }
-            ShowCustomers();                // show the new customer
+            Customer.All = new CustomerManager().GetAll();
+            txtSearch.Clear();
+            ShowCustomers();
         }
     }
 }

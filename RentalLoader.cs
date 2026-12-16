@@ -5,7 +5,7 @@ using MySql.Data.MySqlClient;
 
 namespace rental
 {
-    // Loads saved rentals/reservations from the database into RentalRecord.All
+    
     public static class RentalLoader
     {
         private const string ConnStr = "Server=localhost;Database=vehiclerentaldb;Uid=root;Pwd=;";
@@ -19,7 +19,7 @@ namespace rental
             public int Odometer;
         }
 
-        // Adds database rentals that are not already in the list (keeps anything already in memory)
+        
         public static void LoadMissing()
         {
             var rows = new List<Row>();
@@ -59,7 +59,7 @@ namespace rental
                 }
             }
 
-            // Only the newest Active rental of a car can match the car's current status
+            
             var latestActive = rows.Where(x => x.DbStatus == "Active")
                                    .GroupBy(x => x.VehicleId)
                                    .ToDictionary(g => g.Key, g => g.Max(x => x.RentalId));
@@ -67,14 +67,14 @@ namespace rental
             foreach (Row x in rows)
             {
                 string id = "R" + x.RentalId;
-                if (RentalRecord.All.Any(existing => existing.RentalID == id)) continue;   // already in memory
+                if (RentalRecord.All.Any(existing => existing.RentalID == id)) continue;   
 
                 string status;
                 if (x.DbStatus == "Completed") status = "Returned";
                 else if (latestActive[x.VehicleId] != x.RentalId) status = "Cancelled";
                 else if (x.VehicleStatus == "Reserved") status = "Reserved";
                 else if (x.VehicleStatus == "Rented") status = "Rented";
-                else status = "Cancelled";                                   // Active but the car is Available again
+                else status = "Cancelled";                                   
 
                 RentalRecord r = new RentalRecord();
                 r.RentalID = id;

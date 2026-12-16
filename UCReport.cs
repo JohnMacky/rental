@@ -34,7 +34,7 @@ namespace rental
             LayoutReport();
             ApplyReportDesign();
 
-            // run when the screen is shown, not at app startup
+            
             VisibleChanged += (s, e) => { if (Visible) RunReport(); };
         }
         private void panel2_Paint(object sender, PaintEventArgs e)
@@ -42,7 +42,7 @@ namespace rental
 
         }
 
-        // ---------- setup ----------
+        
 
         private IEnumerable<Control> AllControls(Control root)
         {
@@ -56,7 +56,7 @@ namespace rental
 
         private void SetUpReports()
         {
-            // hide the leftover designer controls; we build our own below
+            
             foreach (Control c in AllControls(this).ToList())
             {
                 if (c is ComboBox || c is DateTimePicker || c == dataGridView1 ||
@@ -64,7 +64,7 @@ namespace rental
                     c.Visible = false;
             }
 
-            // hide the old "Report", "From", "To" labels  <-- NEW, paste here
+            
             foreach (Label l in AllControls(this).OfType<Label>().ToList())
             {
                 string t = l.Text.Trim();
@@ -74,14 +74,12 @@ namespace rental
 
             panel2.Dock = DockStyle.None;
 
-            // hide the Overdue card
+           
             Label overdue = FindLabel("Overdue");
             if (overdue?.Parent != null && overdue.Parent.Parent == panel2)
                 overdue.Parent.Visible = false;
 
-            // work out where the summary cards end...  
-
-            // work out where the summary cards end so the grid sits below them
+          
             foreach (string title in new[] { "Total billed", "Paid", "Outstanding", "Rentals" })
             {
                 Label t = FindLabel(title);
@@ -89,12 +87,12 @@ namespace rental
                     cardsBottom = Math.Max(cardsBottom, t.Parent.Bottom);
             }
 
-            // toolbar
+           
             int y = 114;
             var lblReport = new Label { Text = "Report", AutoSize = true, Location = new Point(60, y + 5) };
             cboReport = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Location = new Point(115, y), Width = 160 };
             cboReport.Items.Add(RevenueReport);
-            cboReport.Items.Add(DetailReport);   // NEW
+            cboReport.Items.Add(DetailReport);  
             cboReport.SelectedIndex = 0;
 
             var lblFrom = new Label { Text = "From", AutoSize = true, Location = new Point(295, y + 5) };
@@ -125,7 +123,7 @@ namespace rental
             }
 
             cboReport.SelectedIndexChanged += (s, e) => RunReport();
-            // grid
+            
             dgvReport = new DataGridView();
             panel2.Controls.Add(dgvReport);
             StyleReportGrid();
@@ -158,7 +156,7 @@ namespace rental
                     {
                         var ws = wb.Worksheets.Add("Report");
 
-                        // title
+                        
                         ws.Cell(1, 1).Value = shownReport;
                         ws.Cell(1, 1).Style.Font.Bold = true;
                         ws.Cell(1, 1).Style.Font.FontSize = 14;
@@ -167,7 +165,7 @@ namespace rental
                         int headerRow = 4;
                         int columns = dgvReport.Columns.Count;
 
-                        // header
+                        
                         for (int c = 0; c < columns; c++)
                         {
                             var cell = ws.Cell(headerRow, c + 1);
@@ -177,7 +175,7 @@ namespace rental
                             cell.Style.Fill.BackgroundColor = ClosedXML.Excel.XLColor.FromArgb(25, 55, 109);
                         }
 
-                        // rows
+                        
                         int r = headerRow;
                         foreach (DataGridViewRow row in dgvReport.Rows)
                         {
@@ -217,7 +215,7 @@ namespace rental
                             }
                         }
 
-                        // fit the columns to the table (not the title)
+                       
                         ws.Columns(1, columns).AdjustToContents(headerRow, r);
 
                         wb.SaveAs(dialog.FileName);
@@ -254,7 +252,7 @@ namespace rental
                 .FirstOrDefault(l => l.Text.Trim().Equals(title, StringComparison.OrdinalIgnoreCase));
         }
 
-        // the card's number is the other label inside the same box as its title
+        
         private void SetCard(string title, string value)
         {
             Label t = FindLabel(title);
@@ -287,8 +285,7 @@ namespace rental
             dgvReport.RowTemplate.Height = 30;
         }
 
-        // ---------- reports ----------
-        // Billing loads the invoices from the database when it is created
+        
         private void LoadInvoices()
         {
             using (var loader = new Billing()) { }
@@ -308,7 +305,7 @@ namespace rental
             else
                 ShowRevenueByDate(dtpFrom.Value.Date, dtpTo.Value.Date);
         }
-        // One row per day, newest first. Uses the same invoices the Billing screen shows.
+        
         private void ShowRevenueByDate(DateTime from, DateTime to)
         {
             List<Invoice> invoices = Invoice.All ?? new List<Invoice>();
@@ -362,7 +359,7 @@ namespace rental
                 totalOutstanding += outstanding;
             }
 
-            // summary cards
+            
             SetCard("Total billed", totalBilled.ToString("N2"));
             SetCard("Paid", totalPaid.ToString("N2"));
             SetCard("Outstanding", totalOutstanding.ToString("N2"));
@@ -387,7 +384,7 @@ namespace rental
             dgvReport.ClearSelection();
         }
 
-        // One row per invoice, newest first.
+        
         private void ShowDetailed(DateTime from, DateTime to)
         {
             List<Invoice> invoices = Invoice.All ?? new List<Invoice>();
@@ -672,6 +669,11 @@ namespace rental
 
             // colored stripe on the left edge
             card.Controls.Add(new Panel { BackColor = accent, Dock = DockStyle.Left, Width = 5 });
+        }
+
+        private void btnRun_Click(object sender, EventArgs e)
+        {
+
         }
 
         private Button FindButton(string text)

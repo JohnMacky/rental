@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
 
@@ -8,7 +10,8 @@ namespace rental
 {
     public partial class frmAddCustomer : Form
     {
-        private int? selectedId;   // null = new customer
+        private int? selectedId;   
+        private const int MinimumAge = 18;
 
         private const string ConnStr =
             "server=localhost;database=vehiclerentaldb;uid=root;pwd=;";
@@ -28,6 +31,15 @@ namespace rental
             dataGridView1.AllowUserToAddRows = false;
             dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
+            
+            chkAge.AutoCheck = false;
+            dtpBirth.ValueChanged += (s, e) => UpdateAgeEligibility();
+            dtpBirth.Leave += (s, e) =>
+            {
+                if (!IsAgeEligible()) ShowMinorWarning();
+            };
+            UpdateAgeEligibility();
+
             btnSave.Click += (s, e) => SaveCustomer();
             btnDelete.Click += (s, e) => DeleteCustomer();
             btnUpload.Click += (s, e) => UploadPicture();
@@ -41,6 +53,26 @@ namespace rental
             Load += (s, e) => LoadCustomers();
         }
 
+
+        
+
+        private bool IsAgeEligible()
+        {
+            return dtpBirth.Value.Date <= DateTime.Today.AddYears(-MinimumAge);
+        }
+
+        private void UpdateAgeEligibility()
+        {
+            chkAge.Checked = IsAgeEligible();
+        }
+
+        private void ShowMinorWarning()
+        {
+            MessageBox.Show("This customer is not age eligible. They must be at least " +
+                MinimumAge + " years old.", "Not Eligible",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
         private void SaveCustomer()
         {
             if (string.IsNullOrWhiteSpace(txtName.Text) ||
@@ -52,26 +84,32 @@ namespace rental
             }
 
             DateTime dob = dtpBirth.Value.Date;
-            int age = DateTime.Today.Year - dob.Year;
-            if (dob > DateTime.Today.AddYears(-age)) age--;
-            chkAge.Checked = age >= 18;
+            UpdateAgeEligibility();
+
+            
+            if (!IsAgeEligible())
+            {
+                ShowMinorWarning();
+                return;
+            }
 
             string sql = selectedId == null
                 ? @"INSERT INTO customers
                       (FullName, Address, Email, Phone, DateOfBirth, CustomerType,
                        EmergencyPhone, AgeEligible, DriverLicense, IssueDate,
-                       ExpiryDate, State, International, LicenseValid)
+                       ExpiryDate, State, International, LicenseValid, LicensePicture)
                     VALUES
                       (@name, @address, @email, @phone, @dob, @type,
                        @emergency, @age, @license, @issue,
-                       @expiry, @state, @intl, @valid)"
+                       @expiry, @state, @intl, @valid, @picture)"
                 : @"UPDATE customers SET
                       FullName=@name, Address=@address, Email=@email,
                       Phone=@phone, DateOfBirth=@dob, CustomerType=@type,
                       EmergencyPhone=@emergency, AgeEligible=@age,
                       DriverLicense=@license, IssueDate=@issue,
                       ExpiryDate=@expiry, State=@state,
-                      International=@intl, LicenseValid=@valid
+                      International=@intl, LicenseValid=@valid,
+                      LicensePicture=@picture
                     WHERE CustomerId=@id";
 
             try
@@ -94,6 +132,8 @@ namespace rental
                     p.AddWithValue("@state", txtState.Text.Trim());
                     p.AddWithValue("@intl", chkInternational.Checked);
                     p.AddWithValue("@valid", chkValid.Checked);
+                    p.Add("@picture", MySqlDbType.LongBlob).Value =
+                        (object)PictureToBytes() ?? DBNull.Value;
                     if (selectedId != null) p.AddWithValue("@id", selectedId.Value);
 
                     conn.Open();
@@ -150,11 +190,56 @@ namespace rental
             SetDate(dtpIssue, row["IssueDate"]);
             SetDate(dtpExpiry, row["ExpiryDate"]);
 
-            chkAge.Checked = Convert.ToBoolean(row["AgeEligible"]);
+            UpdateAgeEligibility();
             chkInternational.Checked = Convert.ToBoolean(row["International"]);
             chkValid.Checked = Convert.ToBoolean(row["LicenseValid"]);
             cmbClass.SelectedIndex = cmbClass.FindStringExact(row["CustomerType"].ToString());
+            LoadPicture(selectedId.Value);
+        }
+
+        
+        private byte[] PictureToBytes()
+        {
+            if (picLicense.Image == null) return null;
+
+            Image img = picLicense.Image;
+            double scale = Math.Min(1.0, 800.0 / Math.Max(img.Width, img.Height));
+            var size = new Size(Math.Max(1, (int)(img.Width * scale)),
+                                Math.Max(1, (int)(img.Height * scale)));
+
+            using (var copy = new Bitmap(img, size))
+            using (var stream = new MemoryStream())
+            {
+                copy.Save(stream, ImageFormat.Jpeg);
+                return stream.ToArray();
+            }
+        }
+
+        private void LoadPicture(int customerId)
+        {
             picLicense.Image = null;
+
+            try
+            {
+                using (var conn = new MySqlConnection(ConnStr))
+                using (var cmd = new MySqlCommand(
+                    "SELECT LicensePicture FROM customers WHERE CustomerId=@id", conn))
+                {
+                    cmd.Parameters.AddWithValue("@id", customerId);
+                    conn.Open();
+
+                    if (cmd.ExecuteScalar() is byte[] bytes && bytes.Length > 0)
+                    {
+                        using (var stream = new MemoryStream(bytes))
+                        using (var temp = Image.FromStream(stream))
+                            picLicense.Image = new Bitmap(temp);
+                    }
+                }
+            }
+            catch (MySqlException ex)
+            {
+                MessageBox.Show("Database error: " + ex.Message);
+            }
         }
 
         private void SetDate(DateTimePicker picker, object value)
@@ -199,8 +284,19 @@ namespace rental
             using (var dialog = new OpenFileDialog())
             {
                 dialog.Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp";
-                if (dialog.ShowDialog() == DialogResult.OK)
-                    picLicense.Image = Image.FromFile(dialog.FileName);
+                if (dialog.ShowDialog() != DialogResult.OK) return;
+
+                try
+                {
+                    
+                    using (var temp = Image.FromFile(dialog.FileName))
+                        picLicense.Image = new Bitmap(temp);
+                }
+                catch (Exception ex) when (ex is OutOfMemoryException || ex is ArgumentException)
+                {
+                    MessageBox.Show("This picture can't be opened. Please choose a real JPG or PNG file.",
+                        "Invalid picture", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
         }
 

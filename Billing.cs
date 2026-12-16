@@ -12,7 +12,7 @@ namespace rental
         private const string ConnStr = "server=localhost;database=vehiclerentaldb;uid=root;pwd=;";
         private const string InvoicesTable = "invoices";
 
-        // search box, created in code so the designer does not need to change
+       
         private Label lblSearchInvoice;
         private TextBox txtSearchInvoice;
 
@@ -25,7 +25,7 @@ namespace rental
 
             CreateSearchBox();
 
-            label9.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            
             btnrecord.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             btnprint.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             btndamage.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -132,7 +132,6 @@ namespace rental
             return int.TryParse(digits, out int n) ? n : 0;
         }
 
-        // Loads from the database, then fills the table (respecting the search box)
         public void ShowInvoices()
         {
             Dictionary<string, decimal> previousChanges = Invoice.All?
@@ -170,7 +169,6 @@ namespace rental
             FillInvoiceTable();
         }
 
-        // Shows the invoices that match the search box (empty box = show all)
         private void FillInvoiceTable()
         {
             string word = (txtSearchInvoice?.Text ?? "").Trim().ToLower();
@@ -408,7 +406,7 @@ namespace rental
             dgvLines.Location = new Point(margin, secondGridTop);
             dgvLines.Size = new Size(contentWidth,
                 Math.Max(120, ClientSize.Height - secondGridTop - margin));
-            label9.Location = new Point(Math.Max(12, panel1.ClientSize.Width - label9.Width - 20), 19);
+           
         }
 
         private void btnrecord_Click(object sender, EventArgs e)

@@ -1,7 +1,7 @@
-﻿using System;                        // basic C# tools
-using System.Collections.Generic;    // lets us use List
-using System.Windows.Forms;          // lets us use MessageBox
-using MySql.Data.MySqlClient;        // lets us talk to MySQL
+﻿using System;                        
+using System.Collections.Generic;    
+using System.Windows.Forms;          
+using MySql.Data.MySqlClient;        
 
 namespace rental
 {
@@ -54,7 +54,7 @@ namespace rental
                                     ? 0 : Convert.ToDecimal(r["CargoCapacityKg"]),
                                 Insurance = Convert.ToBoolean(r["InsuranceIncluded"]),
 
-                                // NEW: read the picture from the database
+                                
                                 Picture = r["Picture"] == DBNull.Value
                                     ? null
                                     : ImageHelper.FromBytes((byte[])r["Picture"])
@@ -206,7 +206,7 @@ namespace rental
             }
         }
 
-        // Puts the car's values into the @ blanks of the query
+        
         private static void FillValues(MySqlCommand cmd, Vehicle v, int categoryId)
         {
             string status = v.CarStatus == "Maintenance" ? "UnderMaintenance" : v.CarStatus;
@@ -226,14 +226,13 @@ namespace rental
             cmd.Parameters.AddWithValue("@insurance", v.Insurance);
             cmd.Parameters.AddWithValue("@rate", v.RentPrice);
 
-            // NEW: picture saved as binary (NULL if no picture)
+            
             byte[] pic = ImageHelper.ToBytes(v.Picture);
             cmd.Parameters.Add("@picture", MySqlDbType.LongBlob).Value =
                 (object)pic ?? DBNull.Value;
         }
 
-        // Turns a category name (like SUV) into its number.
-        // If the name is not there yet, it adds it.
+        
         private static int GetCategoryId(MySqlConnection conn, string name)
         {
             const string sql =
@@ -248,12 +247,12 @@ namespace rental
             }
         }
 
-        // Shows an easy message when something goes wrong
+        
         private static void ShowError(MySqlException ex)
         {
-            if (ex.Number == 1062)        // duplicate value
+            if (ex.Number == 1062)        
                 MessageBox.Show("That plate number or VIN is already used.");
-            else if (ex.Number == 1451)   // car is used by another table
+            else if (ex.Number == 1451)   
                 MessageBox.Show("This car has records, so it cannot be deleted.");
             else
                 MessageBox.Show("Database error: " + ex.Message);

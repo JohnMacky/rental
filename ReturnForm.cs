@@ -95,7 +95,6 @@ namespace rental
 
             decimal.TryParse(txtExtraCharges.Text.Replace(",", "").Trim(), out decimal extra);
 
-            // extra fees are always billed directly
             if (extra > 0 && inv != null)
                 inv.AddExtra(extra, txtExtraDescription.Text.Trim());
 
@@ -108,7 +107,6 @@ namespace rental
                 MessageBox.Show("The invoice charges were not saved: " + ex.Message);
             }
 
-            // damage goes to Maintenance; no claim until a cost is entered
             if (damaged)
             {
                 string desc = (damage + " " + txtDamageDescription.Text).Trim();

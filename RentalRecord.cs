@@ -1,17 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;   // lets us use List
+using System.Collections.Generic;   
 using System.Linq;
 using MySql.Data.MySqlClient;
 
-namespace rental                    // same "family name" as your project
+namespace rental                    
 {
-    public class RentalRecord       // a blank rental slip
+    public class RentalRecord       
     {
         private const string ConnStr = "Server=localhost;Database=vehiclerentaldb;Uid=root;Pwd=;";
 
-        // one list that keeps all the slips. It is filled from the database the first time it is used.
+        
         private static List<RentalRecord> all;
-        private static bool vehicleInfoMissing;   // true until rate and transmission are filled in
+        private static bool vehicleInfoMissing;   
         public static List<RentalRecord> All
         {
             get
@@ -20,7 +20,7 @@ namespace rental                    // same "family name" as your project
                 {
                     all = new List<RentalRecord>();
                     try { LoadFromDatabase(); }
-                    catch (Exception ex)         // keep going with an empty list, but show why
+                    catch (Exception ex)         
                     {
                         System.Windows.Forms.MessageBox.Show("Could not load rentals from the database: " + ex.Message,
                             "Rental loading error");
@@ -33,20 +33,20 @@ namespace rental                    // same "family name" as your project
             set { all = value; }
         }
 
-        // each line below is one blank space on the slip
-        public string RentalID { get; set; }       // R1, R2, R3
-        public string Status { get; set; }         // Reserved, Rented, Returned, Cancelled
-        public string Transmission { get; set; }   // Manual or Automatic
-        public string VehicleID { get; set; }      // the car's ID
-        public string Customer { get; set; }       // who rented it
-        public string Vehicle { get; set; }        // the car's name
-        public string PickUpDate { get; set; }     // when they get it
-        public string ReturnDate { get; set; }     // when they bring it back
-        public string DownPayment { get; set; }    // money paid first
-        public string Rate { get; set; }           // rent price
-        public string MileageBefore { get; set; }  // mileage before renting
-        public string Notes { get; set; }          // extra remarks (not saved in the database)
-        public DateTime? ActualReturn { get; set; } // NEW: the day the car really came back
+        
+        public string RentalID { get; set; }      
+        public string Status { get; set; }         
+        public string Transmission { get; set; }   
+        public string VehicleID { get; set; }      
+        public string Customer { get; set; }       
+        public string Vehicle { get; set; }        
+        public string PickUpDate { get; set; }     
+        public string ReturnDate { get; set; }     
+        public string DownPayment { get; set; }    
+        public string Rate { get; set; }           
+        public string MileageBefore { get; set; }  
+        public string Notes { get; set; }          
+        public DateTime? ActualReturn { get; set; } 
 
         public static void LoadFromDatabase()
         {
@@ -71,10 +71,10 @@ namespace rental                    // same "family name" as your project
                     {
                         string vehicleId = reader["VehicleId"].ToString();
                         string status = reader["Status"].ToString();
-                        if (status == "Active") status = "Rented";          // older rows
+                        if (status == "Active") status = "Rented";          
                         else if (status == "Completed") status = "Returned";
 
-                        // rate and transmission come from the vehicle list, if it is loaded
+                        
                         Vehicle car = Car.vehicleList?.FirstOrDefault(c => $"{c.CarID}" == vehicleId);
 
                         if (car == null) vehicleInfoMissing = true;
@@ -93,8 +93,8 @@ namespace rental                    // same "family name" as your project
                             Rate = car != null ? $"{car.RentPrice}" : "",
                             MileageBefore = reader["StartOdometer"].ToString(),
                             Notes = "",
-                            ActualReturn = reader["ActualReturn"] == DBNull.Value                 // NEW
-                                ? (DateTime?)null : Convert.ToDateTime(reader["ActualReturn"])    // NEW
+                            ActualReturn = reader["ActualReturn"] == DBNull.Value                 
+                                ? (DateTime?)null : Convert.ToDateTime(reader["ActualReturn"])    
                         });
                     }
                 }
@@ -103,7 +103,7 @@ namespace rental                    // same "family name" as your project
             all = loaded;
         }
 
-        // the vehicle list may load after the rentals, so fill in rate and transmission later
+        
         private static void FillVehicleInfo()
         {
             vehicleInfoMissing = false;
@@ -161,7 +161,7 @@ namespace rental                    // same "family name" as your project
                 cmd.ExecuteNonQuery();
             }
 
-            // NEW: also remember the date in the list the app is already holding
+            
             RentalRecord record = all?.FirstOrDefault(x => x.RentalID == rentalId);
             if (record != null) record.ActualReturn = returnedOn;
         }

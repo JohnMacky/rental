@@ -28,10 +28,7 @@ namespace rental
             label20.Location = new Point(22, 8);
             label20.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
             label20.ForeColor = Color.White;
-            label21.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            label21.Location = new Point(panel2.Width - label21.Width - 22, 20);
-            label21.ForeColor = Color.FromArgb(220, 230, 242);
-
+           
             StyleDashboardCards();
             label19.Text = "Active rentals and reservations";
             label19.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
@@ -43,43 +40,41 @@ namespace rental
             dataGridView1.Anchor = AnchorStyles.Left | AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
             Resize += (s, e) => LayoutDashboard();
             LayoutDashboard();
-            ShowNumbers();                 // fill the nine boxes
-            ShowActiveRentalsTable();      // fill the bottom table
+            ShowNumbers();                
+            ShowActiveRentalsTable();      
 
-            // recalculate every time the dashboard is shown again
+            
             VisibleChanged += (s, e) =>
             {
                 if (Visible) { ShowNumbers(); ShowActiveRentalsTable(); }
             };
         }
 
-        private void ShowNumbers()       // counts everything and writes it in the boxes
+        private void ShowNumbers()    
         {
-            // load saved rentals from the database first
             try { RentalLoader.LoadMissing(); }
             catch (MySqlException ex)
             {
                 MessageBox.Show("Could not load rentals: " + ex.Message);
             }
 
-            DateTime today = DateTime.Today;                 // today's date
-            var rentals = RentalRecord.All;                  // all rental slips
+            DateTime today = DateTime.Today;               
+            var rentals = RentalRecord.All;               
 
             label2.Text = rentals.Count(r => r.Status != "Returned"
-                              && DateTime.Parse(r.PickUpDate).Date == today).ToString();   // today's pickups
+                              && DateTime.Parse(r.PickUpDate).Date == today).ToString();   
             label3.Text = rentals.Count(r => r.Status == "Rented"
-                              && DateTime.Parse(r.ReturnDate).Date == today).ToString();   // today's returns
-            label11.Text = rentals.Count(r => r.Status == "Rented").ToString();            // active rentals
-            label13.Text = CountVehicles("Available").ToString();                          // available cars
-            label14.Text = CountPendingReservations().ToString();                          // pending reservations
-            label15.Text = CountMaintenance().ToString();                                  // under maintenance
-            label16.Text = rentals.Count(r => IsOverdue(r)).ToString();                    // overdue returns
+                              && DateTime.Parse(r.ReturnDate).Date == today).ToString();   
+            label11.Text = rentals.Count(r => r.Status == "Rented").ToString();         
+            label13.Text = CountVehicles("Available").ToString();                  
+            label14.Text = CountPendingReservations().ToString();                      
+            label15.Text = CountMaintenance().ToString();                              
+            label16.Text = rentals.Count(r => IsOverdue(r)).ToString();                  
 
-            // money: payments from Record Payment + down payments (counted on pick up date)
             decimal revenueToday = 0;
             decimal revenueMonth = 0;
 
-            foreach (var day in Invoice.PaidPerDay)          // Key = date, Value = money
+            foreach (var day in Invoice.PaidPerDay)         
             {
                 if (day.Key == today) revenueToday += day.Value;
                 if (day.Key.Month == today.Month && day.Key.Year == today.Year) revenueMonth += day.Value;
@@ -87,18 +82,18 @@ namespace rental
 
             foreach (RentalRecord r in rentals)
             {
-                if (r.Status == "Reserved") continue;        // skip cars not picked up yet
+                if (r.Status == "Reserved") continue;      
                 DateTime pickUp = DateTime.Parse(r.PickUpDate).Date;
-                decimal.TryParse(r.DownPayment, out decimal deposit);   // words to number
+                decimal.TryParse(r.DownPayment, out decimal deposit);  
                 if (pickUp == today) revenueToday += deposit;
                 if (pickUp.Month == today.Month && pickUp.Year == today.Year) revenueMonth += deposit;
             }
 
-            label17.Text = revenueToday.ToString("N0");      // N0 = no decimals
+            label17.Text = revenueToday.ToString("N0");     
             label18.Text = revenueMonth.ToString("N0");
         }
 
-        private int CountPendingReservations()   // reserved cars not picked up yet
+        private int CountPendingReservations()   
         {
             const string sql = @"
                 SELECT COUNT(*)
@@ -143,7 +138,7 @@ namespace rental
             }
         }
 
-        private int CountMaintenance()    // any status that contains "maint", e.g. Maintenance
+        private int CountMaintenance()    
         {
             try
             {
@@ -162,12 +157,12 @@ namespace rental
             }
         }
 
-        private bool IsOverdue(RentalRecord r)   // still rented and return date has passed
+        private bool IsOverdue(RentalRecord r)  
         {
             return r.Status == "Rented" && DateTime.Parse(r.ReturnDate).Date < DateTime.Today;
         }
 
-        private void ShowActiveRentalsTable()    // lists rentals that are Rented or Reserved
+        private void ShowActiveRentalsTable()   
         {
             dataGridView1.Columns.Clear();
             dataGridView1.Columns.Add("Rental", "Rental");
@@ -189,14 +184,14 @@ namespace rental
                 int row = dataGridView1.Rows.Add(r.RentalID, r.Customer, r.Vehicle,
                                                  r.PickUpDate, r.ReturnDate, r.Status, r.DownPayment);
 
-                if (IsOverdue(r))                 // overdue rentals get a light red background
+                if (IsOverdue(r))                 
                     dataGridView1.Rows[row].DefaultCellStyle.BackColor = Color.FromArgb(253, 232, 232);
-                else if (r.Status == "Reserved")  // reservations get a light yellow background
+                else if (r.Status == "Reserved") 
                     dataGridView1.Rows[row].DefaultCellStyle.BackColor = Color.FromArgb(255, 248, 220);
             }
         }
 
-        private int RentalNumber(RentalRecord r)    // "R12" becomes 12, used for sorting
+        private int RentalNumber(RentalRecord r)   
         {
             return int.TryParse((r.RentalID ?? "").TrimStart('R', 'r'), out int n) ? n : 0;
         }
@@ -265,7 +260,7 @@ namespace rental
             dataGridView1.Location = new Point(12, 38);
             dataGridView1.Size = new Size(Math.Max(250, groupBox10.ClientSize.Width - 24),
                 Math.Max(90, groupBox10.ClientSize.Height - 50));
-            label21.Location = new Point(panel2.ClientSize.Width - label21.Width - 22, 20);
+            
         }
 
         private void LayoutMetricCard(GroupBox card, int index, int x, int y, int width, int height)

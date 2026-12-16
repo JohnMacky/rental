@@ -36,7 +36,6 @@ namespace rental
 
             SetupStatusCombo();
 
-            // Use our own header colors so the green Status header can show
             dgvRentals.EnableHeadersVisualStyles = false;
             dgvRentals.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(25, 55, 109);
             dgvRentals.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
@@ -44,7 +43,6 @@ namespace rental
             dgvRentals.Columns["Status"].HeaderCell.Style.BackColor = Color.FromArgb(25, 118, 80);
             dgvRentals.Columns["Status"].HeaderCell.Style.ForeColor = Color.White;
 
-            // Hand cursor when the mouse is over the Status column
             dgvRentals.CellMouseEnter += (s, e) =>
             {
                 if (e.RowIndex >= 0 && e.ColumnIndex >= 0 &&

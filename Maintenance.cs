@@ -9,7 +9,6 @@ namespace rental
 {
     public partial class Maintenance : UserControl
     {
-        // search box, created in code so the designer does not need to change
         private Label lblSearchMaint;
         private TextBox txtSearchMaint;
 
@@ -107,7 +106,6 @@ namespace rental
             txtSearchMaint.Font = new Font("Segoe UI", 9F);
             txtSearchMaint.BorderStyle = BorderStyle.FixedSingle;
 
-            // filter as you type
             txtSearchMaint.TextChanged += (s, e) => ShowRecords();
 
             groupBox1.Controls.Add(lblSearchMaint);
@@ -141,7 +139,6 @@ namespace rental
             {
                 if (e.RowIndex < 0) return;
 
-                // find the record by its ID, because the table may be filtered by the search box
                 string id = dataGridView1.Rows[e.RowIndex].Cells["ID"].Value?.ToString();
                 MaintenanceRecord m = MaintenanceRecord.All.FirstOrDefault(x => x.ID == id);
                 if (m == null) return;
@@ -149,14 +146,13 @@ namespace rental
                 textBox1.Text = m.ID;
                 textBox2.Text = m.Person;
                 textBox3.Text = m.Cost;
-                textBox3.ReadOnly = !string.IsNullOrEmpty(m.Cost);   // lock after first entry
+                textBox3.ReadOnly = !string.IsNullOrEmpty(m.Cost); 
                 comboBox1.Text = m.Status;
             };
 
             button1.Click += (s, e) => SaveRecord();
         }
 
-        // Shows the records that match the search box (empty box = show all)
         private void ShowRecords()
         {
             string word = (txtSearchMaint?.Text ?? "").Trim().ToLower();
@@ -248,7 +244,6 @@ namespace rental
             button1.Location = new Point(submitX, 65);
             button1.Size = new Size(cellWidth, 34);
 
-            // search row sits between the add form and the table
             if (txtSearchMaint != null)
             {
                 lblSearchMaint.Location = new Point(16, 188);

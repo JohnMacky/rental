@@ -39,28 +39,32 @@
             // 
             // label3
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(58, 58);
+            this.label3.BackColor = System.Drawing.Color.MidnightBlue;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.label3.Location = new System.Drawing.Point(-2, 0);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(122, 16);
+            this.label3.Size = new System.Drawing.Size(456, 52);
             this.label3.TabIndex = 9;
             this.label3.Text = "Record Payment";
             // 
             // cbMethod
             // 
             this.cbMethod.FormattingEnabled = true;
-            this.cbMethod.Location = new System.Drawing.Point(60, 197);
+            this.cbMethod.Location = new System.Drawing.Point(80, 242);
+            this.cbMethod.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.cbMethod.Name = "cbMethod";
-            this.cbMethod.Size = new System.Drawing.Size(196, 21);
+            this.cbMethod.Size = new System.Drawing.Size(260, 24);
             this.cbMethod.TabIndex = 8;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(57, 178);
+            this.label2.Location = new System.Drawing.Point(76, 219);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(43, 13);
+            this.label2.Size = new System.Drawing.Size(52, 16);
             this.label2.TabIndex = 7;
             this.label2.Text = "Method";
             // 
@@ -68,45 +72,55 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(58, 119);
+            this.label1.Location = new System.Drawing.Point(77, 146);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(52, 16);
+            this.label1.Size = new System.Drawing.Size(66, 20);
             this.label1.TabIndex = 6;
             this.label1.Text = "Amount";
             // 
             // tbAmount
             // 
-            this.tbAmount.Location = new System.Drawing.Point(61, 135);
+            this.tbAmount.Location = new System.Drawing.Point(81, 166);
+            this.tbAmount.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.tbAmount.Multiline = true;
             this.tbAmount.Name = "tbAmount";
-            this.tbAmount.Size = new System.Drawing.Size(196, 29);
+            this.tbAmount.Size = new System.Drawing.Size(260, 35);
             this.tbAmount.TabIndex = 5;
             // 
             // btnCancel
             // 
-            this.btnCancel.Location = new System.Drawing.Point(60, 248);
+            this.btnCancel.BackColor = System.Drawing.Color.Maroon;
+            this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnCancel.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnCancel.Location = new System.Drawing.Point(80, 305);
+            this.btnCancel.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Size = new System.Drawing.Size(75, 23);
+            this.btnCancel.Size = new System.Drawing.Size(100, 28);
             this.btnCancel.TabIndex = 10;
             this.btnCancel.Text = "Cancel";
-            this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.UseVisualStyleBackColor = false;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click_1);
             // 
             // btnRecord
             // 
-            this.btnRecord.Location = new System.Drawing.Point(165, 248);
+            this.btnRecord.BackColor = System.Drawing.Color.SeaGreen;
+            this.btnRecord.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
+            this.btnRecord.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnRecord.Location = new System.Drawing.Point(220, 305);
+            this.btnRecord.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnRecord.Name = "btnRecord";
-            this.btnRecord.Size = new System.Drawing.Size(75, 23);
+            this.btnRecord.Size = new System.Drawing.Size(100, 28);
             this.btnRecord.TabIndex = 11;
             this.btnRecord.Text = "Record";
-            this.btnRecord.UseVisualStyleBackColor = true;
+            this.btnRecord.UseVisualStyleBackColor = false;
             this.btnRecord.Click += new System.EventHandler(this.btnRecord_Click);
             // 
             // frmRecordPayment
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(342, 318);
+            this.ClientSize = new System.Drawing.Size(456, 391);
             this.Controls.Add(this.btnRecord);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.label3);
@@ -114,6 +128,7 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.tbAmount);
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "frmRecordPayment";
             this.Text = "frmRecordPayment";
             this.Load += new System.EventHandler(this.frmRecordPayment_Load);

@@ -92,7 +92,7 @@ namespace rental
                 Status = (Paid + Deposit) > 0 ? "Partial" : "Unpaid";
         }
 
-        // NEW: tells us when a car came back. Empty means it is not back yet.
+        
         public static DateTime? GetReturnDate(RentalRecord r)
         {
             if (r.Status != "Returned") return null;
@@ -109,7 +109,7 @@ namespace rental
 
             decimal.TryParse(r.Rate, out decimal rate);
             Rate = rate;
-            ReturnedOn = GetReturnDate(r);   // NEW
+            ReturnedOn = GetReturnDate(r);   
         }
 
         public void SaveChargesToDatabase()
@@ -196,7 +196,7 @@ namespace rental
 
                 Invoice inv = FindOrCreate(r);
                 if (r.Status == "Returned" && inv.ReturnedOn == null)
-                    inv.ReturnedOn = GetReturnDate(r);   // NEW
+                    inv.ReturnedOn = GetReturnDate(r);   
                 inv.LoadFrom(r);
             }
         }

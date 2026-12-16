@@ -10,7 +10,7 @@ namespace rental
     {
         private const string ConnStr = "Server=localhost;Database=vehiclerentaldb;Uid=root;Pwd=;";
         private List<DamageClaim> shown = new List<DamageClaim>();
-        private bool busy = false;   // blocks a second click while a claim is being processed
+        private bool busy = false;   
 
         public frmDamageBilling()
         {
@@ -22,8 +22,6 @@ namespace rental
             dataGridView2.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridView2.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
 
-            // remove first, then add, so the handler is attached only ONCE
-            // (the designer may already have attached it)
             btnrecord.Click -= btnrecord_Click;
             btnrecord.Click += btnrecord_Click;
             button2.Click -= button2_Click;
@@ -52,14 +50,13 @@ namespace rental
                 );
             }
 
-            // do not leave the next claim selected, so the next one is never approved by accident
             dataGridView2.ClearSelection();
             dataGridView2.CurrentCell = null;
         }
 
         private void Decide(bool approve)
         {
-            if (busy) return;                                   // already handling a claim
+            if (busy) return;                                 
 
             if (dataGridView2.CurrentRow == null || dataGridView2.CurrentRow.Index < 0
                 || dataGridView2.CurrentRow.Index >= shown.Count)
@@ -139,7 +136,6 @@ namespace rental
                     `Status` = @status
                 WHERE CAST(`RentalId` AS CHAR) IN (@rentalCode, @rentalNumber);";
 
-            // Used only when this rental has no invoice row yet
             const string insertSql = @"
                 INSERT INTO `invoices`
                     (`InvoiceId`, `RentalId`, `Customer`, `Subtotal`, `LateFee`, `ExtraCharges`, `DamageCharges`, `Deposit`, `AmountPaid`, `Status`)

@@ -12,7 +12,6 @@ namespace rental
         private Vehicle selectedVehicle;
         private static int nextCarID = 1;
 
-        // ---------- SEARCH CONTROLS (NEW) ----------
         private readonly Label lblSearch = new Label();
         private readonly TextBox txtSearch = new TextBox();
 
@@ -28,7 +27,7 @@ namespace rental
             cmbCategory.Items.AddRange(new object[] { "Sedan", "SUV", "Hatchback", "Van", "Pickup", "MPV" });
 
             cmbFuelType.Items.Clear();
-            cmbFuelType.Items.AddRange(new object[] { "Gasoline", "Diesel", "Electric", "Hybrid" });
+            cmbFuelType.Items.AddRange(new object[] { "Gasoline", "Diesel" });
 
             cmbTransmission.Items.Clear();
             cmbTransmission.Items.AddRange(new object[] { "Manual", "Automatic" });
@@ -202,7 +201,6 @@ namespace rental
                 Math.Max(120, Height - 636));
         }
 
-        // ---------- SEARCH (NEW) ----------
 
         private void SetupSearch()
         {
@@ -227,7 +225,6 @@ namespace rental
         {
             string[] terms = txtSearch.Text.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 
-            // Every word typed must match at least one field
             return vehicleList.Where(v => terms.All(term =>
                 new[]
                 {
@@ -239,15 +236,12 @@ namespace rental
                 .ToList();
         }
 
-        // ---------- PICTURE HELPERS ----------
 
-        // Makes an independent in-memory copy (no file lock, safe to dispose/replace)
         private static Image CloneImage(Image source)
         {
             return source == null ? null : new Bitmap(source);
         }
 
-        // Shows the vehicle's picture in the box on the right
         private void ShowVehiclePicture(Vehicle v)
         {
             Image old = picVehicle.Image;
@@ -256,7 +250,6 @@ namespace rental
             if (old != null) old.Dispose();
         }
 
-        // ---------- BUTTONS ----------
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
@@ -324,7 +317,6 @@ namespace rental
                 dialog.Filter = "Images|*.jpg;*.jpeg;*.png;*.bmp";
                 if (dialog.ShowDialog() == DialogResult.OK)
                 {
-                    // Load into memory so the file is not locked
                     using (Image temp = Image.FromFile(dialog.FileName))
                     {
                         Image old = picVehicle.Image;
@@ -343,7 +335,6 @@ namespace rental
             if (old != null) old.Dispose();
         }
 
-        // ---------- GRID CLICK: fill fields AND show picture ----------
 
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
@@ -376,7 +367,6 @@ namespace rental
             chkInsurance.Checked = v.Insurance;
             chkFuelEffiency.Checked = v.FuelEfficiency;
 
-            // Show the vehicle's picture in the box on the right
             ShowVehiclePicture(v);
 
             btnSave.Enabled = true;
@@ -504,7 +494,6 @@ namespace rental
             btnSave.Enabled = false;
         }
 
-        // Empty handlers the designer may still use
         private void textBox1_TextChanged(object sender, EventArgs e) { }
         private void panel1_Paint(object sender, PaintEventArgs e) { }
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e) { }

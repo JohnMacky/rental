@@ -114,10 +114,9 @@ namespace rental
 
             if (answer == DialogResult.Yes)
             {
-                Application.Restart();
+                this.FindForm().Close();
             }
         }
-
         private void dahboardToolStripMenuItem_Click(object sender, EventArgs e)
         {
             SetActiveNavigation(dahboardToolStripMenuItem);

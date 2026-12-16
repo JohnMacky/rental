@@ -86,6 +86,11 @@ namespace rental
                 DialogResult = DialogResult.OK;
             }
         }
+
+        private void tbFirstname_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
+        {
+
+        }
     }
 
 }

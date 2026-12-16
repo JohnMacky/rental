@@ -1,24 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using MySql.Data.MySqlClient;
+﻿using System;                     
+using System.Windows.Forms;        
+using MySql.Data.MySqlClient;      
 
-namespace rental
+namespace rental                  
 {
-    public partial class frmlagen : Form
+    public partial class frmlagen : Form       
     {
-        public frmlagen()
+        public frmlagen()                      
         {
-            InitializeComponent();
-            tbPassword.UseSystemPasswordChar = true;
-            AcceptButton = btnlogin;
+            InitializeComponent();             
+            tbPassword.UseSystemPasswordChar = true;   
+            AcceptButton = btnlogin;            
         }
+
         private void btnlogin_Click(object sender, EventArgs e)
         {
             string username = tbUsername.Text.Trim();
@@ -51,20 +45,34 @@ namespace rental
 
             MessageBox.Show("Welcome, " + fullName + "!");
 
+            Form selectLogin = GetSelectLogin();
+            selectLogin.Hide();
+            Hide();
+
             using (var dashboard = new frmAdmin())
             {
                 dashboard.ShowDialog();
             }
 
-            tbPassword.Clear();
-            Show();
+            selectLogin.Show();
+            Close();
+        }
+        private void btnreturn_Click(object sender, EventArgs e)  
+        {
+            GetSelectLogin().Show();                  
+            Close();                               
         }
 
-        private void btnreturn_Click(object sender, EventArgs e)
+        private Form GetSelectLogin()                 
         {
-            var selectLoginForm = new frmSelectLogin();
-            selectLoginForm.Show();
-            this.Close();
+            Form selectLogin = Application.OpenForms["frmSelectLogin"];   
+
+            if (selectLogin == null)                   
+            {
+                selectLogin = new frmSelectLogin();    
+            }
+
+            return selectLogin;                         
         }
     }
 }
